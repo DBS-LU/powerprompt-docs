@@ -128,7 +128,7 @@ export default defineConfig({
           items: [
             { label: 'System Architecture Overview', translations: { fr: 'Architecture système générale' }, slug: 'architecture/system-overview' },
             { label: 'On-Premise Deployment Guide', translations: { fr: 'Guide de déploiement On-Premise' }, slug: 'installation/on-premise' },
-            { label: 'Secrets Management Policy', translations: { fr: 'Politique de gestion des secrets' }, slug: 'installation/secrets-management' },
+            { label: 'On-Premise Keys & Secrets', translations: { fr: 'Clés et secrets On-Premise' }, slug: 'installation/secrets-management' },
             { label: 'Datacenter CORS & Network', translations: { fr: 'Réseau et CORS Datacenter' }, slug: 'installation/datacenter-cors' },
             { label: 'Platform Integration API', translations: { fr: 'API d’intégration & Prompts' }, slug: 'api/platform-core-api' },
           ],

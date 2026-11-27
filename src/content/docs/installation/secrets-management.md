@@ -1,68 +1,66 @@
 ---
-title: "Secrets Management Policy"
-description: "Cryptographic secret generation, rotation policies, and environment matrices."
+title: "On-Premise Cryptographic Keys & Secrets"
+description: "Reference guide for generating, configuring, and safeguarding cryptographic keys in a customer On-Premise Power Prompt deployment."
 ---
 
+This guide covers the cryptographic variables required when operating **Power Prompt Enterprise** inside your own private infrastructure (On-Premise or Private Cloud).
 
-## Rules
+---
 
-1. **NEVER commit real credentials** to the repository (.env files are in .gitignore)
-2. **Each environment MUST use unique credentials**: DEV, UAT, and PROD must not share any secret
-3. **Production secrets live in** `/etc/powerprompt/backend.env` on the server (`chmod 600`)
-4. **.env.example files use placeholders only**: never real values
-5. **Future:** Secrets will be loaded from Google Cloud Secret Manager in production/staging
+## 1. Core Security Principles
 
-## Generating Secrets
+1. **Fail-Closed Startup:** The backend refuses to boot if any mandatory cryptographic variable is missing or malformed. No default secrets or fallback passwords exist in the application images.
+2. **Strict Host File Permissions:** Store environment variables in a single dedicated file (`/opt/powerprompt/.env` for Docker Compose or `/etc/powerprompt/backend.env` for native Linux systemd) locked to `chmod 600` and owned by `root` (or the dedicated service account).
+3. **Zero LLM Keys in `.env`:** 100 % of AI provider gateways, LLM API keys, and OAuth connector tokens are configured through the web interface and stored encrypted inside PostgreSQL 17 using **AES-256-GCM** with tenant-scoped **HKDF-SHA256** key derivation.
+4. **Independent Key Custody:** Back up your `DATA_ENCRYPTION_KEY`, `PP_PSEUDONYMIZATION_MASTER_KEY`, and `SECURITY_AUDIT_*` keys inside your corporate secrets vault (e.g. HSM, HashiCorp Vault, CyberArk, KeePassXC) separately from database dumps.
 
-Generate cryptographically secure secrets using OpenSSL:
+---
 
-### JWT Session Secret (`JWT_SECRET`)
+## 2. Generating Mandatory Keys
+
+Generate unique, high-entropy keys locally on your administration workstation or inside your enterprise vault before first boot:
+
 ```bash
-openssl rand -base64 32
-```
+# 1. PostgreSQL password (32 alphanumeric characters, URL-safe)
+openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 32
 
-### Data Encryption Key (`DATA_ENCRYPTION_KEY`)
-```bash
+# 2. JWT_SECRET and ORIGIN_KEY (run twice for two distinct secrets)
+openssl rand -base64 48 | tr -d '\n'
+
+# 3. DATA_ENCRYPTION_KEY and PP_PSEUDONYMIZATION_MASTER_KEY (run twice: exact 64 hex chars)
 openssl rand -hex 32
+
+# 4. Ed25519 key pair for tamper-evident audit chain anchoring
+# IMPORTANT: Do not use openssl rand -hex 32 for SECURITY_AUDIT_SIGNING_KEY.
+# The audit anchor service requires PKCS#8 DER base64 (private) and SPKI DER base64 (public).
+docker run --rm node:24-alpine node -e '
+const crypto = require("crypto");
+const { privateKey, publicKey } = crypto.generateKeyPairSync("ed25519");
+console.log("SECURITY_AUDIT_SIGNING_KEY=" + privateKey.export({ type: "pkcs8", format: "der" }).toString("base64"));
+console.log("PUBLIC_SPKI_B64=" + publicKey.export({ type: "spki", format: "der" }).toString("base64"));
+'
 ```
 
-## Rotation Schedule
+---
 
-| Secret          | Frequency              | Impact                          |
-| --------------- | ---------------------- | ------------------------------- |
-| DB passwords    | Every 90 days          | Requires backend restart        |
-| JWT secrets     | Every 90 days          | Invalidates all active sessions |
-| Encryption keys | Planned migration only | Requires data re-encryption     |
+## 3. Cryptographic Environment Variable Reference
 
-## Environment Matrix
+| Variable | Format | Purpose |
+|---|---|---|
+| `DB_PASSWORD` | 32 alphanumeric chars | PostgreSQL 17 application database authentication |
+| `PP_DB_MAINTENANCE_URL` | PostgreSQL URI | Dedicated connection used to drop expired security audit partitions |
+| `JWT_SECRET` | `>= 32` chars Base64URL | Access token signing (refresh tokens are stored hashed with `SHA-256`) |
+| `ORIGIN_KEY` | `>= 32` chars Base64URL | Origin / reverse-proxy request binding token |
+| `DATA_ENCRYPTION_KEY` | Exact 64 hex chars (256-bit) | Master key for `AES-256-GCM` + `HKDF-SHA256` encryption of LLM keys, MFA secrets, OAuth 2.1 tokens, and execution artifacts |
+| `PP_PSEUDONYMIZATION_MASTER_KEY` | Exact 64 hex chars (256-bit) | HMAC-SHA256 master key for audit log pseudonymisation |
+| `SECURITY_AUDIT_SIGNING_KEY_ID` | Key identifier string | Active Ed25519 signing key identifier (e.g. `key-2026-11-onprem`) |
+| `SECURITY_AUDIT_SIGNING_KEY` | Ed25519 PKCS#8 DER base64 | Private key sealing `audit_chain_anchors` records |
+| `SECURITY_AUDIT_VERIFY_KEYS` | Quoted JSON map `key_id -> SPKI DER base64` | Public keys retained to verify historical and active audit chain anchors |
 
-| Secret              | DEV             | UAT           | PROD          |
-| ------------------- | --------------- | ------------- | ------------- |
-| DB_PASSWORD         | local dummy     | Unique random | Unique random |
-| JWT_SECRET          | local dummy     | Unique random | Unique random |
-| DATA_ENCRYPTION_KEY | Zeroed test key | Unique random | Unique random |
+---
 
-## Google Cloud Secret Manager (Production)
+## 4. Operational Hygiene for On-Premise Teams
 
-When `GCP_PROJECT_ID` and `GOOGLE_APPLICATION_CREDENTIALS` are set, the backend automatically loads secrets from GCP Secret Manager before falling back to environment variables.
-
-### Setup
-
-1. Enable the Secret Manager API in GCP Console
-2. Create a secret named `powerprompt-production` (JSON format with keys matching env vars)
-3. Create a service account with "Secret Manager Secret Accessor" role
-4. Deploy the JSON key to `/etc/powerprompt/gcp-service-account.json` (chmod 600)
-5. Add to `backend.env`:
-   ``
-   GOOGLE_APPLICATION_CREDENTIALS=/etc/powerprompt/gcp-service-account.json
-   GCP_PROJECT_ID=your-project-id
-   ``
-
-### New Environment Variables
-
-| Variable                         | Required | Description                                                         |
-| -------------------------------- | -------- | ------------------------------------------------------------------- |
-| `GCP_PROJECT_ID`                 | For SM   | Google Cloud project ID                                             |
-| `GOOGLE_APPLICATION_CREDENTIALS` | For SM   | Path to GCP service account key                                     |
-| `CSP_REPORT_ONLY`                | No       | Set to `true` to switch CSP to report-only mode (default: enforced) |
-| `CDN_URL`                        | No       | CDN base URL for static assets (replaces hardcoded CloudFront)      |
+* **Remove `SEED_PASSWORD` after Bootstrap:** Once the initial `SUPER_ADMIN` account has logged in, changed its password, and enabled TOTP MFA, delete `SEED_PASSWORD` from `.env` and restart the backend service.
+* **Preserve Historical Verification Keys:** When rotating the Ed25519 audit signing key according to your organisation's security policy, keep previous public keys inside `SECURITY_AUDIT_VERIFY_KEYS` for the entire audit retention period so past `audit_chain_anchors` remain cryptographically verifiable.
+* **Never Modify `DATA_ENCRYPTION_KEY` Without Re-Encryption:** Changing `DATA_ENCRYPTION_KEY` renders previously encrypted API keys, MFA secrets, connector tokens, and artifacts unreadable unless a planned key migration is performed.

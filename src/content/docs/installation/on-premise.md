@@ -1,165 +1,167 @@
 ---
 title: "On-Premise Deployment Guide"
-description: "Official enterprise deployment and installation guide for Power Prompt in private datacenters and sovereign environments."
+description: "Official enterprise deployment, cryptographic hardening, SSO/SCIM bootstrap, and operations guide for Power Prompt Enterprise v2."
 ---
 
-
-This document details the installation, configuration, and validation procedures for **Power Prompt Enterprise** within a private customer infrastructure (on-premises datacenter, private cloud, or dedicated virtual machine cluster).
+This guide details the installation, cryptographic configuration, hardened Nginx setup, initial bootstrap (`SUPER_ADMIN` -> MFA -> `Break-Glass` -> SSO/SCIM), and day-to-day operations for **Power Prompt Enterprise v2** inside a private datacenter, sovereign private cloud, or dedicated virtual machine cluster.
 
 ---
 
 ## 1. System Architecture & Components
 
-Power Prompt features a decoupled, modular, and containerised architecture engineered for strict tenant isolation and sovereign regulatory compliance.
+Power Prompt features a decoupled, containerised architecture with zero external object storage dependency and strict tenant isolation:
 
 ```mermaid
 graph TD
     Users["Users & Browser Extension"]
-    Proxy["Enterprise Nginx Reverse Proxy (SSL / Port 443)"]
+    Proxy["Enterprise Nginx Reverse Proxy >= 1.30.7 (TLS / Port 443)"]
 
-    Frontend["Frontend Web SPA (Internal Port 3000)"]
-    Backend["Fastify API Backend (Internal Port 8080)"]
+    Frontend["Frontend Web SPA (Next.js 16 / React 19)"]
+    Backend["Fastify 5 API Backend (Node.js 24 LTS / Anydoc RAM-only)"]
 
-    DB[("PostgreSQL 17 DB (Port 5432)")]
-    Storage["S3 / MinIO Storage (Port 9000)"]
-    LLMGateway["AI Inference Gateway (Local vLLM / Private Cloud)"]
+    DB[("PostgreSQL 17 + pgvector (AES-256-GCM / Ed25519 Audit)")]
+    LLMGateway["AI Gateways & Connectors (Local vLLM/Ollama, Private Cloud, OAuth 2.1 / MCP)"]
 
     Users -->|HTTPS / Port 443| Proxy
-    Proxy -->|Web Interface| Frontend
-    Proxy -->|REST API /api/| Backend
+    Proxy -->|Static Web UI| Frontend
+    Proxy -->|REST & SSE /api/| Backend
 
     Backend --> DB
-    Backend --> Storage
     Backend --> LLMGateway
 ```
 
 ### Core Components
 
-1. **Frontend Web UI:** Modern single-page application (Next.js, React 19, 60 FPS interactive canvas), statically served.
-2. **Backend API Gateway:** High-throughput engine (Fastify, TypeScript, Node.js 22) handling JWT/TOTP MFA authentication, RBAC access control, deterministic prompt orchestration, and LLM telemetry.
-3. **Relational Database:** PostgreSQL 17 with cryptographic extensions.
-4. **Object Storage (Optional):** S3-compatible storage (internal MinIO, Ceph, or AWS S3) for document ingestion and BPMN exports.
-5. **AI Inference Gateway:** Sovereign connectors for local LLMs (vLLM, Ollama) or dedicated enterprise cloud endpoints (Azure OpenAI via Private Link, AWS Bedrock via VPC).
+1. **Frontend Web UI:** Static single-page application (`Next.js 16.4`, `React 19`, React Flow BPMN 2.0 canvas), served directly via Nginx or a lightweight static container.
+2. **Backend API Gateway:** `Fastify 5` engine on `Node.js 24 LTS` (`TypeScript`) integrating:
+   * `PolicyEnforcementGateway` (DLP/PII Google `RE2` linear-time engine, `Redact-Before-Persist`),
+   * **`Anydoc`** 100 % RAM-only document ingestion (PDF, Word, Excel, PowerPoint up to 25 MB without persistent disk writes),
+   * isolated `node:worker_threads` sandbox (`64 MB` RAM max, `1,000 ms` CPU max, no network or filesystem access) for analytical calculations,
+   * enterprise identity federation (`OIDC` PKCE, `SAML 2.0`, `SCIM v2.0`, `Break-Glass`),
+   * `OAuth 2.0 / 2.1 PKCE`, native `Microsoft Graph` / `Google Drive`, `MCP`, and Webhook connectors.
+3. **Database (`PostgreSQL 17 + pgvector`):** Mandatory extensions `pgcrypto` and `vector` (`>= 0.8.0`). Stores encrypted LLM API keys, OAuth connector tokens, RAG embeddings, execution artifacts, and the tamper-evident `SHA-256` / `Ed25519` audit chain. **No external S3 or MinIO object store is required.**
+4. **AI Gateways:** 100 % of AI provider gateways and LLM API keys are configured through the secure web interface and stored encrypted in PostgreSQL (`AES-256-GCM` + `HKDF-SHA256`), connecting to local sovereign inference servers (`vLLM`, `Ollama`) or private cloud endpoints (`Azure OpenAI` Private Link, `AWS Bedrock` VPC, `Anthropic`, `OpenAI`, `Google Gemini`, `Mistral`).
 
 ---
 
-## 2. Hardware & Network Prerequisites
+## 2. Hardware, Software & Network Prerequisites
 
 ### Recommended Hardware Matrix
 
-| Deployment Profile | User Count | vCPU | RAM | Storage (NVMe SSD) |
+| Deployment Profile | Active Users | vCPU | RAM | Storage (NVMe SSD) |
 |---|---|---|---|---|
-| **Standard (Departmental)** | 1 to 100 users | 4 vCPU | 8 GB | 50 GB |
-| **Enterprise (Global Organisation)** | 100 to 1,000+ users | 8 vCPU | 16 GB | 150 GB |
-| **High Availability (HA Cluster)** | Multi-node with Patroni | 8 vCPU / node | 16 GB / node | 200 GB replicated |
+| **Standard (Departmental)** | 1 to 100 users | 4 vCPU | 8 GB (+ 4 GB swap) | 60 GB |
+| **Enterprise (Global Organisation)** | 100 to 1,000+ users | 8 vCPU | 16 GB (+ 4 GB swap) | 150 GB |
+| **High Availability (HA Cluster)** | Multi-node with Patroni + Keepalived | 8 vCPU / node | 16 GB / node | 200 GB replicated |
 
-### Host Operating System & Software
+### Host Software & Clock Requirements
 
-* **Operating System:** 64-bit Linux (Debian 12/13, Ubuntu 22.04/24.04 LTS, or RHEL 9 / Rocky Linux 9).
-* **Container Engine:** Docker Engine version 24.0 or newer and Docker Compose v2.20 or newer.
-* **Domain Name (DNS):** A Fully Qualified Domain Name (FQDN), such as `powerprompt.entreprise.local`, pointing to the host server IP.
+* **Operating System:** 64-bit Linux (`Debian 12/13`, `Ubuntu 22.04/24.04 LTS`, or `RHEL 9 / Rocky Linux 9`).
+* **Nginx Reverse Proxy (Critical Security Requirement, F5 Advisory `K000164058`):** **NGINX Open Source `>= 1.30.7` (Stable) or `>= 1.31.9` (Mainline)**, or a distribution package backporting fixes for `CVE-2026-123007` (*NGINX2Shell*), `CVE-2026-123633`, `CVE-2026-121810`, and `CVE-2026-118899` (e.g. Debian 13 `nginx >= 1.26.3-3+deb13u11`). If running an unpatched binary temporarily, disable `http2` and `quic`/`http3` on `listen 443 ssl;`.
+* **Container Engine:** Docker Engine `>= 24.0` and Docker Compose `>= 2.20`.
+* **Native Linux Runtime (Alternative):** `Node.js v24.21.0 LTS` (`>= 24.0.0`), `pnpm 12.21.0+`, `PostgreSQL 17` + `postgresql-17-pgvector`.
+* **Synchronised UTC Clock:** Maximum drift `< 5 s` (target `< 100 ms`) across all nodes for JWT, OIDC, SAML 2.0, PKCE, TOTP MFA, and Ed25519 audit anchors (use internal corporate NTP or paravirtualised `ptp_kvm` in air-gapped VMs).
 
-### Inbound and Outbound Port Allocations
+### Port Allocations
 
-* **Inbound Traffic:**
-  * `443/TCP (HTTPS)`: User traffic to the web application and API (SSL termination at reverse proxy).
-  * `80/TCP (HTTP)`: Automated redirect to HTTPS.
-* **Internal Inter-Service Traffic (Docker Bridge):**
-  * `8080/TCP`: Backend Fastify container (unexposed publicly).
-  * `3000/TCP`: Frontend static web server (unexposed publicly).
-  * `5432/TCP`: PostgreSQL container (accessible exclusively from backend network).
-* **Outbound Traffic:**
-  * Port `443/TCP` to external LLM endpoints (only if utilizing cloud AI providers like Azure OpenAI or Anthropic).
-  * If hosting sovereign local models (vLLM / Ollama), **no external internet access is required**.
+* **Inbound (Internal Network / Corporate VPN):** `443/TCP` (HTTPS) and `80/TCP` (301 redirect to HTTPS).
+* **Internal (Host / Private VLAN only):** `8080/TCP` (Fastify API), `3000/TCP` (Frontend SPA container), `5432/TCP` (PostgreSQL 17).
+* **Outbound (Backend only):**
+  * **100 % Air-Gapped mode (local `vLLM` / `Ollama`, no SaaS connectors):** zero internet egress required.
+  * **Hybrid mode:** allowlisted `443/TCP` egress only (see Section 6).
 
 ---
 
 ## 3. Containerised Deployment via Docker Compose
 
-This deployment pattern provides rapid, isolated, and repeatable provisioning in enterprise environments.
+### Step 1: Directory Setup & Corporate FQDN
 
-### Step 1: Directory Setup
-
-Log in to the host machine and create the deployment directory tree:
+Choose an internal subdomain under your real corporate domain (e.g. `powerprompt.internal.company.com`, resolved exclusively on your internal DNS / VPN). Avoid raw IP addresses, plain HTTP, and `.local` suffixes (rejected by enterprise OAuth/OIDC providers and incompatible with `Secure` session cookies).
 
 ```bash
 sudo mkdir -p /opt/powerprompt && cd /opt/powerprompt
-sudo mkdir -p data/postgres data/uploads config
+sudo mkdir -p data/postgres config backups
 ```
 
 ### Step 2: Container Registry Authentication
-
-Application container images are distributed through a secure enterprise registry. Authenticate the host server using the credentials issued with your enterprise license:
 
 ```bash
 echo "YOUR_ACCESS_TOKEN" | sudo docker login ghcr.io -u YOUR_USERNAME --password-stdin
 ```
 
-### Step 3: Environment Configuration (`.env`)
+### Step 3: Environment File (`/opt/powerprompt/.env`)
 
-Create the `/opt/powerprompt/.env` file:
+Generate unique cryptographic keys following the [On-Premise Cryptographic Keys & Secrets](/installation/secrets-management/) guide, then create `/opt/powerprompt/.env`:
 
-```bash
-sudo nano /opt/powerprompt/.env
-```
-
-Populate the configuration values matching your local infrastructure:
-
-```env
+```dotenv
 # ==============================================================================
-# Power Prompt Enterprise On-Premise Configuration
+# Power Prompt Enterprise v2 On-Premise Configuration
 # ==============================================================================
 NODE_ENV=production
+DEPLOYMENT_MODE=on_premise
+PORT=8080
+HOST=0.0.0.0
 
-# Application URLs (Enterprise FQDN)
-FRONTEND_URL=https://powerprompt.entreprise.local
-BACKEND_URL=https://powerprompt.entreprise.local/api
-ALLOWED_ORIGINS=https://powerprompt.entreprise.local
+# 1. Corporate Domains, Cookies & CORS
+FRONTEND_URL=https://powerprompt.internal.company.com
+API_PUBLIC_URL=https://powerprompt.internal.company.com
+BACKEND_URL=https://powerprompt.internal.company.com
+ALLOWED_ORIGINS=https://powerprompt.internal.company.com
+COOKIE_SECURE=true
+ENABLE_DEMO_RESET_CRON=false
 
-# Internal Container Ports
-FRONTEND_PORT=3000
-BACKEND_PORT=8080
-DATABASE_PORT=5432
-
-# PostgreSQL 17 Configuration
+# 2. PostgreSQL 17 + pgvector
 POSTGRES_DB=powerprompt_prod
 POSTGRES_USER=pp_admin
-POSTGRES_PASSWORD=DefineAStrongPasswordHere!2026
+POSTGRES_PASSWORD=CHANGE_ME_DB_PASSWORD_32_ALPHANUM
 DB_HOST=database
 DB_PORT=5432
+DB_NAME=powerprompt_prod
+DB_USER=pp_admin
+DB_PASSWORD=CHANGE_ME_DB_PASSWORD_32_ALPHANUM
+DB_SSL=false
+PP_DB_MAINTENANCE_URL=postgresql://pp_admin:CHANGE_ME_DB_PASSWORD_32_ALPHANUM@database:5432/powerprompt_prod
 
-# Cryptographic Keys (Generate with OpenSSL)
-# Generate via: openssl rand -base64 32
-JWT_SECRET=your_random_jwt_secret_at_least_32_characters_here
+# 3. Mandatory Cryptographic Secrets (Fail-Closed Startup)
+JWT_SECRET=CHANGE_ME_JWT_SECRET_BASE64URL
+ORIGIN_KEY=CHANGE_ME_ORIGIN_KEY_BASE64URL
+DATA_ENCRYPTION_KEY=CHANGE_ME_64_HEX_CHARS_AES_256_GCM
+PP_PSEUDONYMIZATION_MASTER_KEY=CHANGE_ME_64_HEX_CHARS_HMAC_SHA256
 
-# Generate via: openssl rand -hex 32 (exact 64 hex characters for AES-256-GCM)
-DATA_ENCRYPTION_KEY=your_64_hex_character_key_for_aes_256_gcm_storage_encryption
+# Ed25519 Audit Chain Anchoring (PKCS#8 DER base64 + quoted JSON SPKI DER base64 map)
+SECURITY_AUDIT_SIGNING_KEY_ID=key-2026-11-onprem
+SECURITY_AUDIT_SIGNING_KEY=CHANGE_ME_ED25519_PRIVATE_PKCS8_DER_BASE64
+SECURITY_AUDIT_VERIFY_KEYS='{"key-2026-11-onprem":"CHANGE_ME_ED25519_PUBLIC_SPKI_DER_BASE64"}'
 
-# Primary AI Gateway Configuration
-# Example with sovereign local inference:
-LLM_PROVIDER=openai-compatible
-OPENAI_BASE_URL=http://vllm.entreprise.local:8000/v1
-OPENAI_API_KEY=local-token-not-evaluated
-DEFAULT_LLM_MODEL=meta-llama/Llama-3.3-70B-Instruct
+# 4. Extension Pinning & Internal Outbound CIDR Allowlist (anti-SSRF)
+ALLOWED_EXTENSION_IDS=
+ON_PREMISE_ALLOWED_INTERNAL_CIDRS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+
+# 5. Offline Deterministic RAG Embeddings (enable if no external embedding API is configured)
+PP_FORCE_DETERMINISTIC_EMBEDDINGS=true
+
+# 6. Initial SUPER_ADMIN Bootstrap (remove SEED_PASSWORD immediately after first login!)
+SEED_ADMIN_EMAIL=ai-admin@company.com
+SEED_PASSWORD=CHANGE_ME_INITIAL_STRONG_PASSWORD_ONCE
 ```
 
-Enforce strict access permissions on this file:
+> **LLM API Keys:** Never place `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or any LLM secret in `.env`. 100 % of AI provider gateways and LLM API keys are configured via the secure web interface (`ADMINISTRATION > System Setup` and `OPERATIONS > Organisation > API Keys`) and stored encrypted with `AES-256-GCM` in PostgreSQL.
+
+Lock down permissions immediately:
 
 ```bash
 sudo chmod 600 /opt/powerprompt/.env
 sudo chown root:root /opt/powerprompt/.env
 ```
 
-### Step 4: Docker Compose Manifest (`docker-compose.yml`)
+### Step 4: Docker Compose Manifest (`/opt/powerprompt/docker-compose.yml`)
 
-Create `/opt/powerprompt/docker-compose.yml`:
+Use the official **`pgvector/pgvector:pg17`** image so the `vector` extension is available:
 
 ```yaml
-version: '3.8'
-
 services:
   database:
-    image: postgres:17-alpine
+    image: pgvector/pgvector:pg17
     container_name: powerprompt-db
     restart: unless-stopped
     environment:
@@ -177,236 +179,225 @@ services:
       retries: 5
 
   backend:
-    image: ghcr.io/digital-business-services/powerprompt-backend:latest
+    image: ghcr.io/digital-business-services/powerprompt-backend:v2.0
     container_name: powerprompt-backend
     restart: unless-stopped
     env_file: .env
-    environment:
-      DB_HOST: database
-      DB_PORT: 5432
-      DB_NAME: ${POSTGRES_DB}
-      DB_USER: ${POSTGRES_USER}
-      DB_PASSWORD: ${POSTGRES_PASSWORD}
     depends_on:
       database:
         condition: service_healthy
     networks:
       - powerprompt-net
-    expose:
-      - "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
 
   frontend:
-    image: ghcr.io/digital-business-services/powerprompt-frontend:latest
+    image: ghcr.io/digital-business-services/powerprompt-frontend:v2.0
     container_name: powerprompt-frontend
     restart: unless-stopped
     env_file: .env
-    ports:
-      - "127.0.0.1:3000:80"
     depends_on:
       - backend
     networks:
       - powerprompt-net
+    ports:
+      - "127.0.0.1:3000:80"
 
 networks:
   powerprompt-net:
     driver: bridge
 ```
 
-### Step 5: Service Bootstrapping & Database Initialization
-
-1. Pull the container images and launch the services:
+### Step 5: Database Extensions, Migrations & Initial Seed
 
 ```bash
+cd /opt/powerprompt
+
+# 1. Start PostgreSQL first and enable required extensions
+sudo docker compose up -d database
+sudo docker compose exec -T database psql -U "${POSTGRES_USER}" -d "${POSTGRES_DB}" \
+  -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS vector;"
+
+# 2. Launch the full stack
 sudo docker compose up -d
-```
 
-2. Execute initial schema migrations:
-
-```bash
-sudo docker compose exec backend npm run migrate
+# 3. Apply Knex migrations and run the initial bootstrap seed
+sudo docker compose exec backend pnpm knex:migrate
+sudo docker compose exec backend pnpm knex:seed
 ```
 
 ---
 
-## 4. Nginx Reverse Proxy & SSL Configuration
+## 4. Hardened Nginx Reverse Proxy & TLS
 
-In an enterprise production deployment, an Nginx reverse proxy handles organisation TLS/SSL termination and routes traffic to internal containers.
+> **Security Check (`CVE-2026-123007`):** Run `nginx -v` before enabling `http2 on;`. Keep `http2 on;` only on `>= 1.30.7` (Stable), `>= 1.31.9` (Mainline), or a patched distro package (e.g. Debian 13 `1.26.3-3+deb13u11`). Note also that Nginx `add_header` directives inside a `location` block override `server`-level headers, so security headers are explicitly repeated inside `location /`.
 
 Create `/etc/nginx/sites-available/powerprompt.conf`:
 
 ```nginx
 server {
     listen 80;
-    server_name powerprompt.entreprise.local;
+    server_name powerprompt.internal.company.com;
+    server_tokens off;
     return 301 https://$host$request_uri;
 }
 
 server {
-    listen 443 ssl http2;
-    server_name powerprompt.entreprise.local;
+    listen 443 ssl;
+    http2 on; # Remove this line if Nginx binary is < 1.30.7 / unpatched for CVE-2026-123007
+    server_name powerprompt.internal.company.com;
+    server_tokens off;
 
-    # Organisation SSL Certificates
-    ssl_certificate /etc/ssl/certs/powerprompt-entreprise.crt;
-    ssl_certificate_key /etc/ssl/private/powerprompt-entreprise.key;
+    ssl_certificate /etc/ssl/certs/powerprompt-internal.crt;
+    ssl_certificate_key /etc/ssl/private/powerprompt-internal.key;
 
-    # Hardened TLS Settings
     ssl_protocols TLSv1.2 TLSv1.3;
-    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_ciphers HIGH:!aNULL:!MD5:!RC4;
     ssl_prefer_server_ciphers on;
+    client_max_body_size 30m;
 
-    # Security Headers
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
     add_header X-Content-Type-Options "nosniff" always;
-    add_header X-XSS-Protection "1; mode=block" always;
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:;" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https:;" always;
 
-    # Frontend SPA
+    # Block Swagger/OpenAPI endpoints in production
+    location ^~ /api/docs {
+        return 404;
+    }
+
+    # Fastify API (600s timeout for long-running LLM streaming)
+    location /api/ {
+        proxy_pass http://127.0.0.1:8080/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_buffering off;
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 600s;
+        proxy_read_timeout 600s;
+    }
+
+    # Static SPA (repeat security headers because Cache-Control is set here)
     location / {
         proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto https;
-        proxy_cache_bypass $http_upgrade;
-    }
 
-    # API Gateway
-    location /api/ {
-        proxy_pass http://127.0.0.1:8080/;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto https;
-        
-        # Extended timeouts for long-running AI inference
-        proxy_connect_timeout 60s;
-        proxy_send_timeout 180s;
-        proxy_read_timeout 180s;
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https:;" always;
     }
 }
 ```
 
-Enable the configuration and reload Nginx:
-
 ```bash
-sudo ln -s /etc/nginx/sites-available/powerprompt.conf /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo systemctl reload nginx
+sudo ln -sf /etc/nginx/sites-available/powerprompt.conf /etc/nginx/sites-enabled/powerprompt.conf
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ---
 
-## 5. Enterprise AI Gateway Integration
+## 5. Connecting Enterprise AI Gateways
 
-Power Prompt connects to AI providers according to your organization's regulatory boundaries:
-
-### Option 1: Sovereign Local LLMs (Zero Cloud Egress)
-
-When corporate security policies prohibit external cloud communication:
-1. Deploy an inference server (e.g. **vLLM** or **Ollama**) on internal hardware equipped with GPUs (Nvidia RTX, A100, or H100).
-2. Configure environment variables in `/opt/powerprompt/.env`:
-   ```env
-   LLM_PROVIDER=openai-compatible
-   OPENAI_BASE_URL=http://vllm.entreprise.local:8000/v1
-   OPENAI_API_KEY=local-token-not-evaluated
-   DEFAULT_LLM_MODEL=meta-llama/Llama-3.3-70B-Instruct
-   ```
-3. No data leaves the corporate intranet.
-
-### Option 2: Dedicated Private Cloud Endpoints (Azure OpenAI / AWS Bedrock)
-
-When utilizing dedicated enterprise agreements:
-* **Azure OpenAI:** Specify your private resource endpoint and enterprise subscription key.
-* Communication is routed across dedicated VPN tunnels or Azure ExpressRoute links.
+Configure LLM gateways directly inside the web interface (`ADMINISTRATION > System Setup > Provider gateways`, `System API Keys`, `System Models`, and `ADMINISTRATION > AI Models > Authorised`):
+* **Sovereign Local Inference (Zero Cloud Egress):** Deploy an OpenAI-compatible inference server (`vLLM` or `Ollama`) on internal GPU hardware, allow its subnet in `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`, and register its private URL in `Provider gateways`.
+* **Private Cloud Endpoints (`Azure OpenAI` / `AWS Bedrock`):** Register your Private Link / VPC endpoint URL and organisation API keys in `OPERATIONS > Organisation > API Keys`.
 
 ---
 
-## 6. Post-Installation Verification (Smoke Tests)
+## 6. OAuth 2.0/2.1, Microsoft Graph, Google Drive & MCP Connectors
 
-Validate operational status with the following sequence:
+Power Prompt supports delegated user connectors (`Microsoft SharePoint & OneDrive`, `Microsoft Outlook & Calendar`, `Google Drive`), remote or internal MCP servers (`Notion`, `Atlassian`, `Miro`, internal MCP), and Webhooks (`n8n`, `Power Automate`) **without exposing your On-Premise instance to the public internet**:
+* The backend only initiates **outbound** `443/TCP` HTTPS connections to approved providers.
+* The OAuth redirect URI (`https://powerprompt.internal.company.com/api/v1/integrations/oauth/callback`) is followed strictly by the user's browser inside your corporate network or VPN.
 
-### 1. Inspect Container Health
+| Connector | Required Outbound `443/TCP` Hosts (Backend only) |
+|---|---|
+| **Microsoft SharePoint & OneDrive** | `login.microsoftonline.com`, `graph.microsoft.com`, `*.sharepoint.com`, `*.1drv.com` |
+| **Microsoft Outlook & Calendar** | `login.microsoftonline.com`, `graph.microsoft.com` |
+| **Google Drive (Google Workspace)** | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` |
+| **Open SaaS MCP Servers (DCR)** | `mcp.notion.com`, `mcp.atlassian.com`, `mcp.miro.com` (if enabled) |
+| **Internal Automations & MCP** | Private LAN/VLAN endpoints allowlisted in `ON_PREMISE_ALLOWED_INTERNAL_CIDRS` |
+
+> **Known Vendor Whitelist Limitation (`Canva`, `Figma`):** Hosted MCP servers operated by Canva and Figma enforce closed partner redirect-URI whitelists and reject private corporate domains in public DCR. In On-Premise environments, prioritise native connectors (`SharePoint`, `Outlook`, `Google Drive`), open MCP servers (`Notion`, `Atlassian`, `Miro`), internal MCP servers, and Webhooks (`n8n`, `Power Automate`).
+
+---
+
+## 7. First Login Bootstrap, MFA, Break-Glass & SSO / SCIM v2.0
+
+1. **Initial `SUPER_ADMIN` Login:** Navigate to `https://powerprompt.internal.company.com` and sign in using the `SEED_ADMIN_EMAIL` / `SEED_PASSWORD` credentials seeded in Step 5.
+2. **Harden & Purge `SEED_PASSWORD`:** Change the password immediately in **Personal Space > Security**, activate **TOTP MFA**, store recovery codes in your enterprise vault, then **remove `SEED_PASSWORD`** from `/opt/powerprompt/.env` and restart the backend container.
+3. **Designate & Test a `Break-Glass Administrator`:** Create or designate a dedicated emergency account with mandatory TOTP MFA and verify login at `https://powerprompt.internal.company.com/login?emergency=1` (`30 min` non-renewable session, fail-closed audit). Never enable `Enforce SSO` before verifying Break-Glass access.
+4. **Configure Identity Federation (`OIDC` / `SAML 2.0` / `SCIM v2.0`):** Open **ADMINISTRATION > System Setup > Identity & SSO** (`/system-setup?tab=identity`), enter your IdP metadata (Entra ID, Okta, Keycloak, Ping, Google Workspace), configure **Group Mapping**, and generate your SCIM Bearer token.
+5. **Sandbox Test & Enforce SSO:** Run **`[ Test SSO connection ]`** (`SSO_TEST`) to verify signatures and group mapping safely before enabling **`Enforce SSO`**.
+
+---
+
+## 8. Post-Installation Verification (`Smoke Tests`)
 
 ```bash
+# 1. Verify container status and UTC clock drift (< 5 s)
 sudo docker compose ps
+date -u "+%Y-%m-%d %H:%M:%S UTC"
+
+# 2. Verify canonical API health endpoint (expected: HTTP 200)
+curl -sS https://powerprompt.internal.company.com/api/system/health
+
+# 3. Verify hardened security headers and absence of Nginx version disclosure
+curl -sSI https://powerprompt.internal.company.com | grep -iE "HTTP/|server:|strict-transport-security|content-security-policy|x-frame-options|x-content-type-options"
+
+# 4. Confirm /api/docs is blocked in production (expected: 404)
+curl -s -o /dev/null -w "API_DOCS_STATUS=%{http_code}\n" https://powerprompt.internal.company.com/api/docs
 ```
-
-All containers must display status `Up` (healthy for PostgreSQL).
-
-### 2. Verify API Health Endpoint
-
-```bash
-curl -k https://powerprompt.entreprise.local/api/health
-```
-
-Expected JSON response:
-
-```json
-{
-  "status": "ok",
-  "database": "connected",
-  "version": "1.0.0",
-  "timestamp": "2026-09-27T10:00:00.000Z"
-}
-```
-
-### 3. Super Administrator Initial Login
-
-1. Navigate to `https://powerprompt.entreprise.local` in your browser.
-2. Authenticate using the bootstrap credentials provided with your deployment package.
-3. Immediately enable Multi-Factor Authentication (TOTP MFA) on the super-administrator profile.
-4. Configure initial organizations, teams, and collaborative workspaces.
 
 ---
 
-## 7. Operations, Backups & Maintenance
+## 9. Backups, GDPR Erasure Replay & Upgrades
 
-### Automated Daily Database Backup
-
-Configure a cron schedule for automated encrypted database dumps:
+### Automated Daily Binary Backup (`pg_dump -Fc`)
 
 ```bash
-sudo crontab -e
+0 2 * * * docker compose -f /opt/powerprompt/docker-compose.yml exec -T database pg_dump -U pp_admin -Fc -b --no-owner --no-privileges powerprompt_prod > /opt/powerprompt/backups/pp_$(date +\%Y\%m\%d).dump && sha256sum /opt/powerprompt/backups/pp_$(date +\%Y\%m\%d).dump > /opt/powerprompt/backups/pp_$(date +\%Y\%m\%d).dump.sha256
 ```
 
-Add the following job to execute every night at 02:00:
+### Mandatory Post-Restore GDPR Replay (Article 17)
+
+After restoring any historical PostgreSQL backup, run the erasure replay job so previously erased user data (`erasure_replay_list`) is never resurrected:
 
 ```bash
-0 2 * * * docker compose -f /opt/powerprompt/docker-compose.yml exec -T database pg_dump -U pp_admin powerprompt_prod | gzip > /opt/powerprompt/data/backup_pp_$(date +\%Y\%m\%d).sql.gz
+cd /opt/powerprompt
+sudo docker compose exec backend pnpm gdpr:replay-erasures --dry-run
+sudo docker compose exec backend pnpm gdpr:replay-erasures
 ```
 
 ### Version Upgrade Procedure
 
-When a new container release is published:
-
 ```bash
 cd /opt/powerprompt
-
-# 1. Create a snapshot backup before upgrading
-docker compose exec -T database pg_dump -U pp_admin powerprompt_prod > backup_pre_upgrade.sql
-
-# 2. Pull the latest verified images
+TS=$(date +%Y%m%d_%H%M%S)
+sudo docker compose exec -T database pg_dump -U pp_admin -Fc -b --no-owner --no-privileges powerprompt_prod > "backups/pre_upgrade_${TS}.dump"
 sudo docker compose pull
-
-# 3. Restart container instances
 sudo docker compose up -d
-
-# 4. Apply database schema migrations
-sudo docker compose exec backend npm run migrate
+sudo docker compose exec backend pnpm knex:migrate
+curl -sS https://powerprompt.internal.company.com/api/system/health
 ```
 
 ---
 
-## 8. Technical Support & Assistance
+## 10. Technical Support
 
-For operational inquiries or escalation:
 * **Documentation Portal:** [https://doc.powerprompt.eu](https://doc.powerprompt.eu)
 * **Technical Support:** `support@powerprompt.eu`
-* **Required Diagnostic Information:**
-  1. Current Power Prompt version.
-  2. Health check output: `curl https://your-domain/api/health`.
-  3. Recent backend logs: `sudo docker compose logs --tail=50 backend`.
+* **Diagnostic Bundle (never include `.env` or secret keys):** Power Prompt version, `nginx -v`, `/api/system/health` output, and `sudo docker compose logs --tail=50 backend`.

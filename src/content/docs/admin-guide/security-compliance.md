@@ -1,6 +1,6 @@
 ---
 title: "Security, Audit Trail, and Compliance"
-description: "Data encryption, immutable event logging, retention policies, and GDPR / SOC 2 compliance frameworks."
+description: "Data encryption, immutable event logging, AI governance policies, DLP/PII guardrails, and GDPR / EU AI Act / NIS2 / SOC 2 alignment."
 ---
 
 Power Prompt embeds enterprise-grade security and regulatory compliance controls into its architectural foundation.
@@ -9,34 +9,63 @@ Power Prompt embeds enterprise-grade security and regulatory compliance controls
 
 ## 1. Cryptographic Protection and Data Encryption
 
-Safeguarding proprietary prompt assets and API credentials relies on stringent cryptographic controls:
-* **Encryption in Transit:** All client, API, and extension traffic is encrypted using TLS 1.3 with forward-secret cipher suites.
-* **Encryption at Rest:** Prompt instruction text, metadata, version revisions, and model secrets are encrypted at rest in the database using industry-standard **AES-256**.
-* **Key Management & Rotation:** Master data encryption keys support scheduled rotation in alignment with corporate cybersecurity policies.
+Safeguarding proprietary AI assets, API credentials, and OAuth tokens relies on stringent cryptographic controls:
+* **Encryption in Transit:** All client, API, and extension traffic is encrypted using TLS 1.2 / TLS 1.3 with hardened cipher suites, `HSTS`, and `Content-Security-Policy` headers.
+* **Encryption at Rest (`AES-256-GCM` + `HKDF-SHA256`):** Provider API keys (BYOK), MFA secrets, OAuth 2.0/2.1 connector tokens (bound to `tenantId:userId:toolId`), and execution artifacts are encrypted in PostgreSQL 17 using **AES-256-GCM** with tenant-scoped key derivation (`HKDF-SHA256`).
+* **Hardened Sessions & Identity Federation:** Sessions rely on `HttpOnly; Secure; SameSite=Lax` refresh cookies with atomic rotation, reinforced by TOTP MFA, **SSO (`OIDC` PKCE / `SAML 2.0`)**, **`SCIM v2.0`** directory provisioning, `Enforce SSO`, and an audited `Break-Glass` emergency administrator workflow.
 
 ---
 
 ## 2. Comprehensive Security Audit Trail
 
-To satisfy enterprise compliance and regulatory audit mandates, Power Prompt records an immutable log of system events:
-* **Authentication Events:** Timestamps of successful logins, failed attempts, MFA challenges, and session renewals.
-* **Prompt Lifecycle Actions:** Full provenance for prompt creation, editing, deletion, version rollback, and category moves.
-* **Access Control Shifts:** Records of role reassignments, permission changes, and team modifications.
-* **Member Lifecycle:** History of dispatched invitations, account activations, and member offboarding.
-* **Data Ingestion & Exports:** Logging of batch imports, telemetry exports, and report downloads.
-* **Infrastructure Operations:** Modification of system settings, API key provisioning, and model whitelist shifts.
+To satisfy enterprise compliance and regulatory audit mandates, Power Prompt records an immutable, append-only log of system and AI execution events:
+* **Tamper-Evident Cryptographic Chain:** Security audit logs (`security_audit_events`) are partitioned and linked via a **SHA-256** hash chain sealed by **Ed25519** cryptographic anchors (`audit_chain_anchors`).
+* **Authentication & Identity Events:** Timestamps of successful logins, failed attempts, MFA challenges, SSO/SCIM provisioning events, and `Break-Glass` sessions.
+* **AI Asset & Execution Traceability (`Execution Ledger`):** Full provenance for Prompt, Skill, Agent, Knowledge, Policy, and BPMN Process lifecycle actions and runtime executions.
+* **Access Control & Governance Shifts:** Records of role reassignments, DLP/policy edits, API key provisioning, and authorised model updates.
 
-Audit trail streams are tamper-evident and can be exported to enterprise SIEM platforms.
+Audit trail records are tamper-evident and can be exported in structured formats for compliance reviews and external oversight.
 
 ---
 
 ## 3. Regulatory Compliance
 
-Power Prompt supports major international and European compliance standards:
+Power Prompt is designed to support major European and international regulatory frameworks:
 * **General Data Protection Regulation (GDPR):**
-  * Built-in support for data subject rights (erasure, rectification, and portability).
-  * Formal zero-retention and zero-training guarantees on prompt content.
-  * EU sovereign hosting or dedicated On-Premise deployment within customer data centres.
-* **SOC 2 Type II Alignment:** Adherence to Trust Services Criteria regarding security, availability, and processing integrity.
-* **Retention Policies:** Configurable retention periods for historical versions and test execution logs.
-* **Resilience and Backup:** Automated snapshot schedules and verified disaster recovery playbooks.
+  * Built-in support for data subject rights (access/portability Art. 15 & 20, erasure Art. 17 across execution artifacts, logs, memories, and connector tokens, plus post-restore erasure replay).
+  * Formal zero-training guarantees on prompt and document content.
+  * 100 % EU sovereign SaaS hosting or dedicated On-Premise deployment within customer datacentres.
+* **EU AI Act (`Regulation (EU) 2024/1689`):** Built-in AI System Registry (`/governance?tab=eu-ai-act`), Art. 12 immutable execution ledger, and Art. 14 Human-in-the-Loop (`HITL`) approval controls.
+* **NIS2, DORA & SOC 2 Alignment:** Strong tenant isolation (`1 Account = 1 Organisation`), runtime `node:worker_threads` isolation for analytical sandboxing, SSRF egress protection, and structured retention and disaster recovery procedures.
+
+---
+
+## 4. Enterprise AI Governance Policies and DLP & PII Guardrail Engine
+
+Under **OPERATIONS > Governance** (`/governance`), Power Prompt enforces deterministic guardrails across all AI executions (`Power Chat`, `Skills`, `Agents`, `BPMN Processes`, and API calls) via the **`PolicyEnforcementGateway`**.
+
+### 4.1. Three Enterprise Policy Levels (`/governance?tab=policies`)
+Every organisation is provisioned with 3 baseline governance policies covering its teams (evaluated under the **Most Restrictive Wins** rule when multiple policies apply):
+* **Standard (`Corporate Standard AI Governance`)**: default organisation policy, automatic redaction (`REDACT`) of financial and national identifiers (`IBAN`, `SSN`, `CREDIT_CARD`).
+* **Strict (`Strict GDPR & Sensitive Data Protection`)**: tailored for HR, Legal, and Finance teams, extending redaction to personal contact details (`EMAIL`, `PHONE`) and enforcing Human-in-the-Loop (`HITL`) approval on external or write tools.
+* **Critical (`Critical Zero-Trust & Regulated Operations`)**: tailored for regulated operations (NIS2, DORA, Executive), immediately blocking (`BLOCK`) any request containing sensitive data and enforcing ephemeral chat sessions.
+
+### 4.2. The 3 DLP Rule Types (`/governance?tab=dlp`)
+The **DLP & PII Rules** catalogue serves as the single source of truth for configuring rule scope by organisation and by policy security level (`Standard`, `Strict`, `Critical`). It supports **3 complementary rule types**:
+
+| UI Type | Internal Code | Origin | Detection Mechanism | Concrete Example |
+|---|---|---|---|---|
+| **1. Built-in PII (`Natif PII`)** | `BUILTIN` | System (pre-installed) | Regular expression + **mathematical or contextual validation** eliminating false positives | IBAN, Credit card, National ID / SSN, Email, Phone |
+| **2. Keywords (`Mots clés`)** | `KEYWORD` | Administrator | Comma-separated term list, **case-insensitive** with automatic **word boundaries (`\b`)** | `Project Titan, Merger 2026, Client Alpha` |
+| **3. Regex (`Expressions`)** | `REGEX` | Administrator | Custom structured pattern compiled with high-security **Google RE2** (linear-time guarantee) | `DOS-\d{4}-[A-Z]{3}` (e.g. `DOS-2026-LUX`) |
+
+1. **Built-in PII (`BUILTIN`)**: the 5 pre-installed detectors verify official mathematical check digits to prevent masking ordinary numbers:
+   * **IBAN (`IBAN`)**: validates the official **ISO 7064 Modulo 97** checksum.
+   * **Credit Cards (`CREDIT_CARD`)**: validates the **Luhn** algorithm and issuer prefix (13 to 19 digits).
+   * **National Identifiers (`SSN`)**: validates the Luxembourg 13-digit CNS matricule (dual Luhn + Verhoeff check), French 15-digit NIR (Modulo 97 key), and Belgian 11-digit National Register (Modulo 97 key).
+   * **Phone Numbers (`PHONE`)**: detects international/national phone formats while automatically excluding calendar dates (`2026-10-23`) and currency amounts (`12.500,00 EUR`).
+   * **Email Addresses (`EMAIL`)**: validates RFC 5322 structure.
+2. **Keywords (`KEYWORD`)**: allows administrators to enter a comma-separated list of confidential terms (M&A codenames, sensitive clients). Matching is case-insensitive and respects word boundaries (`\b`).
+3. **Regex (`REGEX`)**: captures custom structured corporate identifiers (contract numbers, employee IDs, internal API keys). Every expression is compiled via **Google RE2** and automatically benchmarked against a 100 KB corpus (strict 50 ms maximum budget) to prevent any runtime slowdown.
+
+For each rule, administrators select the applicable policy levels (`Standard Policy`, `Strict Policy`, `Critical Policy`) and enforcement action (`Inherit from policy`, `Redact data`, or `Block request`) directly inside the DLP rule modal.

@@ -1,44 +1,66 @@
-﻿---
-title: "Politique de gestion des secrets"
-description: "Règles de génération, rotation et stockage sécurisé des clés cryptographiques et secrets applicatifs."
+---
+title: "Clés cryptographiques et secrets On-Premise"
+description: "Guide de référence pour générer, configurer et protéger les clés cryptographiques d'un déploiement Power Prompt On-Premise."
 ---
 
-La sécurité des données et des clés d'API au sein de Power Prompt repose sur un chiffrement de niveau militaire et une séparation étanche des secrets.
+Ce guide décrit les variables cryptographiques obligatoires pour exploiter **Power Prompt Enterprise** au sein de votre propre infrastructure privée (datacenter sur site ou cloud privé souverain).
 
 ---
 
-## 1. Principes fondamentaux
+## 1. Principes fondamentaux de sécurité
 
-1. **Zéro secret en clair dans le code :** Aucun mot de passe, secret de hachage ou token API n'est codé en dur dans les images logicielles.
-2. **Permissions strictes sur l'hôte :** Tout fichier contenant des variables sensibles doit être verrouillé en `chmod 600` et appartenir à l'utilisateur d'exploitation.
-3. **Chiffrement au repos (AES-256-GCM) :** Les clés API d'équipe et les clés d'infrastructure sont chiffrées avant leur écriture dans la base PostgreSQL 17 à l'aide de la clé maîtresse `DATA_ENCRYPTION_KEY`.
+1. **Démarrage Fail-Closed :** le serveur applicatif refuse de démarrer si une variable cryptographique obligatoire est absente ou mal formée. Aucun secret par défaut ni mot de passe codé en dur n'existe dans les images logicielles.
+2. **Permissions strictes sur l'hôte :** centralisez les variables dans un fichier unique (`/opt/powerprompt/.env` sous Docker Compose ou `/etc/powerprompt/backend.env` en déploiement Linux natif) verrouillé en `chmod 600` et appartenant à `root` (ou au compte de service dédié).
+3. **Zéro clé API LLM dans `.env` :** 100 % des passerelles fournisseurs, clés API LLM et jetons OAuth de connecteurs sont configurés via l'interface sécurisée et stockés chiffrés dans PostgreSQL 17 en **AES-256-GCM** avec dérivation de clé par organisation (**HKDF-SHA256**).
+4. **Conservation séparée des clés :** sauvegardez `DATA_ENCRYPTION_KEY`, `PP_PSEUDONYMIZATION_MASTER_KEY` et les clés `SECURITY_AUDIT_*` dans votre coffre-fort IT d'entreprise (HSM, HashiCorp Vault, CyberArk, KeePassXC) séparément des sauvegardes de base de données.
 
 ---
 
 ## 2. Génération des clés obligatoires
 
-Lors du déploiement initial, l'administrateur doit générer des clés aléatoires cryptographiquement sûres à l'aide d'OpenSSL :
+Générez des clés uniques à haute entropie sur un poste d'administration sécurisé ou dans votre coffre-fort d'entreprise avant le premier démarrage :
 
-### Clé de session JWT (`JWT_SECRET`)
-Utilisée pour signer les jetons d'authentification utilisateur :
 ```bash
-openssl rand -base64 32
-```
-*Copiez la chaîne générée (minimum 32 caractères) dans la variable `JWT_SECRET`.*
+# 1. Mot de passe PostgreSQL (32 caractères alphanumériques compatibles URI)
+openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 32
 
-### Clé de chiffrement des données (`DATA_ENCRYPTION_KEY`)
-Utilisée par le coffre-fort applicatif pour chiffrer les clés API et les données sensibles avec AES-256-GCM :
-```bash
+# 2. JWT_SECRET et ORIGIN_KEY (exécuter 2 fois pour obtenir 2 secrets distincts)
+openssl rand -base64 48 | tr -d '\n'
+
+# 3. DATA_ENCRYPTION_KEY et PP_PSEUDONYMIZATION_MASTER_KEY (exécuter 2 fois : 64 car. hex exacts)
 openssl rand -hex 32
+
+# 4. Paire de clés Ed25519 pour le scellement de la chaîne d'audit
+# IMPORTANT : ne jamais utiliser openssl rand -hex 32 pour SECURITY_AUDIT_SIGNING_KEY.
+# Le service d'ancrage exige PKCS#8 DER base64 (privée) et SPKI DER base64 (publique).
+docker run --rm node:24-alpine node -e '
+const crypto = require("crypto");
+const { privateKey, publicKey } = crypto.generateKeyPairSync("ed25519");
+console.log("SECURITY_AUDIT_SIGNING_KEY=" + privateKey.export({ type: "pkcs8", format: "der" }).toString("base64"));
+console.log("PUBLIC_SPKI_B64=" + publicKey.export({ type: "spki", format: "der" }).toString("base64"));
+'
 ```
-*Cette commande produit une chaîne de 64 caractères hexadécimaux représentant 256 bits d'entropie.*
 
 ---
 
-## 3. Matrice des variables de sécurité
+## 3. Matrice des variables cryptographiques
 
-| Variable | Longueur minimale | Emplacement | Rôle |
-|---|---|---|---|
-| `JWT_SECRET` | 32 caractères | `.env` | Signature et vérification des jetons d'authentification |
-| `DATA_ENCRYPTION_KEY` | 64 caractères hex | `.env` | Chiffrement symétrique AES-256-GCM des clés en base de données |
-| `POSTGRES_PASSWORD` | 24 caractères | `.env` | Mot de passe de connexion à l'instance PostgreSQL 17 |
+| Variable | Format attendu | Rôle |
+|---|---|---|
+| `DB_PASSWORD` | 32 car. alphanumériques | Authentification de l'application sur PostgreSQL 17 |
+| `PP_DB_MAINTENANCE_URL` | URI PostgreSQL | Connexion dédiée à la purge des partitions expirées du journal d'audit sécurité |
+| `JWT_SECRET` | `>= 32` car. Base64URL | Signature des jetons d'accès JWT (les refresh tokens sont hachés `SHA-256` en base) |
+| `ORIGIN_KEY` | `>= 32` car. Base64URL | Jeton de liaison origine / reverse proxy |
+| `DATA_ENCRYPTION_KEY` | Exactement 64 car. hex (256 bits) | Clé maître `AES-256-GCM` + `HKDF-SHA256` (clés LLM, secrets MFA, jetons OAuth 2.1, artefacts) |
+| `PP_PSEUDONYMIZATION_MASTER_KEY` | Exactement 64 car. hex (256 bits) | Clé maître HMAC-SHA256 de pseudonymisation des journaux |
+| `SECURITY_AUDIT_SIGNING_KEY_ID` | Identifiant de clé | Identifiant de la clé Ed25519 active (ex. `key-2026-11-onprem`) |
+| `SECURITY_AUDIT_SIGNING_KEY` | Ed25519 PKCS#8 DER base64 | Clé privée scellant les enregistrements `audit_chain_anchors` |
+| `SECURITY_AUDIT_VERIFY_KEYS` | Objet JSON quoté `key_id -> SPKI DER base64` | Clés publiques conservées pour vérifier les ancres d'audit actives et historiques |
+
+---
+
+## 4. Hygiène opérationnelle en datacenter client
+
+* **Purger `SEED_PASSWORD` après le bootstrap :** dès la première connexion du compte `SUPER_ADMIN`, le changement de mot de passe et l'activation du MFA TOTP, supprimez la ligne `SEED_PASSWORD` du fichier `.env` et redémarrez le backend.
+* **Conserver les clés publiques historiques :** lors d'une rotation de la clé Ed25519 selon la politique de votre entreprise, conservez les anciennes clés publiques dans `SECURITY_AUDIT_VERIFY_KEYS` sur toute la période de rétention afin de préserver la vérifiabilité des ancres passées.
+* **Ne jamais changer `DATA_ENCRYPTION_KEY` sans migration :** toute modification de `DATA_ENCRYPTION_KEY` rend illisibles les secrets, clés API, jetons OAuth et artefacts déjà chiffrés en base en l'absence d'une procédure de ré-chiffrement planifiée.

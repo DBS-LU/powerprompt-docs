@@ -1,108 +1,59 @@
 ---
 title: "Datacenter CORS & Network Configuration"
-description: "CORS and network access controls for customer private datacenters."
+description: "Strict CORS allowlists, browser extension pinning, and internal SSRF egress rules for On-Premise deployments."
 ---
 
-
-This guide explains how to configure Cross-Origin Resource Sharing (CORS) and network access controls when deploying Power Prompt into a customer's private datacenter, private cloud, or on-premises infrastructure.
+This guide explains how to configure Cross-Origin Resource Sharing (**CORS**), browser extension allowlists, and outbound private network controls when deploying **Power Prompt Enterprise v2** inside a customer datacenter or private cloud.
 
 ---
 
 ## 1. Overview
 
-When Power Prompt is deployed to a customer's infrastructure with custom corporate domains (e.g. `https://powerprompt.customer.corp` or `https://ai.company.internal`), the Fastify API backend validates incoming browser `Origin` headers against an allowlist to prevent unauthorized third-party cross-site request forgery and cross-origin data access.
+When Power Prompt runs on corporate domains (for example `https://powerprompt.internal.company.com`), the Fastify backend validates browser `Origin` headers against an explicit allowlist to prevent CSRF and unauthorised cross-origin access, while enforcing anti-SSRF rules on outbound requests (`safeOutboundFetch`).
+
+> **Corporate FQDN Requirement:** Use a real internal corporate subdomain resolved via your private DNS or VPN (e.g. `https://powerprompt.internal.company.com`). Avoid raw IP addresses (`http://10.x.x.x`), plain HTTP, and `.local` suffixes, which are incompatible with `Secure` session cookies and rejected as `redirect_uri` by enterprise OAuth/OIDC providers.
 
 ---
 
 ## 2. Configuration Location
 
-All domain and CORS settings are managed via **a single environment configuration file** on the backend node:
-
-- **Production / Datacenter Path**: `/etc/powerprompt/backend.env` or `/opt/powerprompt/.env`
-- **File Permissions**: `chmod 600 /etc/powerprompt/backend.env` (Readable only by `root` / `powerprompt` service user)
-- **Local Development Path**: `apps/backend/.env`
+All domain, CORS, and network allowlist settings reside in a single environment file:
+* **Docker Compose:** `/opt/powerprompt/.env` (`chmod 600`, owned by `root:root`)
+* **Native Linux (systemd):** `/etc/powerprompt/backend.env` (`chmod 600`, owned by `root:powerprompt`)
 
 ---
 
-## 3. Configuration Variables
+## 3. Network & CORS Variables
 
-Set one or more of the following variables in `/etc/powerprompt/backend.env`:
-
-| Variable Name | Description | Example Value | Required? |
+| Variable | Description | Example | Required |
 |---|---|---|---|
-| `FRONTEND_URL` | Primary URL of the frontend Web SPA | `https://powerprompt.customer.corp` | **Recommended** |
-| `BACKEND_URL` | Public/internal base URL of the API gateway | `https://powerprompt.customer.corp/api` | Optional |
-| `ALLOWED_ORIGINS` | Comma-separated list of additional allowed origins | `https://powerprompt.customer.corp,https://portal.customer.corp` | Optional |
+| `DEPLOYMENT_MODE` | Declares On-Premise runtime rules | `on_premise` | **Yes** |
+| `FRONTEND_URL` | Primary HTTPS URL of the web application | `https://powerprompt.internal.company.com` | **Yes** |
+| `API_PUBLIC_URL` / `BACKEND_URL` | HTTPS base URL used for API and OAuth/SSO callbacks | `https://powerprompt.internal.company.com` | **Yes** |
+| `ALLOWED_ORIGINS` | Comma-separated list of additional allowed corporate HTTPS origins | `https://powerprompt.internal.company.com,https://ai.company.com` | Recommended if multi-domain |
+| `COOKIE_SECURE` | Enforces `Secure` flag on `HttpOnly` refresh cookies | `true` | **Yes** |
+| `ALLOWED_EXTENSION_IDS` | **Strict allowlist** of permitted browser extension IDs (`chrome-extension://<id>`) | `abcdef1234567890abcdef1234567890` | Required if the browser extension is deployed |
+| `ON_PREMISE_ALLOWED_INTERNAL_CIDRS` | Private RFC 1918 CIDRs permitted for **outbound** backend calls (local vLLM/Ollama, internal MCP servers, n8n) | `10.0.0.0/8,172.16.0.0/12,192.168.0.0/16` | Recommended On-Premise |
 
 ---
 
-## 4. Example Production Customer Configuration (`/etc/powerprompt/backend.env`)
+## 4. Production Security Behaviour
 
-```env
-# ==============================================================================
-# Power Prompt Enterprise Backend Environment Configuration
-# Datacenter: Customer On-Premises Cluster
-# ==============================================================================
-
-# Server Runtime
-NODE_ENV=production
-PORT=8080
-HOST=0.0.0.0
-
-# ------------------------------------------------------------------------------
-# 1. Customer Domains & CORS Allowlist
-# ------------------------------------------------------------------------------
-FRONTEND_URL=https://ai.customer-corp.com
-BACKEND_URL=https://ai.customer-corp.com/api
-ALLOWED_ORIGINS=https://ai.customer-corp.com,https://portal.customer-corp.com
-
-# ------------------------------------------------------------------------------
-# 2. Database Connection (PostgreSQL 17)
-# ------------------------------------------------------------------------------
-DB_HOST=database
-DB_PORT=5432
-DB_NAME=powerprompt_prod
-DB_USER=pp_user_blue
-DB_PASSWORD=SecureCustomerGeneratedPassword123!
-DB_SSL=false
-
-# ------------------------------------------------------------------------------
-# 3. Security Secrets (Must be unique per customer deployment)
-# ------------------------------------------------------------------------------
-JWT_SECRET=customer-unique-jwt-secret-min-32-characters
-DATA_ENCRYPTION_KEY=customer-unique-64-hex-char-encryption-key-for-aes-256-gcm
-```
+1. **No Wildcard Browser Extension Origin:** In production, wildcard `chrome-extension://*` origins are **rejected**. Only explicit extension identifiers listed in `ALLOWED_EXTENSION_IDS` are accepted.
+2. **Outbound SSRF Protection (`safeOutboundFetch`):** By default, outbound backend calls block private IPv4/IPv6 ranges and cloud metadata endpoints (`169.254.169.254`). In On-Premise deployments, list only the specific internal subnets hosting your local LLM inference servers (`vLLM`/`Ollama`), internal MCP servers, or automation tools (`n8n`) inside `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`.
+3. **Server-to-Server Requests (No `Origin` Header):** Health probes (`/api/system/health`), monitoring scripts, and backend API clients sending no `Origin` header bypass browser CORS checks while remaining strictly subject to API key or token authentication.
 
 ---
 
-## 5. Built-in Zero-Configuration Allowlist
+## 5. Applying Changes
 
-The Power Prompt backend includes automatic origin detection out-of-the-box:
-
-1. **Private Corporate Subnets (RFC 1918)**:
-   - `10.0.0.0/8` (e.g. `http://10.0.1.10:3000`, `http://10.200.1.5:3000`)
-   - `172.16.0.0/12` (e.g. `http://172.20.0.15`)
-   - `192.168.0.0/16` (e.g. `http://192.168.1.100`)
-   - `localhost` / `127.0.0.1` (Local testing and reverse proxies)
-   - *All internal IP addresses within these ranges are accepted automatically without explicit configuration.*
-
-2. **Power Prompt Browser Extensions**:
-   - All browser extension origins (`chrome-extension://*`) are accepted by default to allow side-panel extension functionality.
-
-3. **Non-Browser / Server-to-Server Requests**:
-   - Health checks, monitoring daemons, curl, and backend-to-backend API integrations (which send no `Origin` header) are accepted without restriction.
-
----
-
-## 6. How to Apply Changes
-
-Whenever you modify the configuration file on the server, restart the services to reload:
+After editing your environment file, restart the backend service:
 
 ```bash
-# For Docker Compose deployments:
+# Docker Compose
 cd /opt/powerprompt && sudo docker compose restart backend
 
-# For native Linux systemd deployments:
+# Native Linux systemd
 sudo systemctl restart powerprompt-backend
 sudo journalctl -u powerprompt-backend -n 25 --no-pager
 ```

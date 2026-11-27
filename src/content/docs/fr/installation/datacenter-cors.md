@@ -1,68 +1,59 @@
 ---
-title: "Configuration Réseau & CORS Datacenter"
-description: "Paramétrage du contrôle d'accès réseau et des règles CORS pour les déploiements en datacenter privé."
+title: "Configuration réseau et CORS datacenter"
+description: "Listes blanches CORS strictes, extensions navigateur autorisées et contrôle SSRF des flux internes en déploiement On-Premise."
 ---
 
-
-Ce guide détaille la configuration des règles de partage de ressources cross-origin (**CORS**) et des contrôles d'accès réseau lors du déploiement de Power Prompt au sein du datacenter privé ou du cloud d'entreprise d'un client.
+Ce guide détaille la configuration des règles **CORS**, de la liste blanche des extensions navigateur et des plages réseau internes autorisées en sortie lors d'un déploiement **Power Prompt Enterprise v2** en datacenter privé ou cloud souverain.
 
 ---
 
 ## 1. Vue d'ensemble
 
-Lorsque Power Prompt est déployé sur l'infrastructure d'un client avec des noms de domaine d'entreprise personnalisés (par exemple `https://powerprompt.entreprise.local` ou `https://ai.client.internal`), le backend Fastify valide les en-têtes `Origin` transmis par les navigateurs pour prévenir toute attaque de type CSRF et bloquer les accès cross-origin non autorisés.
+Lorsque Power Prompt fonctionne sur un nom de domaine d'entreprise (par exemple `https://powerprompt.interne.entreprise.com`), le backend Fastify valide strictement l'en-tête HTTP `Origin` des requêtes navigateur contre une liste blanche explicite afin de prévenir les attaques CSRF et accès cross-origin non autorisés, tout en protégeant les appels sortants par un filtre anti-SSRF (`safeOutboundFetch`).
+
+> **Exigence FQDN d'entreprise :** utilisez un sous-domaine privé rattaché au domaine réel de votre organisation, résolu uniquement sur le DNS interne ou via VPN (ex. `https://powerprompt.interne.entreprise.com`). Évitez les adresses IP brutes (`http://10.x.x.x`), le HTTP non chiffré et les suffixes `.local`, incompatibles avec les cookies `Secure` et rejetés comme `redirect_uri` par les fournisseurs OAuth/OIDC.
 
 ---
 
-## 2. Emplacement du fichier de configuration
+## 2. Emplacement de la configuration
 
-Tous les paramètres de domaine et de filtrage CORS sont centralisés dans **un fichier de configuration d'environnement unique** :
-
-* **Chemin en production / datacenter :** `/etc/powerprompt/backend.env` ou `/opt/powerprompt/.env`
-* **Permissions strictes du fichier :** `chmod 600 /etc/powerprompt/backend.env` (accessible uniquement par l'utilisateur système `root` ou `powerprompt`).
+L'ensemble des paramètres de domaine, CORS et filtrage réseau réside dans un fichier d'environnement unique :
+* **Docker Compose :** `/opt/powerprompt/.env` (`chmod 600`, propriétaire `root:root`)
+* **Linux natif (systemd) :** `/etc/powerprompt/backend.env` (`chmod 600`, propriétaire `root:powerprompt`)
 
 ---
 
-## 3. Variables de configuration réseau
+## 3. Variables réseau et CORS
 
-Définissez les variables suivantes dans le fichier de configuration :
-
-| Nom de variable | Rôle | Exemple de valeur | Obligatoire |
+| Variable | Rôle | Exemple | Obligatoire |
 |---|---|---|---|
-| `FRONTEND_URL` | URL principale de l'interface web SPA | `https://powerprompt.entreprise.local` | **Recommandé** |
-| `BACKEND_URL` | URL de base de la passerelle API | `https://powerprompt.entreprise.local/api` | Optionnel |
-| `ALLOWED_ORIGINS` | Liste séparée par des virgules d'origines autorisées | `https://powerprompt.entreprise.local,https://portal.entreprise.local` | Optionnel |
+| `DEPLOYMENT_MODE` | Active les règles runtime On-Premise | `on_premise` | **Oui** |
+| `FRONTEND_URL` | URL HTTPS primaire de l'interface web | `https://powerprompt.interne.entreprise.com` | **Oui** |
+| `API_PUBLIC_URL` / `BACKEND_URL` | URL HTTPS utilisée pour l'API et les callbacks OAuth/SSO | `https://powerprompt.interne.entreprise.com` | **Oui** |
+| `ALLOWED_ORIGINS` | Liste CSV d'origines HTTPS d'entreprise additionnelles | `https://powerprompt.interne.entreprise.com,https://ia.entreprise.com` | Recommandé si multi-domaines |
+| `COOKIE_SECURE` | Impose l'attribut `Secure` sur les cookies `HttpOnly` | `true` | **Oui** |
+| `ALLOWED_EXTENSION_IDS` | **Liste blanche stricte** des identifiants d'extensions navigateur autorisées (`chrome-extension://<id>`) | `abcdef1234567890abcdef1234567890` | Obligatoire si l'extension navigateur est déployée |
+| `ON_PREMISE_ALLOWED_INTERNAL_CIDRS` | Plages privées RFC 1918 autorisées en **sortie** par la protection anti-SSRF (LLM local vLLM/Ollama, serveurs MCP internes, n8n) | `10.0.0.0/8,172.16.0.0/12,192.168.0.0/16` | Recommandé en On-Premise |
 
 ---
 
-## 4. Liste blanche automatique sans configuration (Zero-Config)
+## 4. Comportement de sécurité en production
 
-Le backend Fastify de Power Prompt intègre une détection automatique des origines privées sécurisées :
-
-1. **Sous-réseaux privés d'entreprise (RFC 1918) :**
-   * `10.0.0.0/8` (ex: `http://10.0.1.10:3000`, `http://10.200.1.5:3000`)
-   * `172.16.0.0/12` (ex: `http://172.20.0.15`)
-   * `192.168.0.0/16` (ex: `http://192.168.1.100`)
-   * `localhost` / `127.0.0.1` (tests locaux et proxys inverses)
-   * *Toutes les adresses IP internes situées dans ces plages sont automatiquement acceptées.*
-
-2. **Extensions de navigateur Power Prompt :**
-   * Toutes les origines d'extensions (`chrome-extension://*`) sont autorisées par défaut pour permettre le fonctionnement du volet latéral.
-
-3. **Requêtes serveur à serveur (Server-to-Server) :**
-   * Les sondes de santé, scripts de monitoring, commandes curl et intégrations d'API qui ne transmettent pas d'en-tête `Origin` sont acceptées sans restriction.
+1. **Aucun wildcard sur les extensions navigateur :** en production, le motif générique `chrome-extension://*` est **rejeté**. Seuls les identifiants d'extensions déclarés explicitement dans `ALLOWED_EXTENSION_IDS` sont acceptés.
+2. **Protection anti-SSRF en sortie (`safeOutboundFetch`) :** par défaut, le backend bloque tout appel sortant vers les adresses privées IPv4/IPv6 et les endpoints de métadonnées cloud (`169.254.169.254`). En déploiement On-Premise, renseignez uniquement les sous-réseaux internes hébergeant vos serveurs d'inférence locaux (`vLLM`/`Ollama`), vos serveurs MCP internes ou vos automatisations (`n8n`) dans `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`.
+3. **Requêtes serveur à serveur (sans en-tête `Origin`) :** les sondes de santé (`/api/system/health`), outils de supervision et clients API serveur ne sont pas filtrés par CORS et restent soumis à l'authentification par clé API ou jeton.
 
 ---
 
 ## 5. Application des modifications
 
-Après toute modification du fichier de configuration :
+Après toute modification du fichier de configuration, redémarrez le backend :
 
 ```bash
-# Pour un déploiement Docker Compose :
+# Déploiement Docker Compose
 cd /opt/powerprompt && sudo docker compose restart backend
 
-# Pour un déploiement natif Linux systemd :
+# Déploiement natif Linux systemd
 sudo systemctl restart powerprompt-backend
 sudo journalctl -u powerprompt-backend -n 25 --no-pager
 ```
