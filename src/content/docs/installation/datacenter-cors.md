@@ -9,7 +9,7 @@ This guide explains how to configure Cross-Origin Resource Sharing (**CORS**), b
 
 ## 1. Overview
 
-When Power Prompt runs on corporate domains (for example `https://powerprompt.internal.company.com`), the Fastify backend validates browser `Origin` headers against an explicit allowlist to prevent CSRF and unauthorised cross-origin access, while enforcing anti-SSRF rules on outbound requests (`safeOutboundFetch`).
+When Power Prompt runs on corporate domains (for example `https://powerprompt.internal.company.com`), the Fastify backend validates browser `Origin` headers against an explicit allowlist to prevent CSRF and unauthorised cross-origin access, while enforcing built-in outbound SSRF protection.
 
 > **Corporate FQDN Requirement:** Use a real internal corporate subdomain resolved via your private DNS or VPN (e.g. `https://powerprompt.internal.company.com`). Avoid raw IP addresses (`http://10.x.x.x`), plain HTTP, and `.local` suffixes, which are incompatible with `Secure` session cookies and rejected as `redirect_uri` by enterprise OAuth/OIDC providers.
 
@@ -40,7 +40,7 @@ All domain, CORS, and network allowlist settings reside in a single environment 
 ## 4. Production Security Behaviour
 
 1. **No Wildcard Browser Extension Origin:** In production, wildcard `chrome-extension://*` origins are **rejected**. Only explicit extension identifiers listed in `ALLOWED_EXTENSION_IDS` are accepted.
-2. **Outbound SSRF Protection (`safeOutboundFetch`):** By default, outbound backend calls block private IPv4/IPv6 ranges and cloud metadata endpoints (`169.254.169.254`). In On-Premise deployments, list only the specific internal subnets hosting your local LLM inference servers (`vLLM`/`Ollama`), internal MCP servers, or automation tools (`n8n`) inside `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`.
+2. **Outbound SSRF Protection:** By default, outbound backend calls block private IPv4/IPv6 ranges and cloud metadata endpoints (`169.254.169.254`). In On-Premise deployments, list only the specific internal subnets hosting your local LLM inference servers (`vLLM`/`Ollama`), internal MCP servers, or automation tools (`n8n`) inside `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`.
 3. **Server-to-Server Requests (No `Origin` Header):** Health probes (`/api/system/health`), monitoring scripts, and backend API clients sending no `Origin` header bypass browser CORS checks while remaining strictly subject to API key or token authentication.
 
 ---

@@ -19,7 +19,7 @@ La protection des actifs d'IA, des clés API et des jetons OAuth repose sur une 
 ## 2. Journal d'audit et traçabilité intégrale
 
 Pour répondre aux exigences des auditeurs internes et réglementaires, Power Prompt enregistre de façon immuable (append-only) l'ensemble des événements critiques :
-* **Chaîne cryptographique infalsifiable :** le journal d'audit sécurité (`security_audit_events`) est partitionné et chaîné par empreintes **SHA-256**, scellées par des ancrages cryptographiques **Ed25519** (`audit_chain_anchors`).
+* **Chaîne cryptographique infalsifiable :** le journal d'audit sécurité est partitionné et chaîné par empreintes **SHA-256**, scellées par des ancrages cryptographiques **Ed25519**.
 * **Authentification et identité :** horodatage des connexions, échecs, défis MFA, événements SSO/SCIM et sessions `Break-Glass`.
 * **Cycle de vie et exécution IA (`Execution Ledger`) :** traçabilité complète des Prompts, Skills, Agents, bases de connaissances, politiques et processus BPMN, ainsi que de leurs exécutions.
 * **Administration et gouvernance :** enregistrement des changements de rôles, modifications de règles DLP/politiques, gestion des clés API et évolution des modèles homologués.
@@ -35,22 +35,22 @@ Power Prompt s'aligne sur les cadres de conformité européens et internationaux
   * Prise en charge native des droits des personnes (accès/portabilité Art. 15 et 20, droit à l'effacement Art. 17 étendu aux artefacts, journaux, mémoires et jetons connecteurs, avec rejeu post-restauration).
   * Absence de réutilisation ou d'entraînement des modèles sur les données client saisies.
   * Hébergement SaaS 100 % au sein de l'Union européenne ou déploiement On-Premise dédié dans votre datacenter.
-* **EU AI Act (`Règlement (UE) 2024/1689`) :** registre intégré des systèmes IA (`/governance?tab=eu-ai-act`), piste d'audit immuable Art. 12 (`Execution Ledger`) et contrôle humain Art. 14 (`HITL` / `Approval Inbox`).
-* **Alignement NIS2, DORA et SOC 2 :** isolement multi-tenant strict (`1 Compte = 1 Organisation`), bac à sable isolé `node:worker_threads` pour les calculs analytiques, protection anti-SSRF en sortie et procédures documentées de rétention et de reprise d'activité (PRA/PCA).
+* **EU AI Act (`Règlement (UE) 2024/1689`) :** registre intégré des systèmes IA (**Opérations > Gouvernance > Registre EU AI Act**), piste d'audit immuable Art. 12 (`Execution Ledger`) et contrôle humain Art. 14 (`HITL` / `Approval Inbox`).
+* **Alignement NIS2, DORA et SOC 2 :** isolement multi-tenant strict (`1 Compte = 1 Organisation`), bac à sable isolé pour les calculs analytiques, protection anti-SSRF en sortie et procédures documentées de rétention et de reprise d'activité (PRA/PCA).
 
 ---
 
 ## 4. Politiques de gouvernance IA et moteur de filtrage DLP & PII
 
-Depuis la console **OPERATIONS > Governance** (`/governance`), Power Prompt applique une gouvernance déterministe à toutes les exécutions IA (`Power Chat`, `Skills`, `Agents`, `Processus BPMN` et appels API) via la passerelle **`PolicyEnforcementGateway`**.
+Depuis la console **Opérations > Gouvernance**, Power Prompt applique une gouvernance déterministe à toutes les exécutions IA (`Power Chat`, `Skills`, `Agents`, `Processus BPMN` et appels API) via sa **passerelle unifiée d'application des politiques**.
 
-### 4.1. Les 3 niveaux de politiques d'entreprise (`/governance?tab=policies`)
+### 4.1. Les 3 niveaux de politiques d'entreprise (**Politiques d'entreprise**)
 Chaque organisation dispose par défaut de 3 politiques de gouvernance couvrant ses équipes (combinées selon la règle **Most Restrictive Wins** lorsque plusieurs politiques s'appliquent) :
 * **Standard (`Corporate Standard AI Governance`)** : politique par défaut de l'organisation, masquage automatique (`REDACT`) des données financières et identifiants nationaux (`IBAN`, `SSN`, `CREDIT_CARD`).
 * **Strict (`Strict GDPR & Sensitive Data Protection`)** : destinée aux équipes RH, Juridique et Finance, étendant le masquage aux coordonnées personnelles (`EMAIL`, `PHONE`) et activant l'approbation humaine (`HITL`) sur les outils externes ou d'écriture.
 * **Critique (`Critical Zero-Trust & Regulated Operations`)** : destinée aux opérations réglementées (NIS2, DORA, Direction), bloquant immédiatement (`BLOCK`) toute requête contenant une donnée sensible et imposant une conversation éphémère.
 
-### 4.2. Les 3 types de règles DLP (`/governance?tab=dlp`)
+### 4.2. Les 3 types de règles DLP (**Règles DLP & PII**)
 Le catalogue **DLP & PII Rules** constitue l'unique source de vérité pour définir la portée d'application des règles de filtrage par organisation et par niveau de politique (`Standard`, `Strict`, `Critique`). Il distingue **3 types de règles** :
 
 | Type dans l'interface | Code interne | Origine | Fonctionnement de la détection | Exemple concret |

@@ -19,7 +19,7 @@ Safeguarding proprietary AI assets, API credentials, and OAuth tokens relies on 
 ## 2. Comprehensive Security Audit Trail
 
 To satisfy enterprise compliance and regulatory audit mandates, Power Prompt records an immutable, append-only log of system and AI execution events:
-* **Tamper-Evident Cryptographic Chain:** Security audit logs (`security_audit_events`) are partitioned and linked via a **SHA-256** hash chain sealed by **Ed25519** cryptographic anchors (`audit_chain_anchors`).
+* **Tamper-Evident Cryptographic Chain:** Security audit logs are partitioned and linked via a **SHA-256** hash chain sealed by **Ed25519** cryptographic anchors.
 * **Authentication & Identity Events:** Timestamps of successful logins, failed attempts, MFA challenges, SSO/SCIM provisioning events, and `Break-Glass` sessions.
 * **AI Asset & Execution Traceability (`Execution Ledger`):** Full provenance for Prompt, Skill, Agent, Knowledge, Policy, and BPMN Process lifecycle actions and runtime executions.
 * **Access Control & Governance Shifts:** Records of role reassignments, DLP/policy edits, API key provisioning, and authorised model updates.
@@ -35,22 +35,22 @@ Power Prompt is designed to support major European and international regulatory 
   * Built-in support for data subject rights (access/portability Art. 15 & 20, erasure Art. 17 across execution artifacts, logs, memories, and connector tokens, plus post-restore erasure replay).
   * Formal zero-training guarantees on prompt and document content.
   * 100 % EU sovereign SaaS hosting or dedicated On-Premise deployment within customer datacentres.
-* **EU AI Act (`Regulation (EU) 2024/1689`):** Built-in AI System Registry (`/governance?tab=eu-ai-act`), Art. 12 immutable execution ledger, and Art. 14 Human-in-the-Loop (`HITL`) approval controls.
-* **NIS2, DORA & SOC 2 Alignment:** Strong tenant isolation (`1 Account = 1 Organisation`), runtime `node:worker_threads` isolation for analytical sandboxing, SSRF egress protection, and structured retention and disaster recovery procedures.
+* **EU AI Act (`Regulation (EU) 2024/1689`):** Built-in AI System Registry (**Operations > Governance > EU AI Act Registry**), Art. 12 immutable execution ledger, and Art. 14 Human-in-the-Loop (`HITL`) approval controls.
+* **NIS2, DORA & SOC 2 Alignment:** Strong tenant isolation (`1 Account = 1 Organisation`), runtime isolated sandboxing for analytical calculations, outbound SSRF protection, and structured retention and disaster recovery procedures.
 
 ---
 
 ## 4. Enterprise AI Governance Policies and DLP & PII Guardrail Engine
 
-Under **OPERATIONS > Governance** (`/governance`), Power Prompt enforces deterministic guardrails across all AI executions (`Power Chat`, `Skills`, `Agents`, `BPMN Processes`, and API calls) via the **`PolicyEnforcementGateway`**.
+Under **Operations > Governance**, Power Prompt enforces deterministic guardrails across all AI executions (`Power Chat`, `Skills`, `Agents`, `BPMN Processes`, and API calls) through its unified **Policy Enforcement Gateway**.
 
-### 4.1. Three Enterprise Policy Levels (`/governance?tab=policies`)
+### 4.1. Three Enterprise Policy Levels (**Enterprise Policies**)
 Every organisation is provisioned with 3 baseline governance policies covering its teams (evaluated under the **Most Restrictive Wins** rule when multiple policies apply):
 * **Standard (`Corporate Standard AI Governance`)**: default organisation policy, automatic redaction (`REDACT`) of financial and national identifiers (`IBAN`, `SSN`, `CREDIT_CARD`).
 * **Strict (`Strict GDPR & Sensitive Data Protection`)**: tailored for HR, Legal, and Finance teams, extending redaction to personal contact details (`EMAIL`, `PHONE`) and enforcing Human-in-the-Loop (`HITL`) approval on external or write tools.
 * **Critical (`Critical Zero-Trust & Regulated Operations`)**: tailored for regulated operations (NIS2, DORA, Executive), immediately blocking (`BLOCK`) any request containing sensitive data and enforcing ephemeral chat sessions.
 
-### 4.2. The 3 DLP Rule Types (`/governance?tab=dlp`)
+### 4.2. The 3 DLP Rule Types (**DLP & PII Rules**)
 The **DLP & PII Rules** catalogue serves as the single source of truth for configuring rule scope by organisation and by policy security level (`Standard`, `Strict`, `Critical`). It supports **3 complementary rule types**:
 
 | UI Type | Internal Code | Origin | Detection Mechanism | Concrete Example |

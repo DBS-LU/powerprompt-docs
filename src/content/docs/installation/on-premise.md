@@ -34,7 +34,7 @@ graph TD
 
 1. **Frontend Web UI:** Static single-page application (`Next.js 16.4`, `React 19`, React Flow BPMN 2.0 canvas), served directly via Nginx or a lightweight static container.
 2. **Backend API Gateway:** `Fastify 5` engine on `Node.js 24 LTS` (`TypeScript`) integrating:
-   * `PolicyEnforcementGateway` (DLP/PII Google `RE2` linear-time engine, `Redact-Before-Persist`),
+   * unified policy enforcement gateway (DLP/PII Google `RE2` linear-time engine and redact-before-persist),
    * **`Anydoc`** 100 % RAM-only document ingestion (PDF, Word, Excel, PowerPoint up to 25 MB without persistent disk writes),
    * isolated `node:worker_threads` sandbox (`64 MB` RAM max, `1,000 ms` CPU max, no network or filesystem access) for analytical calculations,
    * enterprise identity federation (`OIDC` PKCE, `SAML 2.0`, `SCIM v2.0`, `Break-Glass`),
@@ -339,8 +339,8 @@ Power Prompt supports delegated user connectors (`Microsoft SharePoint & OneDriv
 
 1. **Initial `SUPER_ADMIN` Login:** Navigate to `https://powerprompt.internal.company.com` and sign in using the `SEED_ADMIN_EMAIL` / `SEED_PASSWORD` credentials seeded in Step 5.
 2. **Harden & Purge `SEED_PASSWORD`:** Change the password immediately in **Personal Space > Security**, activate **TOTP MFA**, store recovery codes in your enterprise vault, then **remove `SEED_PASSWORD`** from `/opt/powerprompt/.env` and restart the backend container.
-3. **Designate & Test a `Break-Glass Administrator`:** Create or designate a dedicated emergency account with mandatory TOTP MFA and verify login at `https://powerprompt.internal.company.com/login?emergency=1` (`30 min` non-renewable session, fail-closed audit). Never enable `Enforce SSO` before verifying Break-Glass access.
-4. **Configure Identity Federation (`OIDC` / `SAML 2.0` / `SCIM v2.0`):** Open **ADMINISTRATION > System Setup > Identity & SSO** (`/system-setup?tab=identity`), enter your IdP metadata (Entra ID, Okta, Keycloak, Ping, Google Workspace), configure **Group Mapping**, and generate your SCIM Bearer token.
+3. **Designate & Test a `Break-Glass Administrator`:** Create or designate a dedicated emergency account with mandatory TOTP MFA and verify its emergency sign-in workflow (documented in your Enterprise onboarding kit; `30 min` non-renewable session, fail-closed audit). Never enable `Enforce SSO` before verifying Break-Glass access.
+4. **Configure Identity Federation (`OIDC` / `SAML 2.0` / `SCIM v2.0`):** Open **Administration > System Setup > Identity & SSO**, enter your IdP metadata (Entra ID, Okta, Keycloak, Ping, Google Workspace), configure **Group Mapping**, and generate your SCIM Bearer token.
 5. **Sandbox Test & Enforce SSO:** Run **`[ Test SSO connection ]`** (`SSO_TEST`) to verify signatures and group mapping safely before enabling **`Enforce SSO`**.
 
 ---
@@ -374,7 +374,7 @@ curl -s -o /dev/null -w "API_DOCS_STATUS=%{http_code}\n" https://powerprompt.int
 
 ### Mandatory Post-Restore GDPR Replay (Article 17)
 
-After restoring any historical PostgreSQL backup, run the erasure replay job so previously erased user data (`erasure_replay_list`) is never resurrected:
+After restoring any historical PostgreSQL backup, run the erasure replay job so previously erased user data is never resurrected:
 
 ```bash
 cd /opt/powerprompt

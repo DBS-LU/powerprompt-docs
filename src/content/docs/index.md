@@ -63,7 +63,7 @@ For platform administrators and AI governance officers.
 For CIOs, DevOps engineers, systems administrators, and on-premise integrators.
 * **[System Architecture Overview](/architecture/system-overview/)**: Fastify backend, Next.js frontend, and PostgreSQL 17 database.
 * **[On-Premise Deployment Guide](/installation/on-premise/)**: Production-hardened Docker Compose and Nginx SSL deployment recipe.
-* **[Secrets Management Policy](/installation/secrets-management/)**: Environment variable security and credential rotation rules.
+* **[On-Premise Keys & Secrets](/installation/secrets-management/)**: Cryptographic key generation and `.env` hardening for private deployments.
 * **[Datacenter CORS & Network](/installation/datacenter-cors/)**: Network topology, datacenter reverse proxy, and API security.
 * **[Platform Integration API](/api/platform-core-api/)**: Programmatic prompt execution and enterprise workflow integration.
 :::

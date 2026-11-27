@@ -9,7 +9,7 @@ Ce guide détaille la configuration des règles **CORS**, de la liste blanche de
 
 ## 1. Vue d'ensemble
 
-Lorsque Power Prompt fonctionne sur un nom de domaine d'entreprise (par exemple `https://powerprompt.interne.entreprise.com`), le backend Fastify valide strictement l'en-tête HTTP `Origin` des requêtes navigateur contre une liste blanche explicite afin de prévenir les attaques CSRF et accès cross-origin non autorisés, tout en protégeant les appels sortants par un filtre anti-SSRF (`safeOutboundFetch`).
+Lorsque Power Prompt fonctionne sur un nom de domaine d'entreprise (par exemple `https://powerprompt.interne.entreprise.com`), le backend Fastify valide strictement l'en-tête HTTP `Origin` des requêtes navigateur contre une liste blanche explicite afin de prévenir les attaques CSRF et accès cross-origin non autorisés, tout en protégeant les appels sortants par un filtre anti-SSRF intégré.
 
 > **Exigence FQDN d'entreprise :** utilisez un sous-domaine privé rattaché au domaine réel de votre organisation, résolu uniquement sur le DNS interne ou via VPN (ex. `https://powerprompt.interne.entreprise.com`). Évitez les adresses IP brutes (`http://10.x.x.x`), le HTTP non chiffré et les suffixes `.local`, incompatibles avec les cookies `Secure` et rejetés comme `redirect_uri` par les fournisseurs OAuth/OIDC.
 
@@ -40,7 +40,7 @@ L'ensemble des paramètres de domaine, CORS et filtrage réseau réside dans un 
 ## 4. Comportement de sécurité en production
 
 1. **Aucun wildcard sur les extensions navigateur :** en production, le motif générique `chrome-extension://*` est **rejeté**. Seuls les identifiants d'extensions déclarés explicitement dans `ALLOWED_EXTENSION_IDS` sont acceptés.
-2. **Protection anti-SSRF en sortie (`safeOutboundFetch`) :** par défaut, le backend bloque tout appel sortant vers les adresses privées IPv4/IPv6 et les endpoints de métadonnées cloud (`169.254.169.254`). En déploiement On-Premise, renseignez uniquement les sous-réseaux internes hébergeant vos serveurs d'inférence locaux (`vLLM`/`Ollama`), vos serveurs MCP internes ou vos automatisations (`n8n`) dans `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`.
+2. **Protection anti-SSRF en sortie :** par défaut, le backend bloque tout appel sortant vers les adresses privées IPv4/IPv6 et les endpoints de métadonnées cloud (`169.254.169.254`). En déploiement On-Premise, renseignez uniquement les sous-réseaux internes hébergeant vos serveurs d'inférence locaux (`vLLM`/`Ollama`), vos serveurs MCP internes ou vos automatisations (`n8n`) dans `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`.
 3. **Requêtes serveur à serveur (sans en-tête `Origin`) :** les sondes de santé (`/api/system/health`), outils de supervision et clients API serveur ne sont pas filtrés par CORS et restent soumis à l'authentification par clé API ou jeton.
 
 ---

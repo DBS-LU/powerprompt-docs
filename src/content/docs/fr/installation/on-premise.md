@@ -34,7 +34,7 @@ graph TD
 
 1. **Frontend Web :** application monopage compilée en export statique (`Next.js 16.4`, `React 19`, canevas BPMN 2.0 React Flow), servie directement par Nginx ou via un conteneur statique léger.
 2. **Backend API :** moteur `Fastify 5` sur `Node.js 24 LTS` (`TypeScript`) embarquant :
-   * la passerelle `PolicyEnforcementGateway` (moteur DLP/PII Google `RE2` en temps linéaire, `Redact-Before-Persist`),
+   * la passerelle unifiée d'application des politiques (moteur DLP/PII Google `RE2` en temps linéaire et masquage avant persistance),
    * le moteur d'ingestion documentaire **`Anydoc`** 100 % en mémoire vive (PDF, Word, Excel, PowerPoint jusqu'à 25 Mo sans écriture disque persistante),
    * un bac à sable isolé `node:worker_threads` (`64 Mo` RAM max, `1 000 ms` CPU max, sans réseau ni disque) pour les calculs analytiques,
    * la fédération d'identité (`OIDC` PKCE, `SAML 2.0`, `SCIM v2.0`, `Break-Glass`),
@@ -339,8 +339,8 @@ Power Prompt prend en charge les connecteurs délégués par utilisateur (`Micro
 
 1. **Première connexion `SUPER_ADMIN` :** ouvrez `https://powerprompt.interne.entreprise.com` et connectez-vous avec `SEED_ADMIN_EMAIL` / `SEED_PASSWORD` initialisés à l'Étape 5.
 2. **Durcissement et purge de `SEED_PASSWORD` :** changez immédiatement le mot de passe dans **Espace personnel > Sécurité**, activez le **MFA TOTP**, conservez les codes de secours dans votre coffre-fort IT, puis **supprimez `SEED_PASSWORD`** de `/opt/powerprompt/.env` et redémarrez le backend.
-3. **Compte de secours (`Break-Glass Administrator`) :** créez ou désignez un compte d'urgence dédié muni de son propre MFA TOTP et testez la connexion sur `https://powerprompt.interne.entreprise.com/login?emergency=1` (session `30 min` non renouvelable, auditée en mode Fail-Closed). Ne jamais activer `Enforce SSO` avant d'avoir validé le compte `Break-Glass`.
-4. **Raccordement IdP (`OIDC` / `SAML 2.0` / `SCIM v2.0`) :** ouvrez **ADMINISTRATION > Configuration > Identity & SSO** (`/system-setup?tab=identity`), renseignez vos métadonnées IdP (Entra ID, Okta, Keycloak, Ping, Google Workspace), configurez le **Group Mapping** et générez votre jeton Bearer `SCIM v2.0`.
+3. **Compte de secours (`Break-Glass Administrator`) :** créez ou désignez un compte d'urgence dédié muni de son propre MFA TOTP et testez son parcours de connexion d'urgence (détaillé dans le dossier d'exploitation Enterprise remis à l'installation ; session `30 min` non renouvelable, auditée en mode Fail-Closed). Ne jamais activer `Enforce SSO` avant d'avoir validé le compte `Break-Glass`.
+4. **Raccordement IdP (`OIDC` / `SAML 2.0` / `SCIM v2.0`) :** ouvrez **Administration > Configuration > Identity & SSO**, renseignez vos métadonnées IdP (Entra ID, Okta, Keycloak, Ping, Google Workspace), configurez le **Group Mapping** et générez votre jeton Bearer `SCIM v2.0`.
 5. **Test bac à sable et `Enforce SSO` :** validez l'authentification via **`[ Tester la connexion SSO ]`** (`SSO_TEST`) avant d'activer **`Enforce SSO`**.
 
 ---
@@ -374,7 +374,7 @@ curl -s -o /dev/null -w "API_DOCS_STATUS=%{http_code}\n" https://powerprompt.int
 
 ### Rejeu RGPD obligatoire après restauration (Article 17)
 
-Après toute restauration d'une sauvegarde PostgreSQL, exécutez impérativement le rejeu de la table `erasure_replay_list` pour ne jamais ressusciter des données effacées :
+Après toute restauration d'une sauvegarde PostgreSQL, exécutez impérativement le rejeu des effacements RGPD pour ne jamais ressusciter des données supprimées :
 
 ```bash
 cd /opt/powerprompt

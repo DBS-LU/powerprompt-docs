@@ -54,7 +54,7 @@ console.log("PUBLIC_SPKI_B64=" + publicKey.export({ type: "spki", format: "der" 
 | `DATA_ENCRYPTION_KEY` | Exactement 64 car. hex (256 bits) | Clé maître `AES-256-GCM` + `HKDF-SHA256` (clés LLM, secrets MFA, jetons OAuth 2.1, artefacts) |
 | `PP_PSEUDONYMIZATION_MASTER_KEY` | Exactement 64 car. hex (256 bits) | Clé maître HMAC-SHA256 de pseudonymisation des journaux |
 | `SECURITY_AUDIT_SIGNING_KEY_ID` | Identifiant de clé | Identifiant de la clé Ed25519 active (ex. `key-2026-11-onprem`) |
-| `SECURITY_AUDIT_SIGNING_KEY` | Ed25519 PKCS#8 DER base64 | Clé privée scellant les enregistrements `audit_chain_anchors` |
+| `SECURITY_AUDIT_SIGNING_KEY` | Ed25519 PKCS#8 DER base64 | Clé privée scellant les ancres cryptographiques de la chaîne d'audit |
 | `SECURITY_AUDIT_VERIFY_KEYS` | Objet JSON quoté `key_id -> SPKI DER base64` | Clés publiques conservées pour vérifier les ancres d'audit actives et historiques |
 
 ---

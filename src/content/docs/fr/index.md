@@ -63,7 +63,7 @@ Pour les responsables d'organisation (`Org Managers`) et administrateurs platefo
 Pour les DSI, équipes DevOps, ingénieurs système et intégrateurs On-Premise.
 * **[Architecture Système Générale](/fr/architecture/system-overview/)** : Backend Fastify, frontend Next.js et base PostgreSQL 17.
 * **[Déploiement On-Premise](/fr/installation/on-premise/)** : Recette de déploiement conteneurisé Docker Compose et Nginx SSL.
-* **[Gestion des Secrets](/fr/installation/secrets-management/)** : Politiques de configuration `.env` et rotation des clés.
+* **[Clés et secrets On-Premise](/fr/installation/secrets-management/)** : Génération des clés cryptographiques et durcissement `.env` en déploiement privé.
 * **[Réseau, CORS & Reverse Proxy](/fr/installation/datacenter-cors/)** : Sécurisation réseau datacenter et interconnexions d'API.
 * **[API d'intégration & Prompts](/fr/api/platform-core-api/)** : Intégration programmatique et exécution de prompts sécurisée.
 :::

@@ -54,7 +54,7 @@ console.log("PUBLIC_SPKI_B64=" + publicKey.export({ type: "spki", format: "der" 
 | `DATA_ENCRYPTION_KEY` | Exact 64 hex chars (256-bit) | Master key for `AES-256-GCM` + `HKDF-SHA256` encryption of LLM keys, MFA secrets, OAuth 2.1 tokens, and execution artifacts |
 | `PP_PSEUDONYMIZATION_MASTER_KEY` | Exact 64 hex chars (256-bit) | HMAC-SHA256 master key for audit log pseudonymisation |
 | `SECURITY_AUDIT_SIGNING_KEY_ID` | Key identifier string | Active Ed25519 signing key identifier (e.g. `key-2026-11-onprem`) |
-| `SECURITY_AUDIT_SIGNING_KEY` | Ed25519 PKCS#8 DER base64 | Private key sealing `audit_chain_anchors` records |
+| `SECURITY_AUDIT_SIGNING_KEY` | Ed25519 PKCS#8 DER base64 | Private key sealing cryptographic audit chain anchors |
 | `SECURITY_AUDIT_VERIFY_KEYS` | Quoted JSON map `key_id -> SPKI DER base64` | Public keys retained to verify historical and active audit chain anchors |
 
 ---
@@ -62,5 +62,5 @@ console.log("PUBLIC_SPKI_B64=" + publicKey.export({ type: "spki", format: "der" 
 ## 4. Operational Hygiene for On-Premise Teams
 
 * **Remove `SEED_PASSWORD` after Bootstrap:** Once the initial `SUPER_ADMIN` account has logged in, changed its password, and enabled TOTP MFA, delete `SEED_PASSWORD` from `.env` and restart the backend service.
-* **Preserve Historical Verification Keys:** When rotating the Ed25519 audit signing key according to your organisation's security policy, keep previous public keys inside `SECURITY_AUDIT_VERIFY_KEYS` for the entire audit retention period so past `audit_chain_anchors` remain cryptographically verifiable.
+* **Preserve Historical Verification Keys:** When rotating the Ed25519 audit signing key according to your organisation's security policy, keep previous public keys inside `SECURITY_AUDIT_VERIFY_KEYS` for the entire audit retention period so historical audit anchors remain cryptographically verifiable.
 * **Never Modify `DATA_ENCRYPTION_KEY` Without Re-Encryption:** Changing `DATA_ENCRYPTION_KEY` renders previously encrypted API keys, MFA secrets, connector tokens, and artifacts unreadable unless a planned key migration is performed.
