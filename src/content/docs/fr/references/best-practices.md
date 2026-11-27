@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Bonnes pratiques et ingénierie de prompts"
 description: "Recommandations méthodologiques pour les responsables, les utilisateurs et la rédaction de prompts d'entreprise performants."
 ---

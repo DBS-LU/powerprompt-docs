@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Variables dynamiques dans vos prompts"
 description: "Transformer vos prompts en modèles réutilisables grâce aux variables dynamiques, formulaires de saisie et options de copie."
 ---

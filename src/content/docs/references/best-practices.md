@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Best Practices and Prompt Engineering"
 description: "Methodological recommendations for managers, users, and writing high-impact enterprise prompts."
 ---

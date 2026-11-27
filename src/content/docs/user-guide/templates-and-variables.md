@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Dynamic Variables in Prompts"
 description: "Turn your prompts into reusable templates using dynamic variables, automatic input forms, and quick-copy options."
 ---
