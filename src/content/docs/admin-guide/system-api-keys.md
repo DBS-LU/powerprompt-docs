@@ -12,7 +12,7 @@ Power Prompt strictly separates **platform infrastructure credentials and system
 ```mermaid
 flowchart LR
     GW["1. Provider Gateways\n(Cloud & Local Endpoints)"] --> SYSKEY["2. System API Keys\n(Encrypted Platform Secrets)"]
-    SYSKEY --> SYSMOD["3. System Models\n(Builder, Studio & Discovery)"]
+    SYSKEY --> SYSMOD["3. System Models\n(Builder & Discovery)"]
     GW --> USRMOD["4. Authorised User Models\n(Customer BYOK Allowlist)"]
 ```
 
@@ -54,7 +54,7 @@ Declare and verify the outbound AI endpoints available across the deployment:
 
 ## 4. Step 3: System Models and Fallback Governance (`System Setup > System Models`)
 
-Register and manage the exact models available to internal platform features (referenced by **Administration > Prompt Studio > Settings** for the **Primary System Model** and **Fallback System Model** pair).
+Register and manage the exact models available to internal platform features (referenced by **Administration > Builder Setup > Settings** for the **Primary System Model** and **Fallback System Model** pair).
 
 ### System Models Table (8 Columns)
 Each row displays **Model**, **Provider**, **Fallback Model**, **Model ID**, **Input / 1M**, **Output / 1M** (in `€ EUR`), **Status**, and **Actions**:

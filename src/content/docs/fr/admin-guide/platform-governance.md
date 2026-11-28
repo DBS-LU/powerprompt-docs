@@ -1,6 +1,6 @@
 ---
 title: "Administration de la plateforme"
-description: "Vue d'ensemble de la section Administration réservée aux Administrateurs plateforme en déploiement dédié ou On-Premise : Administration, Prompt Studio, Gestion des prompts, Centre de traduction, Theme Studio et Configuration."
+description: "Vue d'ensemble de la section Administration réservée aux Administrateurs plateforme en déploiement dédié ou On-Premise : Administration, Paramétrage Builder, Gestion des prompts, Centre de traduction, Theme Studio et Configuration."
 ---
 
 La section **Administration** en bas de la barre latérale gauche est strictement réservée au rôle **Administrateur plateforme** (entièrement masquée pour les rôles clients et repliée par défaut à la connexion). En déploiement dédié ou On-Premise, elle regroupe la supervision multi-tenants, les modèles IA, la personnalisation graphique, les traductions et l'identité d'entreprise.
@@ -14,7 +14,7 @@ La section **Administration** en bas de la barre latérale gauche est strictemen
 | **Administration** | Tableau de bord global multi-tenants, opérations, annuaire organisations, annuaire utilisateurs global, admins système, démo, clés API et journaux d'erreurs système. | Détaillé ci-dessous |
 | **Modèles IA** | Liste blanche des modèles autorisés (`Autorisés`), découverte multi-fournisseurs (`Catalogue`) et suivi de disponibilité/bascule (`Santé & incidents`). | [Modèles IA autorisés](/fr/admin-guide/authorized-ai-models/) |
 | **Gestion des prompts** | Console transversale de support et de contrôle des Prompts sur l'ensemble des organisations. | Détaillé ci-dessous |
-| **Prompt Studio** | Instructions système maîtres, options du Builder, modèles moteur, profils d'optimisation et quotas journaliers alimentant **Outils > Builder** et la découverte IA. | Détaillé ci-dessous |
+| **Paramétrage Builder** | Instructions système maîtres, options du Builder, modèles moteur, profils d'optimisation et quotas journaliers alimentant **Outils > Builder** et la découverte IA. | Détaillé ci-dessous |
 | **Theme Studio** | Palettes sémantiques d'interface (`51` jetons), paires de thèmes Clair/Sombre et attribution par organisation. | Détaillé ci-dessous |
 | **Centre de traduction** | Catalogue bilingue des traductions (`EN` / `FR`) et gestion des langues actives. | Détaillé ci-dessous |
 | **Configuration** | Infrastructure socle : Passerelles fournisseurs, Clés API système, Modèles système, Emails, Tags de Prompts et Identité & SSO. | [Clés système, modèles & passerelles](/fr/admin-guide/system-api-keys/) et [Identité d'entreprise, SSO & SCIM](/fr/admin-guide/identity-and-sso/) |
@@ -44,9 +44,9 @@ Ouvrez **Administration > Gestion des prompts** pour superviser ou accompagner l
 
 ---
 
-## 4. `Prompt Studio` (moteurs d'assistance système)
+## 4. `Paramétrage Builder` (moteurs d'assistance système)
 
-**Administration > Prompt Studio** pilote les moteurs IA internes utilisés par **Outils > Builder**, la déduction de contrats de compétences et l'import SOP de processus BPMN. Il s'ouvre directement sur **Instructions système** et propose **sept onglets** :
+**Administration > Paramétrage Builder** pilote les moteurs IA internes utilisés par **Outils > Builder**, la déduction de contrats de compétences et l'import SOP de processus BPMN. Il s'ouvre directement sur **Instructions système** et propose **sept onglets** :
 
 1. **Instructions système (onglet par défaut) :** Éditeur bilingue unifié (`EN` / `FR`) regroupant **cinq sous-onglets moteurs** (**Prompts**, **Compétences**, **Contrats de compétences**, **Agents**, **Processus**). Chaque sous-onglet inclut la bascule **Écrire / Aperçu**, le compteur de caractères, les puces de variables dynamiques cliquables, les schémas de sortie JSON verrouillés côté serveur et le bouton **Réinitialiser par défaut** restaurant des instructions neutres.
 2. **Objectifs :** Gère les objectifs proposés dans **Builder > Architecte de prompt** (les objectifs socles sont protégés contre la suppression).

@@ -12,7 +12,7 @@ Power Prompt sépare strictement les **identifiants d'infrastructure et modèles
 ```mermaid
 flowchart LR
     GW["1. Passerelles fournisseurs\n(Endpoints cloud et locaux)"] --> SYSKEY["2. Clés API système\n(Secrets plateforme chiffrés)"]
-    SYSKEY --> SYSMOD["3. Modèles système\n(Builder, Studio et découverte)"]
+    SYSKEY --> SYSMOD["3. Modèles système\n(Builder et découverte)"]
     GW --> USRMOD["4. Modèles autorisés\n(Liste blanche BYOK clients)"]
 ```
 
@@ -54,7 +54,7 @@ Les **Clés API système** alimentent les services intégrés de la plateforme s
 
 ## 4. Étape 3 : modèles système et repli isolé (`Configuration > Modèles système`)
 
-Déclarez et administrez les modèles dédiés aux moteurs internes (sélectionnés ensuite dans **Administration > Prompt Studio > Paramètres** comme **Modèle système principal** et **Modèle système de repli**).
+Déclarez et administrez les modèles dédiés aux moteurs internes (sélectionnés ensuite dans **Administration > Paramétrage Builder > Paramètres** comme **Modèle système principal** et **Modèle système de repli**).
 
 ### Tableau des modèles système (8 colonnes)
 Chaque ligne présente **Modèle**, **Fournisseur**, **Modèle de repli**, **ID Modèle**, **Entrée / 1M**, **Sortie / 1M** (en `€ EUR`), **Statut** et **Actions** :

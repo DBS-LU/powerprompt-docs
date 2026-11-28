@@ -85,7 +85,7 @@ export default defineConfig({
           },
           items: [
             { label: 'Power Chat & Converter', translations: { fr: 'Power Chat & Convertisseur' }, slug: 'user-guide/power-chat' },
-            { label: 'Builder: Prompt & Skill Studio', translations: { fr: 'Builder : Prompt & Skill Architect' }, slug: 'user-guide/prompt-lab' },
+            { label: 'Builder: Prompt & Skill Architect', translations: { fr: 'Builder : Prompt & Skill Architect' }, slug: 'user-guide/prompt-lab' },
             { label: 'Creating & Managing Prompts', translations: { fr: 'Création & gestion des prompts' }, slug: 'user-guide/creating-prompts' },
             { label: 'Library, Categories & Tags', translations: { fr: 'Bibliothèque, catégories & tags' }, slug: 'user-guide/categories-and-library' },
             { label: 'Dynamic Variables in Prompts', translations: { fr: 'Variables dynamiques dans vos prompts' }, slug: 'user-guide/templates-and-variables' },

@@ -16,7 +16,7 @@ The left navigation sidebar is organised into four functional sections, compleme
 | **Tools** | **Power Chat**, **Builder** (*Prompt Architect*, *Prompt Improver*, *Skill Architect*), **Converter** | All authenticated users |
 | **Assets** | **Prompts** (*Prompts*, *Templates*), **Skills**, **Agents**, **Processes**, **Knowledge** | All authenticated users (actions governed by role) |
 | **Operations** | **Executions** (*Processes*, *Approval Inbox*, *Execution Ledger*), **Usage & Costs** (*AI Usage*, *FinOps*, *Quotas & Budgets*, *API Keys*, *Activity Logs*), **AI Strategy** (*Adoption & ROI*, *Governance & Risk*, *Value Model*), **Governance** (*Enterprise Policies*, *Tools*, *DLP & PII Rules*, *EU AI Act Registry*, *Security Audit Log*, *GDPR & Retention*), **Organisation** (*Organisations*, *Teams*, *Users*, *Workspaces*, *API Keys*, *Connectors*) | Team Managers, Organisation Managers, Platform Administrators (Standard Users have limited access to their own approvals and runs) |
-| **Administration** | **Administration**, **AI Models**, **Prompt Management**, **Prompt Studio**, **Theme Studio**, **Translation Centre**, **System Setup** | Platform Administrators only (hidden from standard client roles) |
+| **Administration** | **Administration**, **AI Models**, **Prompt Management**, **Builder Setup**, **Theme Studio**, **Translation Centre**, **System Setup** | Platform Administrators only (hidden from standard client roles) |
 | **Personal Space** | **Profile**, **Security**, **Preferences**, **Extensions**, **Integrations** | All authenticated users |
 
 ---

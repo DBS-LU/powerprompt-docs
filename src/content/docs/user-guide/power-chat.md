@@ -3,7 +3,7 @@ title: "Power Chat and Document Converter"
 description: "Using Tools > Power Chat for governed multi-model conversations, @Agents, /Prompts, #Knowledge, memory-only attachments, and Tools > Converter."
 ---
 
-The **Tools** section of the left sidebar provides daily workspaces for interacting with authorised AI models and processing documents under organisational governance. This guide covers **Tools > Power Chat** and **Tools > Converter** (for **Tools > Builder**, see [Builder: Prompt & Skill Studio](/user-guide/prompt-lab/)).
+The **Tools** section of the left sidebar provides daily workspaces for interacting with authorised AI models and processing documents under organisational governance. This guide covers **Tools > Power Chat** and **Tools > Converter** (for **Tools > Builder**, see [Builder: Prompt & Skill Architect](/user-guide/prompt-lab/)).
 
 ---
 

@@ -64,7 +64,7 @@ Pour les Gestionnaires d'organisation et Gestionnaires d'équipe pilotant **Opé
 
 :::note[3. Guide Administrateur]
 Pour les Administrateurs plateforme exploitant **Administration** en déploiement On-Premise ou dédié.
-* **[Administration de la plateforme](/fr/admin-guide/platform-governance/)** : console globale, Prompt Studio, Gestion des prompts, Centre de traduction, Theme Studio, Emails et Tags de Prompts.
+* **[Administration de la plateforme](/fr/admin-guide/platform-governance/)** : console globale, Paramétrage Builder, Gestion des prompts, Centre de traduction, Theme Studio, Emails et Tags de Prompts.
 * **[Identité d'entreprise, SSO & SCIM](/fr/admin-guide/identity-and-sso/)** : fédération OIDC et SAML 2.0, provisionnement JIT et SCIM v2.0, Group Mapping, Enforce SSO et secours Break-Glass.
 * **[Clés système, modèles & passerelles](/fr/admin-guide/system-api-keys/)** : configuration des passerelles fournisseurs, clés API système chiffrées et modèles système avec modèles de repli isolés.
 * **[Modèles IA autorisés](/fr/admin-guide/authorized-ai-models/)** : liste blanche, synchronisation catalogue multi-fournisseurs, tarifs EUR résilients et bascule à deux niveaux.

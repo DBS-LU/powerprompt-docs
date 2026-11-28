@@ -35,7 +35,7 @@ Power Prompt applique un contrôle d'accès basé sur les rôles (**RBAC**) stru
 | **Opérations : Organisation** | Gérer l'onglet **Organisations** (annuaire multi-tenants et synchro ERP) | Oui | Non (`403`) | Non (`403`) | Non (`403`) |
 | | Gérer **Équipes**, **Utilisateurs**, **Espaces de travail** et **Clés API (BYOK)** | Oui (multi-tenants) | Oui (son org.) | Oui (équipes gérées) | Non (`403`) |
 | | Déclarer et configurer les **Connecteurs** (M365, Google Drive, MCP, Webhooks) | Oui (multi-tenants) | Oui (son org.) | Non (`403`) | Non (`403`) |
-| **Administration** | Accéder à **Administration**, **Modèles IA**, **Gestion des prompts**, **Prompt Studio**, **Theme Studio**, **Centre de traduction** et **Configuration** (dont **Identité & SSO**) | Oui | Non (`403`) | Non (`403`) | Non (`403`) |
+| **Administration** | Accéder à **Administration**, **Modèles IA**, **Gestion des prompts**, **Paramétrage Builder**, **Theme Studio**, **Centre de traduction** et **Configuration** (dont **Identité & SSO**) | Oui | Non (`403`) | Non (`403`) | Non (`403`) |
 
 ---
 

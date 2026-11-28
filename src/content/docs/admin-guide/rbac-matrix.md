@@ -35,7 +35,7 @@ Power Prompt enforces Role-Based Access Control (**RBAC**) across **four fixed r
 | **Operations: Organisation** | Manage **Organisations** tab (multi-tenant directory & ERP sync) | Yes | No (`403`) | No (`403`) | No (`403`) |
 | | Manage **Teams**, **Users**, **Workspaces**, and **API Keys (BYOK)** | Yes (multi-tenant) | Yes (own org) | Yes (managed teams) | No (`403`) |
 | | Register and configure **Connectors** (M365, Google Drive, MCP, Webhooks) | Yes (multi-tenant) | Yes (own org) | No (`403`) | No (`403`) |
-| **Administration** | Access **Administration**, **AI Models**, **Prompt Management**, **Prompt Studio**, **Theme Studio**, **Translation Centre**, and **System Setup** (including **Identity & SSO**) | Yes | No (`403`) | No (`403`) | No (`403`) |
+| **Administration** | Access **Administration**, **AI Models**, **Prompt Management**, **Builder Setup**, **Theme Studio**, **Translation Centre**, and **System Setup** (including **Identity & SSO**) | Yes | No (`403`) | No (`403`) | No (`403`) |
 
 ---
 

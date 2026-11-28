@@ -43,7 +43,7 @@ Select the section that corresponds to your role in Power Prompt:
 :::note[1. User Guide]
 For collaborators creating and running governed AI assets in daily operations (**Tools**, **Assets**, and **Personal Space**).
 * **[Power Chat & Converter](/user-guide/power-chat/)**: Governed multi-model chat (`/Prompts`, `@Agents`, `#Knowledge`, RAM-only attachments) and document-to-Markdown conversion.
-* **[Builder: Prompt & Skill Studio](/user-guide/prompt-lab/)**: Prompt Architect, Prompt Improver, and Skill Architect (SOP & `SKILL.md` conversion).
+* **[Builder: Prompt & Skill Architect](/user-guide/prompt-lab/)**: Prompt Architect, Prompt Improver, and Skill Architect (SOP & `SKILL.md` conversion).
 * **[Prompts](/user-guide/creating-prompts/)**, **[Library & Tags](/user-guide/categories-and-library/)**, **[Variables](/user-guide/templates-and-variables/)** & **[Templates](/user-guide/template-catalog/)**: Full prompt authoring, categories, dynamic `{{variables}}`, templates tab, and CSV import.
 * **[Skills & Portable Packages](/user-guide/skills/)**: Stateless SOP procedures, governed tools, structured deliverables, `.zip` import, and test drawer.
 * **[AI Agents & Personal Memory](/user-guide/agents/)**: Inline system instructions, bound Skills, inherited Knowledge and tools, model routing, and per-user memory.
@@ -64,7 +64,7 @@ For Organisation Managers and Team Managers overseeing **Operations** (organisat
 
 :::note[3. Administrator Guide]
 For Platform Administrators operating **Administration** on On-Premise or dedicated deployments.
-* **[Platform Administration](/admin-guide/platform-governance/)**: Global console, Prompt Studio, Prompt Management, Translation Centre, Theme Studio, Emails, and Prompt Tags.
+* **[Platform Administration](/admin-guide/platform-governance/)**: Global console, Builder Setup, Prompt Management, Translation Centre, Theme Studio, Emails, and Prompt Tags.
 * **[Enterprise Identity, SSO & SCIM](/admin-guide/identity-and-sso/)**: OIDC and SAML 2.0 federation, JIT and SCIM v2.0 provisioning, Group Mapping, Enforce SSO, and Break-Glass recovery.
 * **[System Keys, Models & Gateways](/admin-guide/system-api-keys/)**: Configuring provider gateways, encrypted system API keys, and scope-isolated system models with fallback models.
 * **[Authorised AI Models](/admin-guide/authorized-ai-models/)**: Enterprise allowlist, multi-provider catalogue sync, offline-resilient EUR pricing, and two-tier failover.

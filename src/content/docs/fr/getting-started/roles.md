@@ -76,6 +76,6 @@ Responsabilités principales :
 * Provisionner et administrer les organisations ainsi que l'annuaire global dans **Administration > Administration**.
 * Configurer les passerelles fournisseurs, les clés API système, les modèles système, le serveur d'e-mails, les tags de prompts et la fédération **Identité & SSO** (**OIDC**, **SAML 2.0**, **SCIM v2.0**, **Group Mapping**) dans **Administration > Configuration**.
 * Gérer la liste centrale des modèles IA cloud et locaux autorisés et suivre leur disponibilité dans **Administration > Modèles IA**.
-* Administrer les instructions système dans **Administration > Prompt Studio**, les thèmes visuels dans **Administration > Theme Studio** et les libellés multilingues dans **Administration > Centre de traduction**.
+* Administrer les instructions système dans **Administration > Paramétrage Builder**, les thèmes visuels dans **Administration > Theme Studio** et les libellés multilingues dans **Administration > Centre de traduction**.
 
 Pour le détail action par action, consultez la [Matrice des rôles & permissions RBAC](/fr/admin-guide/rbac-matrix/).

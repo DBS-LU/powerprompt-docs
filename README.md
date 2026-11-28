@@ -31,7 +31,7 @@ The documentation portal is structured into four role-based tracks, fully locali
 | Section | Target Audience | Key Topics Covered |
 |---|---|---|
 | **[Getting Started](https://doc.powerprompt.eu/getting-started/overview/)** | All users | Platform concepts, tenancy model, role matrix, and personal account onboarding. |
-| **[User Guide](https://doc.powerprompt.eu/user-guide/creating-prompts/)** | Prompt Engineers & Business Users | Prompt editor, Prompt Lab (Architect & Improver), dynamic variables, multi-model evaluation, immutable versioning, and the native **Browser Extension**. |
+| **[User Guide](https://doc.powerprompt.eu/user-guide/creating-prompts/)** | Prompt Engineers & Business Users | Prompt editor, Builder (Prompt Architect, Prompt Improver & Skill Architect), dynamic variables, multi-model evaluation, immutable versioning, and the native **Browser Extension**. |
 | **[Manager Guide](https://doc.powerprompt.eu/manager-guide/organization-and-teams/)** | Team Managers & Department Leads | Team management, workspace isolation, shared AI keys, FinOps analytics, and token cost tracking. |
 | **[Admin Guide](https://doc.powerprompt.eu/admin-guide/platform-governance/)** | Org Managers & Platform Admins | Multi-tenant governance, system API keys, authorized LLM whitelist, RBAC matrix, and GDPR / SOC 2 compliance. |
 | **[IT & Infrastructure](https://doc.powerprompt.eu/architecture/system-overview/)** | DevOps & Enterprise Systems Engineers | System architecture (Fastify, PostgreSQL 17, Next.js), **On-Premise deployment guide** (Docker Compose, Nginx SSL), secrets management, and REST API. |

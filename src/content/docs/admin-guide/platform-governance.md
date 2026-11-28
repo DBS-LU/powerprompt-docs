@@ -1,6 +1,6 @@
 ---
 title: "Platform Administration"
-description: "Overview of the Administration section reserved for Platform Administrators on dedicated and On-Premise deployments: Administration, Prompt Studio, Prompt Management, Translation Centre, Theme Studio, and System Setup."
+description: "Overview of the Administration section reserved for Platform Administrators on dedicated and On-Premise deployments: Administration, Builder Setup, Prompt Management, Translation Centre, Theme Studio, and System Setup."
 ---
 
 The **Administration** section at the bottom of the left sidebar is strictly reserved for the **Platform Administrator** role (hidden from all client roles and collapsed by default on sign-in). On dedicated and On-Premise deployments, it provides full multi-tenant infrastructure, model, branding, translation, and identity governance.
@@ -14,7 +14,7 @@ The **Administration** section at the bottom of the left sidebar is strictly res
 | **Administration** | Global multi-tenant dashboard, operations KPIs, organisation directory, global user directory, system administrators, demo sandbox controls, API keys overview, and system error logs. | Covered below |
 | **AI Models** | Enterprise allowlist of authorised user models (`Authorised`), multi-provider discovery (`Catalogue`), and live health/failover monitoring (`Health & Incidents`). | [Authorised AI Models](/admin-guide/authorized-ai-models/) |
 | **Prompt Management** | Cross-organisation support and oversight console for Prompts across all client organisations. | Covered below |
-| **Prompt Studio** | Master system instructions, builder options, engine models, prompt improver profiles, and daily quotas powering **Tools > Builder** and automated discovery engines. | Covered below |
+| **Builder Setup** | Master system instructions, builder options, engine models, prompt improver profiles, and daily quotas powering **Tools > Builder** and automated discovery engines. | Covered below |
 | **Theme Studio** | Semantic UI colour palettes (`51` tokens), Light/Dark theme pairs, and organisation theme enforcement. | Covered below |
 | **Translation Centre** | Bilingual UI translation catalogue (`EN` / `FR`) and active language management. | Covered below |
 | **System Setup** | Core platform infrastructure: Provider gateways, System API Keys, System Models, Emails, Prompt Tags, and Enterprise Identity & SSO. | [System Keys, Models & Gateways](/admin-guide/system-api-keys/) & [Enterprise Identity, SSO & SCIM](/admin-guide/identity-and-sso/) |
@@ -44,9 +44,9 @@ Open **Administration > Prompt Management** to inspect or support Prompts across
 
 ---
 
-## 4. `Prompt Studio` (System Assistance Engines)
+## 4. `Builder Setup` (System Assistance Engines)
 
-**Administration > Prompt Studio** governs the internal AI engines behind **Tools > Builder**, Skill contract deduction, and BPMN SOP discovery. It opens directly on **System Instructions** and provides **seven tabs**:
+**Administration > Builder Setup** governs the internal AI engines behind **Tools > Builder**, Skill contract deduction, and BPMN SOP discovery. It opens directly on **System Instructions** and provides **seven tabs**:
 
 1. **System Instructions (default tab):** Unified bilingual (`EN` / `FR`) editor with **five engine sub-tabs** (**Prompts**, **Skills**, **Skill Contracts**, **Agents**, **Processes**). Each sub-tab provides a **Write / Preview** toggle, character counter, clickable dynamic variable chips, locked backend JSON output contracts where applicable, and a **Reset to Default** button restoring neutral system prompts.
 2. **Purposes:** Manages selectable goals offered in **Builder > Prompt Architect** (core built-in purposes are protected from deletion).

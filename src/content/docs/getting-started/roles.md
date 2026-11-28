@@ -76,6 +76,6 @@ Key responsibilities:
 * Provision and manage organisations and global user directories in **Administration > Administration**.
 * Configure provider gateways, system API keys, system models, email transport, prompt tags, and **Identity & SSO** (**OIDC**, **SAML 2.0**, **SCIM v2.0**, **Group Mapping**) in **Administration > System Setup**.
 * Govern the central list of authorised cloud and local AI models and monitor availability in **Administration > AI Models**.
-* Manage system instructions and assistance parameters in **Administration > Prompt Studio**, interface themes in **Administration > Theme Studio**, and multilingual labels in **Administration > Translation Centre**.
+* Manage system instructions and assistance parameters in **Administration > Builder Setup**, interface themes in **Administration > Theme Studio**, and multilingual labels in **Administration > Translation Centre**.
 
 For a detailed action-by-action breakdown, see the [RBAC Roles & Permissions Matrix](/admin-guide/rbac-matrix/).
