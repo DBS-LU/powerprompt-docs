@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const DOCS_DIR = path.join(ROOT, 'src', 'content', 'docs');
+const ASTRO_CONFIG_PATH = path.join(ROOT, 'astro.config.mjs');
 
 function walkMarkdown(dir) {
   const results = [];
@@ -53,6 +54,31 @@ const CHECKS = [
     regex: /\bGCP_PROJECT_ID\b|GOOGLE_APPLICATION_CREDENTIALS/g,
     message: 'Obsolete cloud secret manager reference detected',
   },
+  {
+    name: 'internal-sql-table',
+    regex: /\b(?:security_audit_events|audit_chain_anchors|erasure_replay_list|user_connector_connections|agent_memories|execution_artifacts|provider_gateway_catalog_models|provider_gateway_sync_status|data_setup_options|architect_settings|ai_model_pricing_reference|prompt_version_ai_models|tenant_tool_policies|ledger_runs|ledger_events|ledger_decisions|policy_snapshots|runtime_scheduled_triggers|enterprise_tools)\b/g,
+    message: 'Internal SQL table name must not appear in public documentation',
+  },
+  {
+    name: 'internal-backend-symbol',
+    regex: /\b(?:PolicyEnforcementGateway|safeOutboundFetch|UnifiedLlmGateway|AuditChainAnchorService|VettedToolExecutorService|PromptPruningService|HumanApprovalManager|TenantBaselineProvisionerService|UnifiedFinOpsService)\b/g,
+    message: 'Internal backend class or service name must not appear in public documentation',
+  },
+  {
+    name: 'internal-dbs-infra',
+    regex: /\b(?:proxmox01|proxmox02|pbs-fi|PP-UAT-DB|PP-PROD-DB)\b|\/login\?emergency=1|\b10\.(?:40|10|2)\.\d+\.\d+\b|\b192\.168\.10\.11\b/gi,
+    message: 'Internal infrastructure identifier, private IP or emergency URL must not appear in public documentation',
+  },
+  {
+    name: 'internal-wp-reference',
+    regex: /\bWP-\d{2,3}[A-Z]?\b/g,
+    message: 'Internal Work Package identifier must not appear in public documentation',
+  },
+  {
+    name: 'internal-starter-pack-term',
+    regex: /\bstarter\s+pack\b/gi,
+    message: 'Avoid internal "Starter Pack" terminology in public user manual',
+  },
 ];
 
 for (const file of files) {
@@ -92,6 +118,28 @@ for (const file of files) {
   }
 }
 
+const allKnownRoutes = new Set(['/', '/fr/']);
+for (const slug of enSlugs) {
+  const clean = slug.replace(/\.md$/, '');
+  allKnownRoutes.add(clean === 'index' ? '/' : `/${clean}/`);
+}
+for (const slug of frSlugs) {
+  const clean = slug.replace(/\.md$/, '');
+  allKnownRoutes.add(clean === 'index' ? '/fr/' : `/fr/${clean}/`);
+}
+
+for (const file of files) {
+  const rel = path.relative(DOCS_DIR, file).split(path.sep).join('/');
+  const text = fs.readFileSync(file, 'utf8');
+  for (const match of text.matchAll(/\]\((\/[a-zA-Z0-9/_-]+)(?:#[^)]+)?\)/g)) {
+    const rawTarget = match[1];
+    const normalized = rawTarget.endsWith('/') ? rawTarget : `${rawTarget}/`;
+    if (!allKnownRoutes.has(normalized)) {
+      errors.push(`[broken-internal-link] ${rel}: target "${rawTarget}" does not match any documentation page`);
+    }
+  }
+}
+
 for (const slug of enSlugs) {
   if (!frSlugs.has(slug)) {
     errors.push(`[i18n-parity] missing FR counterpart for ${slug}`);
@@ -100,6 +148,26 @@ for (const slug of enSlugs) {
 for (const slug of frSlugs) {
   if (!enSlugs.has(slug)) {
     errors.push(`[i18n-parity] missing EN counterpart for fr/${slug}`);
+  }
+}
+
+if (fs.existsSync(ASTRO_CONFIG_PATH)) {
+  const astroCfg = fs.readFileSync(ASTRO_CONFIG_PATH, 'utf8');
+  const sidebarSlugs = new Set();
+  for (const match of astroCfg.matchAll(/slug:\s*['"]([^'"]+)['"]/g)) {
+    const slugFile = `${match[1]}.md`;
+    sidebarSlugs.add(slugFile);
+    if (!enSlugs.has(slugFile)) {
+      errors.push(`[sidebar-integrity] astro.config.mjs references missing EN page: ${slugFile}`);
+    }
+    if (!frSlugs.has(slugFile)) {
+      errors.push(`[sidebar-integrity] astro.config.mjs references missing FR page: fr/${slugFile}`);
+    }
+  }
+  for (const slug of enSlugs) {
+    if (slug !== 'index.md' && !sidebarSlugs.has(slug)) {
+      errors.push(`[sidebar-integrity] orphan EN page not declared in astro.config.mjs sidebar: ${slug}`);
+    }
   }
 }
 
@@ -112,5 +180,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `check:docs PASSED (${files.length} pages: ${enSlugs.size} EN / ${frSlugs.size} FR, 0 BOM, 0 U+2014, 0 hygiene issues).`
+  `check:docs PASSED (${files.length} pages: ${enSlugs.size} EN / ${frSlugs.size} FR, 0 BOM, 0 U+2014, 0 hygiene or sidebar issues).`
 );

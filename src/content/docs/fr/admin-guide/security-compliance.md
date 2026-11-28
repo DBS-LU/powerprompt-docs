@@ -69,3 +69,11 @@ Le catalogue **DLP & PII Rules** constitue l'unique source de vérité pour déf
 3. **Expressions (`REGEX`)** : permet de capter des formats structurés propres à l'entreprise (références dossiers, matricules internes, clés d'API). Chaque expression est compilée via **Google RE2** et testée automatiquement sur un corpus de 100 Ko (budget strict de 50 ms maximum) pour prévenir tout ralentissement.
 
 Pour chaque règle, l'administrateur choisit directement dans la fenêtre modale les niveaux de politique concernés (`Politique Standard`, `Politique Strict`, `Politique Critique`) ainsi que l'action applicable (`Hériter de la politique`, `Masquer la donnée` ou `Bloquer la requête`).
+
+---
+
+## 5. Guides opérationnels associés
+
+* **[Gouvernance IA, politiques & DLP](/fr/manager-guide/governance-and-policies/) :** Exploitation quotidienne des Politiques de sécurité, gouvernance des outils, règles DLP, Registre EU AI Act, Journal d'audit et RGPD.
+* **[Centre d'exécution & approbations HITL](/fr/manager-guide/executions-and-approvals/) :** Traitement de la Boîte d'approbation, traces détaillées et certificats d'audit EU AI Act Art. 12.
+* **[Identité d'entreprise, SSO & SCIM](/fr/admin-guide/identity-and-sso/) :** Fédération OIDC/SAML 2.0, révocation atomique SCIM v2.0, Group Mapping, Enforce SSO et continuité Break-Glass.

@@ -1,74 +1,68 @@
 ---
 title: "Variables dynamiques dans vos prompts"
-description: "Transformer vos prompts en modèles réutilisables grâce aux variables dynamiques, formulaires de saisie et options de copie."
+description: "Déclarer des variables {{variable}} dans les prompts, utiliser les formulaires d'exécution automatiques, les options de copie et le filtrage DLP."
 ---
 
-Les **variables dynamiques** permettent de transformer n'importe quelle consigne de travail en prompt paramétrable réutilisable par l'ensemble de vos collaborateurs. Elles reposent sur l'insertion de balises textuelles encadrées par des doubles accolades : `{{nom_de_variable}}`.
-
----
-
-## 1. Déclarer une variable dans l'éditeur
-
-Tout prompt rédigé ou modifié depuis **Mes prompts** peut intégrer une ou plusieurs variables dynamiques :
-
-1. Dans l'éditeur de prompt (onglet **Write**), rédigez vos instructions habituelles.
-2. Aux emplacements destinés à recevoir des informations variables, insérez le nom de la variable entre doubles accolades : `{{client}}`, `{{contexte}}`, `{{objectif}}`.
-3. Vous pouvez également cliquer sur le bouton **Variables** situé sous l'éditeur pour faciliter l'insertion ou identifier les balises détectées dans le texte.
-
-Dès que des doubles accolades sont présentes, Power Prompt reconnaît automatiquement la variable et prépare les formulaires associés.
+Les **variables dynamiques** transforment une instruction statique en prompt paramétrable et réutilisable. Elles se déclarent directement dans le corps du prompt entre doubles accolades : `{{nom_variable}}`.
 
 ---
 
-## 2. Fonctionnement technique : un champ textuel polyvalent
+## 1. Déclarer des variables dans l'éditeur
 
-D'un point de vue informatique, chaque variable définie dans Power Prompt est actuellement traitée comme un **champ textuel universel**. 
+1. Ouvrez un prompt dans **Actifs > Prompts** (onglet **Écrire**).
+2. Insérez des emplacements partout où une donnée variable est attendue : par exemple `{{nom_client}}`, `{{date_echeance}}`, `{{extrait_document}}`.
+3. Power Prompt détecte automatiquement chaque variable `{{...}}` et génère le formulaire de saisie correspondant à chaque test ou exécution.
 
-Même s'il s'agit techniquement d'une entrée texte sans typage strict, ce champ universel s'adapte à tous vos besoins opérationnels :
-
-* **Donnée courte :** Renseigner un nom de personne, une marque, un intitulé de poste ou une consigne concise (ex: `{{audience}}`).
-* **Valeur chiffrée ou métrique :** Indiquer un seuil, une limite de mots, un pourcentage ou un objectif chiffré (ex: `{{nombre_mots}}`).
-* **Date ou période temporelle :** Préciser une date de livraison, un calendrier ou une échéance (ex: `{{date_limite}}`).
-* **Bloc de texte volumineux :** Insérer un document source complet, un relevé d'incident, un email client ou un compte-rendu de réunion (ex: `{{document_source}}`).
+Privilégiez des noms courts et explicites en minuscules sans espace (`{{type_contrat}}`, `{{limite_mots}}`) afin que les champs du formulaire restent immédiatement compréhensibles par toute l'équipe.
 
 ---
 
-## 3. Outils de copie rapide sous l'éditeur
+## 2. Comportement des champs de variables
 
-Sous la zone de rédaction du prompt, deux boutons d'action rapide simplifient la manipulation des variables :
-
-* **Copier avec Variables :** Copie le texte brut du prompt en conservant l'ensemble des balises `{{nom_de_variable}}`. Idéal pour partager la structure brute d'un prompt ou la documenter dans une autre application.
-* **Copier avec Valeurs :** Remplace instantanément chaque variable par la valeur de test renseignée dans les champs de saisie, puis copie le résultat final dans le presse-papiers. Idéal pour injecter directement le prompt résolu dans une interface IA externe.
+Chaque variable de prompt est présentée sous forme de champ texte polyvalent acceptant :
+* **Des libellés courts :** nom de client, métier, tonalité ou identifiant (`{{public_cible}}`).
+* **Des valeurs numériques :** seuils, plafonds de mots ou montants (`{{limite_mots}}`).
+* **Des dates et échéances :** délais de livraison ou périodes de reporting (`{{date_echeance}}`).
+* **Des textes longs :** clauses contractuelles, notes de réunion ou messages clients (`{{texte_source}}`).
 
 ---
 
-## 4. Exemple concret de prompt paramétrable
-
-Voici un exemple d'instructions structurées intégrant plusieurs variables textuelles :
+## 3. Exemple de prompt paramétré
 
 ```markdown
-Tu es un consultant expert en organisation et amélioration continue.
+Vous êtes analyste conformité chargé de relire un contrat fournisseur.
 
-Contexte d'intervention :
-L'entreprise {{nom_entreprise}} fait face à des difficultés sur son processus {{nom_processus}}.
+Contexte :
+- Organisation cliente : {{nom_entreprise}}
+- Type de contrat : {{type_contrat}}
+- Échéance de revue : {{date_echeance}}
 
-Données transmises par l'équipe :
+Extrait source :
 """
-{{donnees_observation}}
+{{extrait_source}}
 """
 
-Consignes d'analyse :
-1. Identifie les trois principaux dysfonctionnements en moins de {{limite_mots}} mots.
-2. Propose un plan d'action priorisé pour l'échéance du {{date_cible}}.
-3. Adopte un style de rédaction {{ton_livrable}}.
+Instructions :
+1. Identifiez les trois principaux risques opérationnels ou réglementaires en moins de {{limite_mots}} mots.
+2. Proposez une formulation de révision concrète pour chaque point.
+3. Rédigez la synthèse dans un ton {{tonalite_livrable}}.
 ```
 
 ---
 
-## 5. Exécution et formulaire de saisie
+## 4. Exécution, options de copie et sécurité
 
-Lorsque vous ou un membre de votre espace de travail souhaitez exécuter le prompt :
+### Dans la fenêtre de test (`Exécuter`)
+* Cliquer sur **Exécuter** dans l'éditeur de prompt génère un formulaire interactif comportant un champ par variable détectée.
+* Renseignez les valeurs et contrôlez l'aperçu du texte résolu avant de lancer l'exécution sur un modèle IA autorisé.
 
-1. Cliquez sur **▶ Exécuter le Prompt** ou visualisez le prompt en mode consultation.
-2. Power Prompt génère automatiquement un formulaire interactif présentant un champ de saisie pour chaque variable détectée.
-3. Le collaborateur renseigne les informations demandées sans risque de modifier par inadvertance les consignes structurelles ou les garde-fous du prompt.
-4. L'onglet **Preview** permet de vérifier le rendu finalisé du texte avant son envoi vers l'un des modèles d'IA connectés.
+### Dans `Outils > Power Chat` (`/Prompts`)
+* Sélectionner un prompt paramétré via `/Prompts` dans **Outils > Power Chat** affiche une ligne compacte de champs de variables directement au-dessus du compositeur.
+* Saisissez les valeurs puis envoyez la requête avec le modèle autorisé de votre choix.
+
+### Options de copie
+* **Copier avec variables :** copie le prompt brut conservant ses balises `{{nom_variable}}` (utile pour partager ou documenter la structure du prompt).
+* **Copier avec valeurs :** remplace chaque variable par la valeur saisie et copie le texte final prêt à l'emploi dans le presse-papiers.
+
+### Filtrage DLP & PII automatique
+Toutes les valeurs saisies dans les variables dynamiques sont inspectées par les **Règles DLP & PII** actives de votre organisation avant tout envoi vers un modèle IA. Les données sensibles sont masquées ou bloquées conformément à la politique de sécurité en vigueur.

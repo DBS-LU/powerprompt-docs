@@ -1,112 +1,80 @@
 ---
-title: "Vue d'ensemble de la plateforme"
-description: "Introduction à Power Prompt, missions de la plateforme, types d'abonnements et concepts fondamentaux."
+title: "Vue d'ensemble"
+description: "Structure de navigation, types d'actifs IA gouvernés, hiérarchie organisationnelle et formules B2B de Power Prompt."
 ---
 
-**Power Prompt** est une plateforme d'entreprise dédiée à l'adoption, à la gouvernance et à l'industrialisation de l'intelligence artificielle générative.
-
-Elle permet aux utilisateurs, aux équipes et aux organisations de centraliser leurs connaissances IA, de gérer et améliorer leurs prompts, de standardiser les bonnes pratiques, de gouverner les usages et de déployer l'IA de manière cohérente et sécurisée à grande échelle.
-
-La plateforme fournit un environnement unifié pour concevoir, organiser, tester, partager et suivre l'évolution des actifs IA de l'entreprise, tout en intégrant plusieurs fournisseurs de modèles et en garantissant la traçabilité des changements et des usages.
-
-Power Prompt répond à un défi majeur rencontré par de nombreuses organisations : transformer des initiatives IA souvent dispersées, individuelles et difficiles à gouverner en un patrimoine d'entreprise structuré, collaboratif, mesurable et réutilisable.
-
-Au-delà de la gestion des prompts, Power Prompt aide les organisations à capitaliser leur savoir-faire, accélérer l'adoption de l'IA, maîtriser les coûts d'usage et construire progressivement des processus, workflows et capacités IA pérennes.
+Power Prompt est une plateforme B2B de gouvernance de l'IA, de gestion du cycle de vie des actifs IA, d'exécution multi-modèles et d'orchestration de processus agentiques. Elle est disponible en mode SaaS hébergé en Europe et en déploiement On-Premise.
 
 ---
 
-## Types d'abonnements et publics concernés
+## 1. Structure de la navigation
 
-Power Prompt s’adapte aux différents besoins d’usage à travers trois niveaux d’abonnements :
+La barre latérale gauche est organisée en quatre sections fonctionnelles, complétées en bas de menu par l'**Espace personnel**. Chaque section peut être ouverte ou repliée indépendamment.
 
-| Type d’abonnement | Public concerné | Configuration initiale |
+| Section du menu | Modules disponibles | Public concerné |
 |---|---|---|
-| **Compte Personnel** (gratuit ou payant) | Utilisateur individuel | Espace de travail et groupe créés automatiquement par défaut |
-| **Abonnement Team** | Équipe ou service avec plusieurs collaborateurs | Configuration initiale requise par un responsable d'équipe |
-| **Abonnement Enterprise** | Organisation complète avec gouvernance avancée | Configuration initiale réalisée par un responsable d’organisation |
-
-Les fonctionnalités disponibles peuvent varier selon le type d’abonnement, les droits attribués et les paramètres définis par l’organisation.
+| **Outils** | **Power Chat**, **Builder** (*Architecte de prompt*, *Optimisation de prompt*, *Architecte de compétence*), **Convertisseur** | Tous les utilisateurs authentifiés |
+| **Actifs** | **Prompts** (*Prompts*, *Modèles*), **Compétences**, **Agents**, **Processus**, **Connaissances** | Tous les utilisateurs authentifiés (actions encadrées par rôle) |
+| **Opérations** | **Exécutions** (*Processus*, *Boîte d'approbation*, *Journal d'exécution*), **Utilisation & coûts** (*Utilisation IA*, *FinOps*, *Quotas & budgets*, *Clés API*, *Journaux d'activité*), **Stratégie IA** (*Adoption & ROI*, *Gouvernance & risques*, *Modèle de valeur*), **Gouvernance** (*Politiques de sécurité*, *Outils*, *Règles DLP & PII*, *Registre EU AI Act*, *Journal d'audit*, *RGPD & rétention*), **Organisation** (*Organisations*, *Équipes*, *Utilisateurs*, *Espaces de travail*, *Clés API*, *Connecteurs*) | Gestionnaires d'équipe, Gestionnaires d'organisation, Administrateurs plateforme (accès limité pour les Utilisateurs standards à leurs propres validations et exécutions) |
+| **Administration** | **Administration**, **Modèles IA**, **Gestion des prompts**, **Prompt Studio**, **Theme Studio**, **Centre de traduction**, **Configuration** | Administrateurs plateforme uniquement (masquée pour les autres rôles) |
+| **Espace personnel** | **Profil**, **Sécurité**, **Préférences**, **Extensions**, **Intégrations** | Tous les utilisateurs authentifiés |
 
 ---
 
-## Concepts clés de la plateforme
+## 2. Les six types d'actifs IA gouvernés
 
-Comprendre l'articulation de ces cinq entités permet d'exploiter pleinement Power Prompt :
+Power Prompt gère six catégories d'actifs au sein d'un cycle de vie et d'un système d'audit unifiés :
 
-### 1. Organisation
-Une **organisation** représente une entreprise, une entité juridique ou une structure cliente dans Power Prompt. Elle regroupe l'ensemble des équipes, des espaces de travail et des utilisateurs de l'entité.
-* *Exemple :* Organisation : `ACME Consulting`
+| Type d'actif | Rôle | Emplacement dans l'interface |
+|---|---|---|
+| **Prompt** | Modèle d'instruction réutilisable intégrant des `{{variables}}` dynamiques et jusqu'à 4 tags. | **Actifs > Prompts** |
+| **Compétence (Skill)** | Méthode opératoire réutilisable (procédure Markdown, données et livrables structurés optionnels, connaissances associées et outils gouvernés). | **Actifs > Compétences** |
+| **Agent** | Assistant spécialisé réunissant des instructions système (posture), des compétences optionnelles, des bases de connaissances, des outils et une mémoire personnelle activable. | **Actifs > Agents** |
+| **Processus** | Workflow BPMN 2.0 multi-étapes combinant tâches humaines (formulaires d'approbation), tâches de compétence, tâches d'agent, tâches systèmes et passerelles conditionnelles ou parallèles. | **Actifs > Processus** |
+| **Connaissances** | Base de connaissances RAG gouvernée (notes Markdown structurées ou documents importés, extraits en mémoire vive et indexés pour la recherche hybride). | **Actifs > Connaissances** |
+| **Politique de sécurité** | Politique organisationnelle fixant les règles obligatoires, le filtrage DLP & PII, la rétention du chat et les seuils de validation humaine (HITL). | **Opérations > Gouvernance > Politiques de sécurité** |
 
-### 2. Équipe (Team)
-Une **équipe** rassemble les collaborateurs d'un même périmètre opérationnel (service métier, département, projet transversal ou pôle d'expertise). Chaque équipe peut être associée à un ou plusieurs espaces de travail.
-* *Exemples :* Équipes `Marketing`, `Produit`, `Support client`, `Ressources humaines`.
+---
 
-### 3. Espace de travail (Workspace)
+## 3. Hiérarchie organisationnelle et classification
 
-Un **espace de travail** est l’environnement collaboratif dans lequel les utilisateurs et les équipes créent, organisent, testent, partagent et gouvernent leurs actifs IA.
+Chaque actif est rattaché à une hiérarchie multi-tenant stricte qui détermine les droits d'accès, l'héritage des clés API fournisseurs, la disponibilité des connecteurs et l'imputation des coûts :
 
-Chaque espace de travail constitue un périmètre de collaboration indépendant et contient notamment :
+```mermaid
+graph TD
+    Org["Organisation (Tenant, Politiques, Connecteurs, Quota de sièges)"]
+    Team["Équipe (Unité opérationnelle, Centre de coût, Clés IA)"]
+    WS["Espace de travail (Conteneur collaboratif)"]
+    Cat["Catégorie (Prompts uniquement)"]
+    Asset["Actif gouverné (Prompt, Compétence, Agent, Processus, Connaissances)"]
 
-- Des bibliothèques de prompts.
-- Des catégories de classement.
-- Des membres, rôles et permissions d'accès.
-- Des tableaux de bord et indicateurs d’usage.
-
-Un espace de travail permet de structurer les connaissances IA d’une équipe ou d’une organisation tout en assurant la sécurité, la collaboration et la traçabilité des activités.
-
-### 4. Prompt
-
-Un **prompt** est une instruction ou un ensemble de directives structurées destinées à être exécutées par un modèle d’intelligence artificielle générative.
-
-Dans Power Prompt, un prompt peut notamment comporter :
-
-- Un titre et une description.
-- Un contenu rédigé en Markdown.
-- Des variables et paramètres d’entrée.
-- Jusqu’à quatre tags de classification.
-- Une catégorie métier ou fonctionnelle.
-- Des commentaires et fils de discussion collaboratifs.
-- Un historique complet des versions et modifications.
-- Un ou plusieurs modèles IA recommandés.
-- Des paramètres d’exécution (température, longueur maximale de réponse, etc.).
-- Des métriques d’utilisation et de performance.
-- Des évaluations et retours des utilisateurs.
-
-Chaque prompt constitue un actif IA réutilisable, maintenable et gouverné, pouvant être partagé, amélioré et exploité au sein de l’organisation.
-
-### 5. Typologie des prompts et modèles de prompts
-
-Power Prompt distingue deux grands types de prompts :
-
-#### Prompt simple
-
-Un **prompt simple** est composé exclusivement d'un contenu statique prêt à être exécuté immédiatement, sans nécessiter de saisie complémentaire.
-
-Les prompts simples sont particulièrement adaptés aux demandes ponctuelles, aux consignes directes et aux requêtes récurrentes sans paramétrage variable.
-
-#### Prompt paramétrable (Modèle de prompt)
-
-Un **prompt paramétrable** (ou **modèle de prompt**) contient une trame fixe et une ou plusieurs variables dynamiques représentées entre doubles accolades `{{...}}`.
-
-Exemple :
-
-```text
-Rédige un compte-rendu de réunion destiné à {{audience}} en mettant l'accent sur {{objectif}}.
+    Org --> Team
+    Team --> WS
+    WS --> Cat
+    Cat --> Asset
+    WS --> Asset
 ```
 
-Lors de l'exécution, Power Prompt génère automatiquement un formulaire permettant de renseigner chaque variable pour personnaliser le prompt sans altérer sa structure de référence.
+* **Un compte, une organisation :** chaque compte utilisateur appartient à une seule organisation active à un instant donné, ce qui garantit un cloisonnement strict entre organisations.
+* **Classification et visibilité :** le bouton **Classification** présent dans chaque éditeur d'actif permet de choisir l'emplacement (**Équipe**, **Espace de travail**, et **Catégorie** pour les Prompts). Pour les Compétences, Agents, Processus et Connaissances, il permet également de régler la visibilité après publication (**Moi uniquement**, **Équipe** ou **Toute l'organisation**).
+* **Gouvernance des Prompts :** un Prompt en brouillon initial est visible uniquement par son auteur (et en lecture seule par les managers à des fins d'audit). Une fois publié, il est accessible aux membres autorisés de son espace de travail et de sa catégorie.
 
 ---
 
-## Cycle de vie d'un prompt dans Power Prompt
+## 4. Formules d'abonnement (100 % B2B)
 
-Power Prompt accompagne l'ensemble du cycle de vie d'un prompt, depuis sa conception jusqu'à son adoption à grande échelle au sein de l'organisation.
+Power Prompt fonctionne exclusivement selon des formules B2B. Toutes les formules reposent sur un modèle **BYOK (*Bring Your Own Key*)** pour l'exécution des modèles IA : aucune clé de fournisseur IA externe n'est pré-injectée dans une organisation cliente.
 
-1. **Création et amélioration :** Rédigez vos prompts en Markdown, estimez leur consommation de jetons et améliorez leur qualité grâce aux fonctionnalités d'assistance et d'optimisation intégrées.
-2. **Structuration et organisation :** Classez vos prompts dans des catégories thématiques, appliquez des tags de classification et construisez des bibliothèques de connaissances IA faciles à rechercher et à maintenir.
-3. **Standardisation et réutilisation :** Transformez vos consignes en modèles de prompts réutilisables grâce aux variables dynamiques et standardisez les meilleures pratiques au sein des équipes.
-4. **Test et validation :** Exécutez vos prompts sur différents modèles d'intelligence artificielle, comparez les résultats obtenus et identifiez les configurations les plus performantes pour chaque cas d'usage.
-5. **Gestion des versions et traçabilité :** Suivez l'évolution complète de vos prompts grâce à l'historique des versions, comparez les modifications apportées et restaurez à tout moment une version antérieure.
-6. **Collaboration et gouvernance :** Partagez les connaissances, échangez via les commentaires, recueillez les retours des utilisateurs et diffusez les prompts validés par l'organisation.
-7. **Adoption opérationnelle :** Accédez rapidement à vos prompts depuis les bibliothèques personnelles ou l'extension navigateur afin de les utiliser au quotidien dans vos activités professionnelles.
-8. **Analyse et amélioration continue :** Mesurez l'utilisation de vos prompts, identifiez les actifs les plus performants et capitalisez progressivement les meilleures pratiques de votre organisation.
+| Formule | Sièges inclus | Usage cible | Caractéristiques principales |
+|---|---|---|---|
+| **PRO** | 1 siège (conteneur individuel isolé) | Consultants indépendants, experts métier et professionnels en solo | Accès complet aux sections **Outils**, **Actifs** et à l'**Espace personnel** dans une organisation dédiée à un utilisateur. |
+| **TEAM** | 20 sièges par défaut (ajustables) | Directions métier, PME et organisations multi-équipes en SaaS européen | Gestion multi-équipes, espaces de travail partagés, budgets et quotas FinOps, connecteurs OAuth 2.0/2.1, politiques de sécurité, DLP/PII et registre EU AI Act. |
+| **ENTERPRISE** | Capacité sur mesure | Organisations régulées et grands comptes (SaaS ou On-Premise) | Ensemble des fonctions TEAM, complété par le SSO d'entreprise (**OIDC** / **SAML 2.0**), le provisioning annuaire **SCIM v2.0**, le Group Mapping et l'option de déploiement On-Premise avec passerelles IA locales (**Ollama**, **vLLM**). |
+
+---
+
+## 5. Principes de cycle de vie et d'exécution
+
+* **Édition directe et brouillon automatique :** les actifs suivent une numérotation à deux chiffres (`1.0`, `1.1`, `2.0`). Modifier une version publiée crée automatiquement un brouillon de travail sans perturber la version active en production. La publication promeut le brouillon en version mineure (`+0.1`) ou majeure (`+1.0`) immuable.
+* **Routage de modèles flexible :** chaque Prompt, Compétence ou Agent peut rester agnostique du modèle, proposer un modèle recommandé ou verrouiller un modèle autorisé lorsqu'une reproductibilité stricte est attendue.
+* **Traçabilité et contrôle unifiés :** chaque exécution lancée depuis **Power Chat**, **Builder**, **Processus**, l'extension navigateur ou l'API d'intégration est évaluée au regard des politiques de sécurité actives puis consignée dans **Opérations > Exécutions > Journal d'exécution** et **Opérations > Utilisation & coûts**.

@@ -1,170 +1,78 @@
 ---
 title: "Création et gestion des prompts"
-description: "Rédiger des prompts professionnels avec l'éditeur Markdown, métadonnées, limitation à 20 000 caractères, variables et cycle de publication."
+description: "Utiliser l'éditeur de prompt : classification, rédaction Markdown, tags, gouvernance des modèles, carte de statut et garde-fous de publication."
 ---
 
-La création et l'édition de prompts dans Power Prompt allient clarté rédactionnelle, métadonnées structurées, assistance intelligente à l'optimisation et contrôle rigoureux du cycle de vie.
-
-![Interface de création et d'édition de prompt dans Power Prompt](/images/create-prompt-editor-interface.jpg)
-
----
-
-## 1. Créer ou modifier un prompt
-
-L'écran d'édition est identique à l'écran de création d'un prompt :
-
-### Procédure de création
-
-1. Rendez-vous dans la section **Mes prompts** de votre espace de travail.
-2. Cliquez sur le bouton bleu **Créer un prompt** (situé en haut à droite).
-3. Renseignez les informations de la fiche :
-   * **Titre du prompt \*** : Intitulé explicite décrivant l'action métier ciblée (ex: *Test simple pour réponse LLM*).
-   * **Description \*** : Contexte d'utilisation, finalité et cas d'usage préconisés.
-   * **Contenu du Prompt \*** : Corps textuel des consignes rédigé en Markdown.
-   * **Tags** : Mots-clés de repérage transversaux (jusqu'à 4 tags par prompt, ex: `support`, `incident`, `qualite`).
-4. Choisissez l'action d'enregistrement :
-   * **Enregistrer (ou raccourci `Ctrl+S`)** : Enregistre le prompt sous forme de version **Brouillon**. Cette version reste strictement personnelle et privée, invisible pour les autres membres de l'espace de travail.
-   * **Publier la version** : Formalise la version, la rend **Actif** (visible et utilisable par l'ensemble du groupe / espace de travail) et incrémente le numéro officiel de version (ex: passage à `V1`, `V2`, etc.).
+Les Prompts sont des modèles d'instructions réutilisables gérés dans **Actifs > Prompts**. Ils peuvent être testés directement depuis l'éditeur, invoqués via `/Prompts` dans **Outils > Power Chat** et utilisés depuis l'extension navigateur ou le complément Microsoft 365.
 
 ---
 
-## 2. Structure et métadonnées associées
+## 1. Ouvrir l'éditeur de prompt
 
-Chaque prompt enregistré dans Power Prompt conserve un jeu structuré de métadonnées :
+* **Créer un prompt :** ouvrez **Actifs > Prompts**, cliquez sur **Créer** à droite de la barre d'outils puis sélectionnez **Créer un prompt**.
+* **Modifier un prompt existant :** cliquez sur la ligne du prompt ou sur son icône d'édition dans **Actifs > Prompts**.
 
-| Métadonnée | Description | Rôle opérationnel |
+L'éditeur suit une mise en page en deux colonnes commune aux quatre éditeurs d'actifs (Prompts, Compétences, Agents et Connaissances) :
+* **Barre supérieure :** retour arrière, titre (**Créer un prompt** / **Éditer le prompt**) et bouton **Classification** à droite.
+* **Colonne gauche :** carte principale de rédaction regroupant les métadonnées, le contenu Markdown et les pilules inférieures (**Tags**, **Modèles**).
+* **Colonne droite :** bloc **Statut et métadonnées** (**Statut**, **Version**, **Mis à jour**, **Auteur**), boutons d'action (**Exécuter**, **Comparer**) et carte **Commentaires**.
+* **Barre inférieure :** **Annuler** à gauche ; **Supprimer**, **Enregistrer** et **Publier** à droite.
+
+---
+
+## 2. Classification et règles d'accès
+
+Cliquez sur le bouton **Classification** en haut à droite pour définir l'emplacement du Prompt :
+1. **Équipe * :** équipe opérationnelle propriétaire.
+2. **Espace de travail * :** espace collaboratif rattaché à cette équipe.
+3. **Catégorie * :** catégorie obligatoire au sein de l'espace sélectionné (changer d'espace rafraîchit automatiquement la liste des catégories disponibles).
+
+### Règles de visibilité des Prompts
+La visibilité d'un Prompt découle directement de son état de publication et de son emplacement :
+* **Brouillon initial (`1.0`, jamais publié) :** visible uniquement par son auteur (consultable en mode audit lecture seule par les Gestionnaires d'équipe, Gestionnaires d'organisation et Administrateurs plateforme).
+* **Publié (`1.0`, `1.1`, `2.0`, etc.) :** automatiquement partagé avec les membres autorisés de son **Espace de travail** et de sa **Catégorie**. L'ouverture ultérieure d'un brouillon (`1.1`) au-dessus de la version publiée (`1.0`) maintient la version publiée accessible à l'équipe sans interruption.
+* **Droits d'édition et de suppression :** tout membre autorisé de l'espace de travail peut créer, publier, modifier et supprimer ses propres Prompts. La modification, le déplacement ou la suppression d'un Prompt publié créé par un autre membre est réservé aux **Gestionnaires d'équipe**, **Gestionnaires d'organisation** et **Administrateurs plateforme**.
+
+---
+
+## 3. Champs de rédaction principaux
+
+Renseignez les trois champs obligatoires signalés par un astérisque (`*`) :
+
+| Champ | Rôle | Limite / comportement |
 |---|---|---|
-| **Titre** | Intitulé court et percutant | Identification immédiate dans Mes prompts et l'extension navigateur |
-| **Description** | Contexte et consignes d'usage | Guide le collaborateur sur la bonne utilisation du prompt |
-| **Statut** | Brouillon (personnel et privé) ou Publié / Actif (partagé) | Gestion de la confidentialité et du cycle de diffusion |
-| **Contenu** | Corps textuel en syntaxe Markdown (jusqu'à 20 000 caractères) | Consignes exécutées par le modèle d'IA |
-| **Tags** | Mots-clés thématiques (maximum 4) | Filtrage transversal rapide |
-| **Catégorie** | Dossier métier de classement | Structuration logique de l'espace de travail |
-| **Modèle IA cible** | Fournisseur / modèle préconisé via *Modèles d'exécution* | Optimisation des performances et des coûts |
-| **Auteur** | Créateur et derniers éditeurs | Traçabilité des contributions |
-| **Versions** | Numéro de version incrémenté (ex: V1, V2, V4) | Audit, historique et possibilité de rollback |
+| **Titre du prompt \*** | Intitulé opérationnel affiché dans les tableaux, la recherche et les extensions. | Obligatoire pour publier. |
+| **Description \*** | Résumé court précisant le cas d'usage et le résultat attendu. | Obligatoire pour publier. |
+| **Contenu du prompt \*** | Corps de l'instruction rédigé en Markdown (onglets **Écrire** et **Aperçu**). | Jusqu'à `60 000` caractères (compteur en temps réel). Prend en charge les variables `{{nom_variable}}`. |
+
+> **Note :** le bouton **Enregistrer** reste disponible pour sauvegarder un brouillon partiel (par exemple avant d'avoir finalisé la description). Le bouton **Publier** ne s'active que lorsque tous les champs obligatoires (`*`) sont renseignés et qu'un **Espace de travail** ainsi qu'une **Catégorie** valides sont définis dans **Classification**.
 
 ---
 
-## 3. L'éditeur de prompts professionnel
+## 4. Tags et modèles d'exécution
 
-L'éditeur offre un environnement de travail ergonomique et précis pour concevoir et tester vos consignes :
+Sous l'éditeur Markdown, deux pilules permettent de compléter les métadonnées et le routage d'exécution :
 
-### Onglets de rédaction : Write et Preview
+### Tags (0 à 4)
+* Cliquez sur **Tags** pour associer jusqu'à **4 tags distincts** issus du référentiel bilingue de la plateforme.
+* La pastille compteur est masquée à `0` et affiche `1` à `4` dès qu'un tag est rattaché.
+* Les tags facilitent le filtrage transverse dans **Actifs > Prompts** et **Administration > Gestion des prompts**.
 
-Au-dessus de la zone de saisie du contenu, deux onglets permettent de contrôler votre texte :
-* **`Write`** : Saisie libre du texte et des balises Markdown (titres `#`, listes, blocs de code, tableaux).
-* **`Preview`** : Rendu visuel immédiat du prompt mis en forme tel qu'il sera interprété.
+### Modèles d'exécution (agnostique par défaut)
+Cliquez sur **Modèles** pour définir une orientation d'exécution :
+* **Agnostique (par défaut) :** aucun modèle pré-lié ; l'utilisateur choisit librement un modèle autorisé à l'exécution.
+* **Recommandé (déverrouillé) :** un ou plusieurs modèles conseillés sont mis en avant tout en laissant la possibilité d'en changer lors des tests.
+* **Verrouillé :** activer le cadenas sur un modèle rattaché impose ce modèle dans la fenêtre de test du Prompt.
 
-### Compteur et limite de caractères
-
-Un compteur situé en haut à droite du bloc de contenu affiche la volumétrie en temps réel (ex: `16 / 20,000`). La taille maximale d'un prompt est fixée à **20 000 caractères**.
-
-### Barre d'outils d'ingénierie sous l'éditeur
-
-Sous la zone de texte, 5 boutons d'action spécialisés facilitent la manipulation du prompt :
-1. **`Améliorer le prompt`** : Lance l'optimisation rapide assistée par IA directement dans l'éditeur.
-2. **`Variables`** (`{ }`) : Ouvre l'interface de détection et de configuration des variables dynamiques `{{nom_variable}}`.
-3. **`Copier avec Variables`** : Copie l'intégralité du prompt dans le presse-papier en conservant la syntaxe des balises `{{...}}`.
-4. **`Copier avec Valeurs`** : Copie le prompt dans le presse-papier en injectant automatiquement les valeurs réelles de test attribuées aux variables.
-5. **`Modèles d'exécution`** (`i`) : Permet de préconiser ou configurer le modèle d'IA le plus adapté à l'exécution de la consigne.
+> **Note concernant Power Chat :** lorsqu'un utilisateur appelle un Prompt publié via `/Prompts` dans **Outils > Power Chat**, il conserve toujours le libre choix du modèle sélectionné dans la barre du chat. Le verrouillage s'applique dans la fenêtre de test du Prompt.
 
 ---
 
-## 4. Volet latéral droit : Statut, Exécution, Versions et Commentaires
+## 5. Colonne droite : statut, actions et commentaires
 
-La colonne latérale droite de l'éditeur regroupe les outils de pilotage opérationnel du prompt :
+La colonne de droite centralise le suivi du cycle de vie et la collaboration :
 
-### Statut du prompt et exécution directe
-
-* **Indicateur de statut** : Badge indiquant l'état actuel (`• Publié` en vert ou `Brouillon`).
-* **Indicateur de modifications** : Puce orange signalant les modifications non enregistrées, avec rappel du raccourci `Ctrl+S`.
-* **Bouton `Publier la version`** : Déploie officiellement la nouvelle version pour l'équipe.
-* **Bouton `▶ Exécuter le Prompt`** : Permet de tester et d'exécuter immédiatement le prompt sur le modèle connecté, sans quitter l'écran d'édition.
-
-### Version actuelle et comparateur
-
-* Affiche le numéro de version actif (ex: badge vert `V4`).
-* Le bouton **`Comparer les versions`** ouvre le comparateur visuel côte-à-côte (diff) pour inspecter les écarts ligne par ligne entre deux versions.
-
-### Commentaires et collaboration contextuelle
-
-* **Fil de discussion intégré** : Permet aux membres de l'équipe de poster des remarques, questions ou suggestions.
-* **Filtre de version** : Le menu déroulant `Version actuelle ▾` permet d'isoler les commentaires rattachés à la révision en cours.
-* **Ancrage temporel** : Chaque message affiche un badge précisant la version sur laquelle il a été formulé (ex: `Draft of V3`), garantissant la continuité des échanges.
-
----
-
-## 5. Améliorer la qualité de vos prompts
-
-Power Prompt propose deux mécanismes complémentaires pour améliorer vos prompts :
-
-- **Améliorer le prompt** : amélioration rapide directement depuis l'éditeur.
-- **Prompt Improver** : optimisation avancée disponible dans le Prompt Lab.
-
-Ces deux fonctionnalités utilisent l'intelligence artificielle mais répondent à des besoins différents.
-
----
-
-### 5.1 Améliorer le prompt
-
-La fonction **Améliorer le prompt** permet d'optimiser instantanément un prompt en cours de rédaction sans quitter l'éditeur.
-
-#### Pourquoi utiliser cette fonctionnalité ?
-
-- Clarifier des consignes ambiguës ou incomplètes.
-- Structurer automatiquement le prompt.
-- Renforcer la précision des instructions.
-- Ajouter des contraintes et garde-fous pertinents.
-- Améliorer la qualité et la cohérence des réponses générées.
-
-#### Comment l'utiliser ?
-
-1. Rédigez votre prompt dans l'éditeur.
-2. Cliquez sur **Améliorer le prompt**.
-3. Power Prompt analyse votre texte et génère une version optimisée.
-4. Comparez la proposition avec votre version initiale.
-5. Cliquez sur **Appliquer** pour remplacer le contenu actuel ou poursuivez vos modifications manuellement.
-
-> Cette fonctionnalité est recommandée pour obtenir rapidement un prompt plus performant en un seul clic.
-
----
-
-### 5.2 Utiliser le Prompt Improver
-
-Le **Prompt Improver** est un outil avancé accessible depuis le **Prompt Lab**. Il permet d'optimiser, restructurer et enrichir un prompt avec un niveau de contrôle plus élevé.
-
-#### Pourquoi utiliser le Prompt Improver ?
-
-- Optimiser un prompt selon des objectifs spécifiques.
-- Améliorer la structure, la clarté ou la précision du contenu.
-- Ajouter des contraintes métier avancées.
-- Transformer un prompt statique en modèle de prompt réutilisable avec des variables dynamiques `{{variable}}`.
-- Générer et comparer plusieurs variantes d'un même prompt.
-- Adapter un prompt à un cas d'usage, un domaine ou un public particulier.
-
-#### Comment l'utiliser ?
-
-1. Ouvrez le **Prompt Lab**.
-2. Lancez l'outil **Prompt Improver**.
-3. Saisissez ou importez le prompt à optimiser.
-4. Configurez les options d'amélioration souhaitées.
-5. Exécutez l'analyse.
-6. Comparez les propositions générées et retenez la version la plus adaptée à votre besoin.
-
-> Le Prompt Improver est destiné aux utilisateurs souhaitant aller au-delà de l'amélioration automatique et bénéficier d'un environnement dédié à l'ingénierie de prompt.
-
----
-
-### 5.3 Quelle fonctionnalité choisir ?
-
-| Besoin | Fonction recommandée |
-|---|---|
-| Améliorer rapidement un prompt en cours de rédaction | **Améliorer le prompt** |
-| Obtenir une version optimisée en un clic | **Améliorer le prompt** |
-| Contrôler précisément le processus d'amélioration | **Prompt Improver** |
-| Créer plusieurs variantes d'un prompt | **Prompt Improver** |
-| Transformer un prompt en modèle de prompt paramétrable | **Prompt Improver** |
-| Réaliser un travail avancé d'ingénierie de prompt | **Prompt Improver** |
-
-> **Améliorer le prompt** est conçu pour les optimisations rapides du quotidien, tandis que **Prompt Improver** fournit un atelier d'optimisation avancée pour les utilisateurs souhaitant concevoir et perfectionner leurs prompts de manière plus approfondie. Pour le guide complet du laboratoire et de ses deux modes, consultez la page dédiée : [Prompt Lab : Architect & Improver](/fr/user-guide/prompt-lab/).
+* **Bloc Statut et métadonnées :** affiche le **Statut** (`Brouillon` ou `Publié`), la **Version** (`1.0`, `1.1`, `2.0`), la date **Mis à jour** (`JJ/MM/AAAA`) et l'**Auteur** (nom complet), suivis de l'indicateur de synchronisation (*Tous les changements sont synchronisés* / *Modifications non enregistrées*).
+* **Exécuter :** ouvre la fenêtre de test pour saisir les variables dynamiques et lancer le prompt en direct sur les modèles autorisés.
+* **Comparer :** désactivé tant que le prompt compte moins de deux versions actives (par exemple `1.0` publiée + `1.1` brouillon, ou `1.0` + `1.1` publiées). Ouvre le comparateur côte à côte et en diff visuel.
+* **Commentaires (N) :** affiche les échanges filtrables par numéro de version (`1.0`, `1.1` ou `Tous`).

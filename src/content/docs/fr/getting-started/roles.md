@@ -1,77 +1,81 @@
 ---
 title: "Rôles et droits d'accès"
-description: "Périmètres, responsabilités et matrice de visibilité des profils utilisateurs dans Power Prompt."
+description: "Périmètres opérationnels, responsabilités et cloisonnement des accès des quatre rôles de Power Prompt."
 ---
 
-Power Prompt s'appuie sur un modèle de contrôle d'accès basé sur les rôles (RBAC - Role-Based Access Control).
+Power Prompt applique un contrôle d'accès basé sur les rôles (RBAC) sur l'ensemble des espaces de travail, des actifs, des exécutions et des consoles d'administration. Chaque compte dispose d'un rôle au sein de son organisation, complété par ses affectations aux équipes et aux espaces de travail.
 
-Les droits accordés à chaque utilisateur dépendent de son rôle au sein de l'organisation et des autorisations qui lui sont attribuées dans les espaces de travail auxquels il appartient.
+---
 
-## Vue d'ensemble des rôles
+## 1. Synthèse des quatre rôles
 
-| Rôle | Description | Visibilité |
-|---|---|---|
-| **Utilisateur standard** (`User`) | Utilisateur métier exploitant les fonctionnalités de la plateforme au quotidien. | Visible selon son équipe ou son organisation |
-| **Responsable d'équipe** (`Team Manager`) | Responsable opérationnel d'une ou plusieurs équipes. Supervise les contenus, les membres et les usages. | Visible par les membres de son équipe |
-| **Responsable d'organisation** (`Org Manager`) | Administrateur fonctionnel d'une organisation. Gère les utilisateurs, les équipes, les espaces de travail et les politiques de gouvernance. | Visible par l’ensemble des membres de la même organisation |
-| **Administrateur plateforme** (`Platform Admin`) | Administrateur global de l'environnement Power Prompt. Réservé aux équipes d'exploitation et aux déploiements On-Premise. | Masqué pour les utilisateurs réguliers |
+| Rôle | Périmètre opérationnel | Accès à **Opérations** | Accès à **Administration** |
+|---|---|---|---|
+| **Utilisateur standard** (`User`) | Équipes et espaces de travail attribués | Ses propres validations dans **Exécutions** uniquement | Masquée |
+| **Gestionnaire d'équipe** (`Team Manager`) | Équipes gérées et leurs espaces de travail | **Exécutions**, **Utilisation & coûts**, **Stratégie IA**, **Organisation** (scopé à ses équipes) | Masquée |
+| **Gestionnaire d'organisation** (`Org Manager`) | Ensemble de l'organisation (tenant unique) | Section **Opérations** complète, incluant **Gouvernance** et **Organisation** (toutes les équipes) | Masquée |
+| **Administrateur plateforme** (`Platform Admin`) | Plateforme globale (toutes les organisations) | Section **Opérations** multi-organisations | Section **Administration** complète |
 
-## Utilisateur standard (`User`)
+---
 
-L'utilisateur standard utilise Power Prompt dans le cadre de ses activités professionnelles.
+## 2. Utilisateur standard (`User`)
 
-Selon les autorisations accordées, il peut notamment :
+L'Utilisateur standard crée, organise et exécute des actifs IA gouvernés au sein de ses espaces de travail autorisés.
 
-- Créer et modifier des prompts.
-- Utiliser les modèles de prompts de l'organisation.
-- Exécuter des prompts simples et des prompts paramétrables.
-- Utiliser les fonctionnalités d'assistance et d'amélioration.
-- Tester les prompts sur les modèles IA autorisés.
-- Consulter et comparer les versions.
-- Participer aux discussions collaboratives.
-- Partager des contenus avec les membres autorisés.
-- Accéder à ses contenus.
+Actions autorisées :
+* Utiliser **Outils > Power Chat**, **Outils > Builder** et **Outils > Convertisseur**.
+* Créer, modifier, tester et publier ses propres **Prompts**, **Compétences**, **Agents**, bases de **Connaissances** et **Processus** dans les espaces de travail autorisés.
+* Utiliser les actifs publiés partagés avec son **Équipe** ou **Toute l'organisation**.
+* Modifier ou supprimer ses propres Prompts publiés ; les Prompts publiés par un autre collaborateur sont consultables en lecture seule.
+* Connecter ses comptes individuels OAuth 2.0/2.1 dans **Espace personnel > Intégrations** et gérer sa double authentification MFA ainsi que ses sessions dans **Espace personnel > Sécurité**.
+* Traiter les demandes d'approbation qui lui sont assignées dans **Opérations > Exécutions > Boîte d'approbation**.
 
-## Responsable d'équipe (`Team Manager`)
+Restrictions :
+* Ne peut pas inviter d'utilisateurs, gérer les équipes, configurer les clés API fournisseurs ou les connecteurs d'organisation, modifier les politiques de sécurité, consulter les quotas globaux ni accéder à **Administration**.
 
-Le responsable d'équipe assure la gestion opérationnelle d'une ou plusieurs équipes.
+---
 
-Ses responsabilités incluent notamment :
+## 3. Gestionnaire d'équipe (`Team Manager`)
 
-- Gestion des membres de l'équipe.
-- Organisation des catégories.
-- Définition des standards et conventions de nommage.
-- Gestion des fournisseurs IA autorisés pour l'équipe.
-- Suivi des statistiques d'utilisation et de consommation.
-- Validation, publication, archivage ou retrait des contenus.
+Le Gestionnaire d'équipe supervise une ou plusieurs équipes métier, leurs espaces de travail, leurs budgets opérationnels et la qualité des actifs publiés.
 
-## Responsable d'organisation (`Org Manager`)
+Actions supplémentaires par rapport à l'Utilisateur standard :
+* Gérer les membres, les espaces de travail et les catégories de ses équipes dans **Opérations > Organisation**.
+* Enregistrer et renouveler les clés API fournisseurs d'IA dédiées à ses équipes dans **Opérations > Organisation > Clés API**.
+* Créer des clés API d'exécution externe et des déclencheurs planifiés pour ses équipes gérées.
+* Publier des actifs avec la visibilité **Toute l'organisation** lorsque cela est requis, et modifier, déplacer ou archiver les actifs publiés de son équipe.
+* Consulter les actifs privés (**Moi uniquement**) des membres de son équipe en **mode audit lecture seule** (signalé par une icône dédiée, sans modification silencieuse des brouillons personnels).
+* Suivre les exécutions de l'équipe, valider les étapes d'approbation humaine (HITL), contrôler les consommations et quotas dans **Opérations > Utilisation & coûts** et suivre l'adoption dans **Opérations > Stratégie IA**.
 
-Le responsable d'organisation pilote l'adoption et la gouvernance de Power Prompt au sein de son organisation.
+---
 
-Ses responsabilités incluent notamment :
+## 4. Gestionnaire d'organisation (`Org Manager`)
 
-- Configuration des paramètres de l'organisation.
-- Gestion des utilisateurs et des équipes.
-- Création et administration des espaces de travail.
-- Attribution des rôles et permissions.
-- Gestion des politiques de sécurité et de conformité.
-- Suivi de la consommation et des coûts consolidés.
-- Accès aux rapports et aux journaux d'audit organisationnels.
+Le Gestionnaire d'organisation est l'administrateur fonctionnel et le responsable de gouvernance de l'organisation.
 
-## Administrateur plateforme (`Platform Admin`)
+Actions supplémentaires par rapport au Gestionnaire d'équipe :
+* Structurer l'ensemble des équipes, des espaces de travail et des utilisateurs dans **Opérations > Organisation** (lorsque le provisioning annuaire SCIM est actif, les attributs d'identité et affectations issus de l'annuaire s'affichent en lecture seule).
+* Configurer les clés API fournisseurs au niveau organisation et déclarer les connecteurs externes (**Microsoft 365**, **Google Drive**, **MCP**, **Webhooks**) dans **Opérations > Organisation > Connecteurs**.
+* Administrer les six onglets de **Opérations > Gouvernance** pour son organisation :
+  * **Politiques de sécurité** (politique par défaut de l'organisation et politiques spécifiques par équipe).
+  * **Outils** (activation et règles d'approbation humaine HITL pour les capacités natives et les connecteurs externes).
+  * **Règles DLP & PII** (détecteurs natifs et règles personnalisées).
+  * **Registre EU AI Act** (évaluation réglementaire et export du dossier de conformité).
+  * **Journal d'audit** (consultation en lecture seule des événements de sécurité de l'organisation).
+  * **RGPD & rétention** (durées de rétention, exports d'accès et certificats d'effacement Article 17).
+* Paramétrer les budgets, quotas et alertes de toute l'organisation dans **Opérations > Utilisation & coûts** et ajuster les hypothèses économiques dans **Opérations > Stratégie IA > Modèle de valeur**.
+* S'il est désigné comme administrateur de secours (*Break-Glass*), désactiver temporairement l'obligation SSO en cas d'indisponibilité du fournisseur d'identité.
 
-L'administrateur plateforme dispose d'un accès complet à l'ensemble de l'infrastructure Power Prompt.
+---
 
-Ses responsabilités incluent notamment :
+## 5. Administrateur plateforme (`Platform Admin`)
 
-- Création et administration des organisations.
-- Gestion globale des utilisateurs et de leur rattachement.
-- Gestion des modèles IA autorisés au niveau plateforme.
-- Gestion des clés API système mutualisées.
-- Configuration des paramètres de sécurité globaux.
-- Supervision des journaux d'audit.
-- Surveillance des performances et métriques de la plateforme.
+L'Administrateur plateforme exploite l'infrastructure globale Power Prompt. En SaaS européen, ce rôle est réservé aux équipes d'exploitation ; en déploiement On-Premise, il est attribué à l'équipe IT du client.
 
-> [!NOTE]
-> Ce rôle est réservé aux administrateurs des déploiements On-Premise et aux équipes d'exploitation autorisées.
+Responsabilités principales :
+* Provisionner et administrer les organisations ainsi que l'annuaire global dans **Administration > Administration**.
+* Configurer les passerelles fournisseurs, les clés API système, les modèles système, le serveur d'e-mails, les tags de prompts et la fédération **Identité & SSO** (**OIDC**, **SAML 2.0**, **SCIM v2.0**, **Group Mapping**) dans **Administration > Configuration**.
+* Gérer la liste centrale des modèles IA cloud et locaux autorisés et suivre leur disponibilité dans **Administration > Modèles IA**.
+* Administrer les instructions système dans **Administration > Prompt Studio**, les thèmes visuels dans **Administration > Theme Studio** et les libellés multilingues dans **Administration > Centre de traduction**.
+
+Pour le détail action par action, consultez la [Matrice des rôles & permissions RBAC](/fr/admin-guide/rbac-matrix/).

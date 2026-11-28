@@ -1,48 +1,52 @@
 ---
 title: "Testing and Multi-Model Evaluation"
-description: "Execute live tests, evaluate output fidelity, and compare performance across AI model providers."
+description: "Running live tests on Prompts, Skills, Agents, and Knowledge bases, and evaluating authorised AI models."
 ---
 
-The testing environment in Power Prompt allows team members to validate prompt behaviour under realistic operational conditions before broad distribution.
-
----
-
-## 1. Preparing an Execution Test
-
-Before executing a prompt test, verify the following prerequisites:
-1. A supported AI provider is configured at the organisation or team level (OpenAI, Anthropic, Google, or compatible gateway).
-2. The associated organisation or team API key (native or inherited) is active and valid.
-3. The target model is selected (e.g., GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro).
-4. Dynamic variables `{{...}}` are populated with representative test inputs.
-5. Hyperparameters (temperature, max response tokens) are calibrated.
+Power Prompt includes integrated test runners across its asset editors so that you can verify behaviour, format compliance, DLP filtering, and cost before publishing an asset to your team.
 
 ---
 
-## 2. Running a Live Test
+## 1. Prerequisites
 
-To execute a test:
-1. Open the target prompt from your workspace.
-2. Switch to the **Test** tab.
-3. Select the desired AI provider and model from the dropdown menus.
-4. Fill in the automatically generated variable form fields.
-5. Click **Run Test**.
-6. Review the generated response in real time, inspecting execution latency and token metrics.
+Before running a live execution test:
+1. At least one AI provider API key (organisation or team level) is configured under **Operations > Organisation > API Keys**.
+2. At least one authorised AI model is enabled for your platform in **Administration > AI Models**.
+3. An active security policy is published in **Operations > Governance > Enterprise Policies**.
 
 ---
 
-## 3. Side-by-Side Model Comparison
+## 2. Testing a Prompt (`Run`)
 
-Power Prompt allows teams to benchmark prompt behaviour across different foundational LLMs simultaneously.
+1. Open any draft or published prompt in **Assets > Prompts**.
+2. Click **Run** in the right-hand **Status** card to open the Prompt test modal.
+3. Select an authorised AI model:
+   * If the prompt is **Model-agnostic** or uses a **Recommended** model, you can select any authorised model available to your team.
+   * If a model is **Locked** on the prompt, the test modal enforces that locked model automatically.
+4. Fill in the automatically generated fields for any `{{variables}}` declared in the prompt.
+5. Launch the test and review the response alongside execution duration, input/output token counts, and exact EUR cost.
 
-### Comparative Decision Matrix:
+---
 
-| Provider / Model | Response Latency | Instruction Fidelity & Quality | Estimated Cost |
-|---|---|---|---|
-| **OpenAI (GPT-4o)** | Low | High (logical reasoning, code, and structured output) | Variable based on input/output token ratio |
-| **Anthropic (Claude 3.5 Sonnet)** | Medium | Very High (nuanced writing, complex policy analysis) | Variable based on context volume |
-| **Google (Gemini 1.5 Pro / Flash)** | Very Low | Excellent across very large document contexts | Highly economical on Flash variants |
+## 3. Built-In Testing for Other Asset Types
 
-### Why Benchmark Models?
-* **Cost Optimisation:** Lightweight, cost-effective models (such as Gemini Flash or GPT-4o mini) often suffice for routine classification and triage tasks.
-* **Format Enforcement:** Validate that strict formatting requirements (JSON payloads, Markdown tables) hold true across different model families.
-* **Provider Redundancy:** Identify optimal fallback models to maintain operational continuity during third-party provider outages.
+Each governed asset provides a dedicated sandbox adapted to its structure:
+
+| Asset Type | Where to Test | What Is Validated |
+|---|---|---|
+| **Prompt** | **Run** button in the Prompt editor | Dynamic `{{variables}}`, locked/recommended model routing, DLP filtering, response text, tokens, and EUR cost. |
+| **Skill** | **Test Skill** drawer inside the Skill editor | Structured inputs, freeform or structured/hybrid deliverables, connected Knowledge bases, governed tools, and OAuth prompts. |
+| **Agent** | **Run** / **Test draft** in the Agent editor (or `@Agent` in **Tools > Power Chat**) | Inline system instructions, assigned Skills, inherited Knowledge citations, tool loops, and personal memory behaviour. Requires non-empty system instructions (works even when model-agnostic). |
+| **Knowledge** | **Assets > Knowledge > Test & Query Lab** | Pure RAG retrieval (**Hybrid**, **Vector Only**, **Keyword Only**) with chunk scores and DLP verification at zero LLM token cost. |
+| **Process** | **Run** action in **Assets > Processes** or simulation inside the Process Designer | End-to-end BPMN flow, gateway routing (`XOR` / `AND`), and Human-in-the-Loop (HITL) forms. |
+
+---
+
+## 4. Criteria for Multi-Model Evaluation
+
+When benchmarking authorised cloud models or self-hosted local models (**Ollama**, **vLLM**) on the same prompt or skill, compare four operational metrics:
+
+* **Instruction fidelity:** Consistency of tone, structure, and adherence to constraints across repeated runs.
+* **Structured output reliability:** Ability to respect exact deliverable layouts (Markdown tables, JSON fields) without extra commentary.
+* **Latency:** Acceptable response time for interactive chat vs background workflows.
+* **Cost efficiency (EUR):** Comparing lightweight models for classification, extraction, and triage against high-reasoning models reserved for complex analysis, verified in **Operations > Usage & Costs > FinOps**.

@@ -1,137 +1,83 @@
 ---
 title: "System Architecture Overview"
-description: "High-level overview of Power Prompt components, multi-tenant isolation, data flows, and security model."
+description: "High-level overview of Power Prompt components, multi-tenant isolation, memory-only document processing, governance pipelines, and deployment models."
 ---
 
-
-This document provides an overview of the Power Prompt system architecture, its modular component decoupling, enterprise security model, and multi-tenant isolation guarantees.
-
----
-
-## 1. Architectural Principles & Technology Stack
-
-Power Prompt is designed with a decoupled, high-performance architecture engineered for enterprise data sovereignty, operational resilience, and horizontal scalability.
-
-### Core Backend & Execution Engine
-
-- **API Engine:** High-performance Node.js asynchronous runtime designed for minimal overhead, rapid prompt streaming, and strict request schema enforcement.
-- **Language:** Strictly typed TypeScript throughout all service layers.
-- **Relational Storage:** PostgreSQL (version 17 or higher), providing strict ACID transactional guarantees and logical tenant partitioning.
-- **Session & Identity Governance:** Short-lived cryptographically signed access tokens, reinforced by Multi-Factor Authentication (TOTP MFA) and enterprise Single Sign-On (OAuth 2.0 / SAML).
-- **AI Model Gateways:** Multi-provider abstraction facilitating secure connections to European cloud gateways (Azure OpenAI, Anthropic) or sovereign self-hosted inference servers (vLLM, Ollama, TGI).
-
-### Frontend User Interface (Web Dashboard)
-
-- **Architecture:** Optimised single-page application (SPA) distributed as pre-compiled static assets for near-instantaneous page loads.
-- **Client Security:** Complete context isolation and strict enforcement of Content Security Policy (CSP) headers.
+This document describes the high-level architecture of Power Prompt, its modular runtime components, its multi-tenant isolation guarantees, and its supported deployment topologies.
 
 ---
 
-## 2. Data Flow & Conceptual Architecture
+## 1. Core Technology Stack
 
-The diagram below illustrates the secure request trajectory from client interfaces down to relational storage and external AI model endpoints:
+Power Prompt separates its user interface, API and governance engine, and relational/vector persistence into distinct, container-ready layers:
+
+| Layer | Technology | Role |
+|---|---|---|
+| **Web Application (Frontend)** | **Next.js 16** (static export), **React 19**, TypeScript | Pre-compiled static web interface served behind Nginx with strict Content Security Policy (CSP) headers and zero runtime server-side rendering exposure. |
+| **API & Runtime Engine (Backend)** | **Node.js 24 LTS**, **Fastify 5**, TypeScript | REST API, multi-LLM gateway, policy enforcement and DLP/PII inspection, agentic runtime, BPMN 2.0 workflow engine, OAuth 2.0/2.1 connector runtime, and immutable audit trail. |
+| **Database & Vector Search** | **PostgreSQL 17** with **pgvector** | ACID relational storage, logical tenant isolation, hybrid RAG search (vector similarity + full-text keyword ranking), encrypted artifact vault, and append-only audit partitions. |
+| **Document Extraction Engine** | Built-in memory-only document parser (**Anydoc**) | Extracts text and tables from PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), HTML, CSV, and Markdown strictly in RAM with zero temporary disk storage and no external object storage (no S3/MinIO required). |
+| **Isolated Computation Sandbox** | Ephemeral isolated worker runtime | Executes deterministic financial and statistical calculations without network access, filesystem access, or shared memory, enforced by strict memory (`64 MB`) and CPU (`1,000 ms`) ceilings. |
+| **Client Extensions** | Browser Extension (MV3) & Microsoft 365 Add-in | In-workflow access to authorised prompts and assets across major browsers and Word, Excel, PowerPoint, and Outlook. |
+
+---
+
+## 2. Conceptual Data Flow
+
+Every interactive request, agent loop, BPMN step, or external API call passes through the same authentication, access-control, policy-enforcement, and audit pipeline:
 
 ```mermaid
 graph TD
-    ClientWeb["Web User Interface"]
-    ClientExt["Browser Extension"]
+    ClientWeb["Web Interface (Static SPA)"]
+    ClientExt["Browser Extension & M365 Add-in"]
+    ClientAPI["External Integrations (REST API / Triggers)"]
 
-    Gateway["API Gateway & Access Control"]
+    Proxy["Hardened Reverse Proxy (TLS 1.3 / CSP / HSTS)"]
+    API["API & Access Control (JWT / SSO / RBAC / Rate Limit)"]
+    Policy["Governance & DLP/PII Enforcement Gateway"]
+    Runtime["Execution Runtime (Chat, Skills, Agents, BPMN 2.0)"]
+    Anydoc["In-Memory Document Extraction (RAM Only)"]
 
-    AuthModule["Authentication & MFA Module"]
-    RBACModule["Role-Based Access Control (RBAC)"]
-    PromptEngine["Prompt Execution Engine"]
+    DB[("PostgreSQL 17 + pgvector (Assets, RAG, Encrypted Vault, Audit Trail)")]
+    LLM["Authorised AI Gateways (Cloud EU / Local Ollama & vLLM)"]
+    Connectors["External Connectors (OAuth 2.0/2.1 M365, Google Drive, MCP, Webhooks)"]
 
-    DB[("Secure Relational Database")]
-    Storage["Encrypted Object Storage"]
-    AIProviders["AI Model Gateways (Cloud / On-Premise)"]
-
-    ClientWeb --> Gateway
-    ClientExt --> Gateway
-
-    Gateway --> AuthModule
-    Gateway --> RBACModule
-    RBACModule --> PromptEngine
-
-    PromptEngine --> DB
-    PromptEngine --> Storage
-    PromptEngine --> AIProviders
+    ClientWeb --> Proxy
+    ClientExt --> Proxy
+    ClientAPI --> Proxy
+    Proxy --> API
+    API --> Policy
+    Policy --> Runtime
+    Runtime --> Anydoc
+    Runtime <--> DB
+    Runtime --> LLM
+    Runtime --> Connectors
 ```
 
-### Prompt Execution Lifecycle
+### Execution Pipeline Guarantees
 
-1. **Secure Transmission:** The client (web dashboard or browser extension) dispatches dynamic variables along with the prompt identifier over an encrypted HTTPS connection.
-2. **Access Verification:** The gateway authenticates user identity, validates active team membership, and confirms necessary permissions on the target workspace.
-3. **Interpolation & Formatting:** The execution service loads the approved prompt template version, substitutes input parameters, and applies syntax formatting.
-4. **Model Invocation:** The validated payload is dispatched to the enterprise-approved AI provider, preventing unauthorised outbound data transfers.
-5. **Audit Logging & Telemetry:** Token counts and execution metadata are written to an encrypted audit log for cost tracking and compliance monitoring.
-6. **Delivery:** The generated output is returned to the client as an event stream or a structured JSON response.
-
----
-
-## 3. Application Security Guarantees
-
-### Data Encryption
-
-* **Data in Transit:** All network traffic requires TLS 1.3 encryption.
-* **Data at Rest:** External API credentials, integration tokens, and sensitive customer parameters are symmetrically encrypted in storage using AES-256-GCM with independent key rotation.
-
-### Abuse Mitigation (Rate Limiting)
-
-Adaptive rate limiting protects platform ingress points against distributed denial-of-service attempts and brute-force authentication attacks.
-
-### Content Security Policy (CSP)
-
-The web dashboard enforces strict CSP directives, preventing unverified script injections, cross-site scripting (XSS), and data exfiltration.
+1. **Pre-execution inspection:** Incoming prompts, uploaded document excerpts, and RAG passages are evaluated against the organisation's effective security policy (combining organisation defaults and team rules using a *Most Restrictive Wins* model) and inspected by the DLP/PII engine before any data leaves the platform.
+2. **Untrusted content isolation:** Content retrieved from uploaded documents, RAG knowledge bases, or external connectors is isolated in dedicated untrusted-data boundaries to mitigate indirect prompt injection.
+3. **Human-in-the-Loop (HITL) checkpoints:** Sensitive tool actions or BPMN Human Tasks suspend execution safely, persist state, and wait for explicit human approval before resuming.
+4. **Encrypted generated deliverables:** Files produced by native tools (Word, Excel, PowerPoint, charts, up to `25 MB`) are encrypted with tenant-scoped `AES-256-GCM` keys inside PostgreSQL and served exclusively to authorised callers.
+5. **Immutable audit and FinOps accounting:** Execution traces, policy hashes, model provenance, token usage, and EUR costs are recorded in an append-only ledger alongside a cryptographically chained and signed security audit log.
 
 ---
 
-## 4. Multi-Tenant Architecture & Access Control
+## 3. Multi-Tenant Isolation Model
 
-Power Prompt implements a deterministic multi-tenant isolation model designed to eliminate cross-tenant data leakage while maintaining high system throughput.
+Power Prompt enforces strict logical isolation across organisations:
 
-### 4.1 Strict Tenancy Invariant: 1 User = 1 Organisation
-
-To eliminate permission confusion, ambiguity, and unintended cross-tenant access:
-* Every user account (keyed by email address) belongs exclusively to a single organisation boundary.
-* This isolation boundary is enforced at the database transaction layer, rendering cross-organisation privilege bleed structurally impossible.
-
-### 4.2 Three-Tier Access Hierarchy
-
-Resource ownership and delegation follow a strict three-tier containment model:
-
-```mermaid
-graph TD
-    Org["Organisation (Enterprise Account & Billing)"]
-    TeamA["Team A (Business Department)"]
-    TeamB["Team B (Business Department)"]
-    W1["Workspace 1 (Prompt Catalogues & Libraries)"]
-    W2["Workspace 2 (Prompt Catalogues & Libraries)"]
-    W3["Workspace 3 (Prompt Catalogues & Libraries)"]
-
-    Org --> TeamA
-    Org --> TeamB
-    TeamA --> W1
-    TeamA --> W2
-    TeamB --> W3
-```
-
-1. **Organisation:** Enterprise customer account, contract boundaries, and administrative governance.
-2. **Team:** Functional business department (e.g. Legal, Marketing, Engineering, Customer Care).
-3. **Workspace:** Collaborative working container holding prompt libraries, model configurations, and process workflows.
-
-### 4.3 Atomic Deprovisioning & Immediate Revocation
-
-When a user departs the organization or is decommissioned by an administrator, the platform triggers an atomic deprovisioning sequence:
-* Access permissions to all assigned teams and workspaces are instantly revoked.
-* In-flight session tokens for the account are immediately invalidated.
-* User-scoped API keys are deactivated in real time.
+* **Strict `1 Account = 1 Organisation` invariant:** Every active user account belongs to exactly one organisation, eliminating cross-tenant permission ambiguity.
+* **Tenant-derived encryption:** Organisation secrets (AI provider keys, MFA secrets, OAuth 2.0/2.1 tokens, and generated artefacts) are encrypted using `AES-256-GCM` with keys derived via `HKDF-SHA256` per tenant (and per user/connector context for delegated OAuth tokens).
+* **Hierarchical access containment:** Access to workspaces, assets, budgets, and API keys is scoped strictly through the `Organisation -> Team -> Workspace` hierarchy and verified server-side on every request.
+* **Delegated OAuth isolation:** Personal OAuth tokens are bound to the individual initiating user and are strictly blocked (`HTTP 403`) on autonomous background executions (scheduled triggers or headless API calls) to prevent unauthorised privilege delegation.
 
 ---
 
-## 5. Enterprise Deployment Models
+## 4. Deployment Models
 
-Power Prompt adapts to diverse enterprise security postures and infrastructure requirements:
+Power Prompt supports two production deployment architectures sharing the same codebase and security controls:
 
-* **Managed European SaaS:** Hosted in European data centres compliant with ISO 27001, SOC 2, and EU GDPR standards, featuring automated encrypted backups and high availability.
-* **On-Premise / Private Cloud:** Organisations requiring full physical control can deploy Power Prompt within their own sovereign infrastructure using containerised packages. Refer to the [On-Premise Deployment Guide](/installation/on-premise/) for setup instructions.
+* **Managed European SaaS (`app.powerprompt.eu`):** Hosted in European data centres with high-availability PostgreSQL replication, encrypted backups, and strict network segmentation.
+* **Self-Hosted On-Premise / Private Cloud:** Deployed inside the customer's datacentre or sovereign private cloud via Docker Compose or Linux hosts, supporting private HTTPS reverse proxies, corporate SSO/SCIM, and local AI inference gateways (**Ollama**, **vLLM**, private **Azure OpenAI**). See the [On-Premise Deployment Guide](/installation/on-premise/) for complete installation procedures.

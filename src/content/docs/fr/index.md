@@ -1,15 +1,15 @@
 ---
 title: Documentation Power Prompt
-description: Plateforme de gestion, collaboration, versioning et test de prompts d'intelligence artificielle.
+description: Manuel officiel utilisateur, manager, administrateur et IT de la plateforme Power Prompt de gouvernance IA et d'orchestration agentique.
 template: splash
 hero:
-  tagline: Centralisez les connaissances, standardisez les pratiques, maîtrisez les coûts et transformez les usages IA individuels en un patrimoine organisationnel durable.
+  tagline: Manuel d'utilisation, d'exploitation, d'administration et de déploiement pour gérer vos prompts, compétences, agents, bases de connaissances, processus BPMN et règles de gouvernance IA.
   actions:
     - text: Démarrage rapide
       link: /fr/getting-started/overview/
       icon: right-arrow
       variant: primary
-    - text: Guide d'installation On-Premise
+    - text: Guide de déploiement On-Premise
       link: /fr/installation/on-premise/
       icon: external
       variant: secondary
@@ -23,49 +23,59 @@ hero:
       variant: minimal
 ---
 
-## Documentation par Rôle
+## Documentation par profil
 
-Sélectionnez votre profil pour accéder à la documentation et aux guides adaptés à vos responsabilités :
+Sélectionnez la section correspondant à votre rôle dans Power Prompt :
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
 
-:::note[👤 1. Guide Utilisateur]
-Pour les créateurs de prompts, analystes métier et collaborateurs opérationnels.
-* **[Création & Gestion des Prompts](/fr/user-guide/creating-prompts/)** : Rédiger en Markdown, estimer les jetons et utiliser la fonction « Improve ».
-* **[Bibliothèque, Catégories & Tags](/fr/user-guide/categories-and-library/)** : Organiser, filtrer et déplacer vos prompts (règle des 4 tags).
-* **[Variables Dynamiques & Paramétrage](/fr/user-guide/templates-and-variables/)** : Créer des prompts paramétrables avec variables et prévisualisation.
-* **[Catalogue de Modèles de Prompts](/fr/user-guide/template-catalog/)** : Explorer et instancier les 4 000 modèles prêts à l'emploi.
-* **[Versioning & Comparateur de Versions](/fr/user-guide/versioning-and-history/)** : Historique immuable, comparateur visuel (Diff) et restauration.
-* **[Prompt Lab : Architect & Improver](/fr/user-guide/prompt-lab/)** : Atelier d'ingénierie avancée, génération de prompts et durcissement.
-* **[Test & Évaluation Multi-Modèles](/fr/user-guide/testing-and-evaluation/)** : Valider en direct et comparer les modèles (OpenAI, Anthropic, Google).
-* **[Collaboration & Commentaires](/fr/user-guide/collaboration-and-comments/)** : Échanger en équipe, fils de discussion et mentions.
-* **[Extension Navigateur](/fr/user-guide/browser-extension/)** : Accès rapide aux favoris et injection directe dans vos outils web.
+:::note[1. Guide Utilisateur]
+Pour les collaborateurs créant et exécutant des actifs IA gouvernés au quotidien (**Outils**, **Actifs** et **Espace personnel**).
+* **[Power Chat & Convertisseur](/fr/user-guide/power-chat/)** : chat multi-modèles gouverné (`/Prompts`, `@Agents`, `#Connaissances`, pièces jointes en RAM) et conversion documentaire en Markdown.
+* **[Builder : Prompt & Skill Architect](/fr/user-guide/prompt-lab/)** : Architecte de prompt, Optimisation de prompt et Architecte de compétence (conversion SOP et `SKILL.md`).
+* **[Prompts](/fr/user-guide/creating-prompts/)**, **[Bibliothèque & tags](/fr/user-guide/categories-and-library/)**, **[Variables](/fr/user-guide/templates-and-variables/)** et **[Modèles](/fr/user-guide/template-catalog/)** : rédaction complète, catégories, variables `{{...}}`, onglet Modèles et import CSV.
+* **[Compétences (Skills) & packages](/fr/user-guide/skills/)** : procédures SOP sans état, outils gouvernés, livrables structurés, import `.zip` et tiroir de test.
+* **[Agents IA & mémoire personnelle](/fr/user-guide/agents/)** : instructions système en ligne, compétences liées, connaissances et outils hérités, modèles et mémoire utilisateur.
+* **[Bases de connaissances & RAG](/fr/user-guide/knowledge/)** : ingestion documentaire en RAM, notes internes, connecteurs fédérés, recherche hybride et Laboratoire de test.
+* **[Processus BPMN 2.0 & exécutions](/fr/user-guide/processes/)** : studio visuel BPMN, import SOP par IA, tâches humaines, branches parallèles et Exécuteur de processus.
+* **[Versionnement](/fr/user-guide/versioning-and-history/)**, **[Tests](/fr/user-guide/testing-and-evaluation/)**, **[Collaboration](/fr/user-guide/collaboration-and-comments/)**, **[Intégrations OAuth](/fr/user-guide/personal-integrations/)** et **[Extensions](/fr/user-guide/browser-extension/)** : brouillon auto, liens OAuth 2.1, extension navigateur et complément Microsoft 365.
 :::
 
-:::note[👥 2. Guide Manager]
-Pour les responsables d'équipe (`Team Managers`).
-* **[Organisation & Gestion des Équipes](/fr/manager-guide/organization-and-teams/)** : Structurer la hiérarchie et gérer les invitations de membres.
-* **[Espaces de Travail](/fr/manager-guide/workspaces-management/)** : Provisionner les espaces, isoler les projets et calibrer les droits.
-* **[Intégrations IA & Clés d'Équipe](/fr/manager-guide/team-api-keys/)** : Raccorder les fournisseurs IA et gouverner les identifiants d'équipe.
-* **[Analyses, Coûts & Alertes](/fr/manager-guide/cost-tracking/)** : Suivre la consommation de jetons, les dépenses et paramétrer des alertes.
+:::note[2. Guide Manager]
+Pour les Gestionnaires d'organisation et Gestionnaires d'équipe pilotant **Opérations** (organisation, connecteurs, gouvernance, exécutions, FinOps et stratégie IA).
+* **[Organisation & équipes](/fr/manager-guide/organization-and-teams/)**, **[Utilisateurs](/fr/manager-guide/users-management/)** et **[Espaces de travail](/fr/manager-guide/workspaces-management/)** : équipes, verrous annuaire, quotas de sièges et cloisonnement des espaces.
+* **[Clés IA & fournisseurs (BYOK)](/fr/manager-guide/team-api-keys/)** : clés chiffrées d'organisation et d'équipe, héritage et passerelles souveraines.
+* **[Connecteurs : M365, Google Drive & MCP](/fr/manager-guide/connectors/)** : guides pas à pas Entra ID et Google Workspace BYOA, serveurs MCP distants et Webhooks d'action.
+* **[Gouvernance IA, politiques & DLP](/fr/manager-guide/governance-and-policies/)** : politiques Most Restrictive Wins, outils, règles DLP/PII, registre EU AI Act, journal d'audit et RGPD.
+* **[Centre d'exécution & HITL](/fr/manager-guide/executions-and-approvals/)** : suivi BPMN en direct, Boîte d'approbation, traces détaillées et certificats d'audit EU AI Act.
+* **[Utilisation, FinOps & quotas](/fr/manager-guide/cost-tracking/)** et **[Stratégie IA & ROI](/fr/manager-guide/ai-strategy/)** : imputation EUR, budgets mensuels, journaux d'activité, adoption et Modèle de valeur.
 :::
 
-:::note[🛡️ 3. Guide Administrateur]
-Pour les responsables d'organisation (`Org Managers`) et administrateurs plateforme (`Platform Admins`).
-* **[Gouvernance de Plateforme](/fr/admin-guide/platform-governance/)** : Supervision globale multi-organisations (Enterprise et On-Premise).
-* **[Clés API Système & Infrastructure](/fr/admin-guide/system-api-keys/)** : Alimenter les fonctionnalités natives (Improve, Prompt Lab) et surveiller les quotas.
-* **[Gouvernance des Modèles IA Autorisés](/fr/admin-guide/authorized-ai-models/)** : Figer la liste blanche des LLM, bloquer le Shadow AI et filtrer les fournisseurs.
-* **[Matrice des Permissions RBAC](/fr/admin-guide/rbac-matrix/)** : Administrer la grille détaillée des rôles et privilèges.
-* **[Sécurité, Audit & Conformité](/fr/admin-guide/security-compliance/)** : Chiffrement AES-256, traçabilité intégrale et conformité RGPD / SOC 2.
+:::note[3. Guide Administrateur]
+Pour les Administrateurs plateforme exploitant **Administration** en déploiement On-Premise ou dédié.
+* **[Administration de la plateforme](/fr/admin-guide/platform-governance/)** : console globale, Prompt Studio, Gestion des prompts, Centre de traduction, Theme Studio, Emails et Tags de Prompts.
+* **[Identité d'entreprise, SSO & SCIM](/fr/admin-guide/identity-and-sso/)** : fédération OIDC et SAML 2.0, provisionnement JIT et SCIM v2.0, Group Mapping, Enforce SSO et secours Break-Glass.
+* **[Clés système, modèles & passerelles](/fr/admin-guide/system-api-keys/)** : configuration des passerelles fournisseurs, clés API système chiffrées et modèles système avec modèles de repli isolés.
+* **[Modèles IA autorisés](/fr/admin-guide/authorized-ai-models/)** : liste blanche, synchronisation catalogue multi-fournisseurs, tarifs EUR résilients et bascule à deux niveaux.
+* **[Matrice des rôles & permissions RBAC](/fr/admin-guide/rbac-matrix/)** : tableau complet des droits sur les quatre rôles et l'ensemble des modules v2.
+* **[Sécurité, audit & conformité](/fr/admin-guide/security-compliance/)** : chiffrement, journal d'audit inviolable, politiques DLP & PII, EU AI Act et RGPD.
 :::
 
-:::note[⚙️ 4. Guide IT & Infrastructure]
-Pour les DSI, équipes DevOps, ingénieurs système et intégrateurs On-Premise.
-* **[Architecture Système Générale](/fr/architecture/system-overview/)** : Backend Fastify, frontend Next.js et base PostgreSQL 17.
-* **[Déploiement On-Premise](/fr/installation/on-premise/)** : Recette de déploiement conteneurisé Docker Compose et Nginx SSL.
-* **[Clés et secrets On-Premise](/fr/installation/secrets-management/)** : Génération des clés cryptographiques et durcissement `.env` en déploiement privé.
-* **[Réseau, CORS & Reverse Proxy](/fr/installation/datacenter-cors/)** : Sécurisation réseau datacenter et interconnexions d'API.
-* **[API d'intégration & Prompts](/fr/api/platform-core-api/)** : Intégration programmatique et exécution de prompts sécurisée.
+:::note[4. Guide IT & Infrastructure]
+Pour les équipes IT, administrateurs systèmes et intégrateurs déployant ou connectant Power Prompt.
+* **[Architecture système générale](/fr/architecture/system-overview/)** : pile applicative, isolation multi-tenant, extraction documentaire en mémoire vive et flux de données.
+* **[Guide de déploiement On-Premise](/fr/installation/on-premise/)** : déploiement conteneurisé, reverse proxy Nginx TLS, passerelles IA locales et prérequis connecteurs.
+* **[Clés et secrets On-Premise](/fr/installation/secrets-management/)** : génération des clés cryptographiques et durcissement du fichier d'environnement.
+* **[Réseau et CORS Datacenter](/fr/installation/datacenter-cors/)** : validation des origines, en-têtes reverse proxy et configuration réseau.
+* **[API d'intégration & automatisation](/fr/api/platform-core-api/)** : exécution externe d'actifs gouvernés, suivi d'exécution et ingestion de télémétrie.
 :::
 
 </div>
+
+## Références et démarrage
+
+* **[Rôles & droits d'accès](/fr/getting-started/roles/)** : périmètre des rôles Utilisateur, Gestionnaire d'équipe, Gestionnaire d'organisation et Administrateur plateforme.
+* **[Embarquement Team & Enterprise](/fr/getting-started/onboarding-team/)** : étapes de mise en service d'une organisation.
+* **[Offre PRO & Espace personnel](/fr/getting-started/personal-account/)** : fonctionnement d'un compte individuel PRO et réglages de l'Espace personnel.
+* **[Connexion & sécurité du compte](/fr/getting-started/account-security/)** : authentification locale, SSO d'entreprise, double authentification MFA et gestion des sessions.
+* **[Bonnes pratiques](/fr/references/best-practices/)** et **[Glossaire](/fr/references/glossary-and-checklist/)** : repères méthodologiques et définitions.

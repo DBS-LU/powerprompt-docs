@@ -1,74 +1,68 @@
 ---
 title: "Dynamic Variables in Prompts"
-description: "Turn your prompts into reusable templates using dynamic variables, automatic input forms, and quick-copy options."
+description: "Declaring {{variable}} placeholders in prompts, using automatic runtime input forms, copy modes, and DLP inspection."
 ---
 
-**Dynamic variables** allow you to transform any standard prompt instruction into a standardised, reusable template for your entire team. They rely on text placeholders enclosed in double curly braces: `{{variable_name}}`.
-
----
-
-## 1. Declaring a Variable in the Editor
-
-Any prompt drafted or edited within **Mes prompts** can include one or more dynamic variables:
-
-1. In the prompt editor (**Write** tab), write your standard instructions.
-2. Wherever dynamic data is required, insert the variable name between double curly braces: `{{client}}`, `{{context}}`, `{{objective}}`.
-3. You can also click the **Variables** button below the editor to quickly insert or identify variable tags detected in the text.
-
-Whenever double curly braces are present, Power Prompt automatically recognises the placeholder and configures the corresponding input forms.
+**Dynamic variables** turn a static instruction into a reusable parameterised prompt. Variables are declared directly inside the prompt text using double curly braces: `{{variable_name}}`.
 
 ---
 
-## 2. Technical Behaviour: A Versatile Text Field
+## 1. Declaring Variables in the Editor
 
-From an architectural standpoint, every variable defined in Power Prompt is currently processed as a **universal text input field**.
+1. Open a prompt in **Assets > Prompts** (**Write** tab).
+2. Insert placeholders wherever runtime values should be supplied: for example `{{client_name}}`, `{{target_date}}`, `{{document_excerpt}}`.
+3. Power Prompt detects all declared `{{...}}` placeholders automatically and builds the corresponding input form whenever the prompt is tested or invoked.
 
-While it operates without strict datatype constraints, this universal text field accommodates all operational use cases:
-
-* **Short text:** Enter a client name, product title, job role, or brief instruction (e.g. `{{audience}}`).
-* **Numeric metrics:** Specify a threshold, word count limit, percentage, or quantitative target (e.g. `{{word_count}}`).
-* **Dates and timeframes:** State a delivery deadline, schedule, or milestone date (e.g. `{{target_date}}`).
-* **Long text blocks:** Paste an entire source document, incident report, customer email, or meeting transcript (e.g. `{{source_document}}`).
+Use clear, concise snake-case names without spaces (`{{contract_type}}`, `{{word_limit}}`) so that generated form labels remain self-explanatory for collaborators.
 
 ---
 
-## 3. Quick Copy Options Under the Editor
+## 2. How Variables Behave
 
-Below the prompt writing area, two dedicated buttons streamline how you manipulate variables:
-
-* **Copier avec Variables (Copy with Variables):** Copies the raw prompt body while preserving all `{{variable_name}}` tags. Ideal for sharing raw prompt structures or documenting them across external platforms.
-* **Copier avec Valeurs (Copy with Values):** Replaces each placeholder with test values entered into the input fields, then copies the resolved prompt directly to the clipboard. Ideal for pasting straight into external AI tools.
+Each prompt variable renders as a flexible text input field capable of receiving:
+* **Short values:** Client names, roles, tones, or identifiers (`{{audience}}`).
+* **Numbers and thresholds:** Word limits, percentages, or budgets (`{{word_limit}}`).
+* **Dates and deadlines:** Delivery schedules or reporting periods (`{{target_date}}`).
+* **Long text blocks:** Pasted clauses, meeting notes, or customer messages (`{{source_text}}`).
 
 ---
 
-## 4. Concrete Example of a Parameterised Prompt
-
-Here is a structured example illustrating multiple variable placeholders:
+## 3. Example of a Parameterised Prompt
 
 ```markdown
-You are an expert continuous improvement and operations consultant.
+You are a compliance analyst reviewing a vendor contract.
 
-Engagement context:
-The enterprise {{company_name}} is experiencing operational bottlenecks in its {{process_name}} workflow.
+Context:
+- Client organisation: {{company_name}}
+- Contract category: {{contract_type}}
+- Review deadline: {{target_date}}
 
-Data provided by the team:
+Source excerpt:
 """
-{{observation_data}}
+{{source_excerpt}}
 """
 
-Analysis instructions:
-1. Identify the three primary bottlenecks in fewer than {{word_limit}} words.
-2. Formulate a prioritised action roadmap due by {{target_date}}.
-3. Maintain a {{deliverable_tone}} communication style.
+Instructions:
+1. Identify the three main operational or regulatory risks in fewer than {{word_limit}} words.
+2. Propose concrete revision wording for each risk.
+3. Deliver the summary in a {{deliverable_tone}} tone.
 ```
 
 ---
 
-## 5. Execution and Runtime Input Forms
+## 4. Runtime Execution, Copy Modes, and Security
 
-When you or a workspace team member execute the prompt:
+### In the Prompt Test Modal (`Run`)
+* Clicking **Run** in the prompt editor renders an interactive input form with one field per detected variable.
+* Fill in the fields and preview the resolved text before running it against an authorised AI model.
 
-1. Click **▶ Exécuter le Prompt** or open the prompt in view mode.
-2. Power Prompt automatically renders an interactive form featuring a dedicated text field for each detected variable.
-3. The collaborator inputs the required parameters without any risk of accidentally altering the underlying prompt rules or governance safeguards.
-4. The **Preview** tab allows you to inspect the final text before submitting it to connected AI models.
+### In `Tools > Power Chat` (`/Prompts`)
+* Selecting a parameterised prompt via `/Prompts` in **Tools > Power Chat** displays compact inline variable fields directly above the message composer.
+* Populate the values and send the message using any authorised model in the chat selector.
+
+### Copy Options
+* **Copy with variables:** Copies the raw prompt containing its `{{variable_name}}` placeholders (useful for documentation or sharing the template structure).
+* **Copy with values:** Substitutes the values you entered into the form and copies the resolved text to your clipboard for direct use in external tools.
+
+### Automatic DLP & PII Governance
+All values entered into dynamic variables are inspected by your organisation's active **DLP & PII Rules** before the resolved prompt is sent to an AI model. Sensitive values are redacted or blocked according to the active security policy.

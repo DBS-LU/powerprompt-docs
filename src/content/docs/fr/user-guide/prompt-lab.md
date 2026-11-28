@@ -1,99 +1,83 @@
 ---
-title: "Prompt Lab : Architect & Improver"
-description: "Atelier d'ingénierie assistée par IA pour concevoir, structurer, optimiser et formater vos prompts de production."
+title: "Builder : Architecte de prompt, Optimisation et Architecte de compétence"
+description: "Utiliser Outils > Builder pour concevoir des prompts, optimiser des prompts existants et convertir des procédures ou fichiers SKILL.md en Compétences gouvernées."
 ---
 
-Le **Prompt Lab** est l'atelier d'ingénierie et d'expérimentation de Power Prompt, accessible directement depuis le menu principal de votre espace de travail. Il s'appuie sur les modèles d'intelligence artificielle configurés sur la plateforme pour vous accompagner dans la création et le perfectionnement de vos prompts de production.
+**Outils > Builder** est l'atelier d'ingénierie assistée permettant de concevoir des prompts structurés, d'améliorer des prompts existants et de formaliser des méthodes opératoires sous forme de **Compétences (Skills)** gouvernées.
 
-Le Prompt Lab propose deux modes complémentaires :
-1. **Prompt Architect** : un assistant conversationnel pour concevoir et structurer un nouveau prompt à partir de vos besoins métier, avec ciblage de format (Markdown, XML Claude, GPT, JSON).
-2. **Prompt Improver** : un outil d'optimisation avancée pour analyser, clarifier et renforcer un prompt déjà rédigé.
-
-![Interface du Prompt Lab : Prompt Architect](/images/prompt-lab-interface.jpg)
+Les trois onglets de **Builder** s'exécutent sur les modèles système configurés par la plateforme, sous contrôle des politiques de sécurité et des quotas journaliers : vous pouvez donc les utiliser avant même d'avoir enregistré une clé API d'exécution dans votre équipe.
 
 ---
 
-## 1. Prompt Architect (Conception et génération)
+## 1. Navigation dans Builder
 
-Le mode **Prompt Architect** est conçu pour transformer une idée, une consigne brute ou une intention métier en un prompt système complet, structuré et immédiatement opérationnel.
+Ouvrez **Outils > Builder** pour accéder aux trois onglets reposant sur la même mise en page à deux cartes (paramètres et saisie à gauche, résultat et enregistrement à droite) :
 
-### Organisation de l'interface
-
-L'espace de travail est structuré en deux volets synchronisés :
-* **Volet gauche (Chat Architecte de Prompts)** : zone de dialogue et de paramétrage avec l'assistant de conception.
-* **Volet droit (Prompt Généré)** : zone de visualisation, de sélection du format de sortie et d'enregistrement.
-
----
-
-### Paramètres de configuration IA
-
-Avant ou pendant vos échanges avec l'Architecte, vous pouvez ajuster trois filtres directeurs :
-
-| Paramètre | Options disponibles | Rôle opérationnel |
+| Onglet | Rôle principal | Actif créé |
 |---|---|---|
-| **Type de prompt** | Standard / TOUT, Rôle & Persona, Procédure opérationnelle, Triage & Classification... | Définit le squelette fonctionnel et l'angle d'attaque de la consigne. |
-| **Modèle IA cible** | Tous / Générique, Claude (Anthropic), GPT (OpenAI), Llama / Mistral... | Adapte la structure syntaxique et les heuristiques aux spécificités du modèle IA cible. |
-| **Tonalité** | Neutre, Professionnel, Pédagogique, Technique, Direct / Concis... | Calibre le registre stylistique employé par l'IA lors de ses exécutions. |
+| **Architecte de prompt** | Générer un prompt structuré (ou les instructions système d'un Agent) à partir d'un besoin exprimé en langage naturel. | Prompt en brouillon `1.0` dans **Actifs > Prompts** (ou Agent en brouillon `1.0` dans **Actifs > Agents** si le type **Agent (System Prompt)** est choisi). |
+| **Optimisation de prompt** | Auditer, clarifier et renforcer un prompt existant avec affichage d'un diff visuel. | Prompt en brouillon `1.0` dans **Actifs > Prompts** ou copie dans le presse-papiers. |
+| **Architecte de compétence** | Transformer une méthode métier, une procédure interne (`.docx`, `.pdf`, `.txt`) ou un fichier `SKILL.md` en Compétence gouvernée. | Compétence en brouillon `1.0` dans **Actifs > Compétences**, avec la méthode et les champs I/O pré-remplis. |
 
 ---
 
-### Dialogue et révision itérative
+## 2. Architecte de prompt
 
-La zone de saisie conversationnelle (*"Demandez le prompt que vous souhaitez ou dites-moi comment réviser la version actuelle..."*) permet un travail par étapes :
+Utilisez **Outils > Builder > Architecte de prompt** lorsque vous partez d'un besoin métier à formaliser.
 
-1. **Expression du besoin initial** : décrivez l'objectif recherché en langage naturel (ex: *"Je veux un prompt système pour un analyste financier qui extrait les risques clés d'un rapport trimestriel"*).
-2. **Langue cible** : sélectionnez la langue dans laquelle le prompt doit être rédigé (ex: *English*, *Français*) via le menu déroulant en bas à gauche.
-3. **Génération** : cliquez sur le bouton **Générer** (ou utilisez le raccourci clavier `Ctrl+Enter`). Le compteur de caractères surveille la volumétrie (limite à 5 000 caractères dans la zone de dialogue).
-4. **Ajustements conversationnels** : si le résultat nécessite des ajustements, précisez simplement vos demandes de révision (ex: *"Ajoute une contrainte d'interdiction formelle sur les suppositions non étayées"*, ou *"Rends la sortie plus concise"*). L'Architecte régénère le prompt en intégrant vos remarques.
+### Paramétrage (carte gauche)
+1. **Type de prompt :** choisissez l'objectif visé (dont **Standard / Tout** pour un prompt généraliste, ou **Agent (System Prompt)** pour concevoir la posture et les instructions système d'un Agent IA).
+2. **Modèle cible :** sélectionnez le modèle cible souhaité pour adapter la structure.
+3. **Tonalité :** choisissez le registre rédactionnel attendu.
+4. **Zone de saisie :** décrivez la tâche, le contexte, le livrable attendu et les contraintes (jusqu'à `5 000` caractères).
+5. **Langue de sortie :** initialisée sur la langue active de l'interface et modifiable avant génération.
+6. Cliquez sur **Générer**.
 
----
-
-### Formats de sortie disponibles (Volet droit)
-
-Le volet **Prompt Généré** affiche la version finalisée prête pour la production. Quatre onglets permettent de convertir instantanément le prompt dans le format le plus adapté à votre architecture :
-
-* **Markdown Standard** : mise en forme universelle avec titres hiérarchisés, listes à puces et blocs d'exemples. Recommandé pour une utilisation polyvalente ou pour l'affichage humain.
-* **Claude (Balises XML)** : encapsulation stricte recommandée par Anthropic pour les modèles Claude (ex: balises `<context>`, `<instructions>`, `<rules>`, `<examples>`, `<output_format>`). Cette structure réduit les risques d'incompréhension et garantit une forte adhérence aux consignes.
-* **Markdown GPT** : mise en page optimisée pour l'analyse syntaxique des modèles OpenAI (séparateurs clairs, directives système prioritaires).
-* **JSON** : formalisation sous forme de schéma JSON structuré, idéale pour l'intégration programmatique dans des pipelines d'automatisation ou des appels API stricts.
+### Relecture et enregistrement (carte droite)
+* Basculez entre les quatre formats proposés : **Markdown Standard**, **Claude (Balises XML)**, **Markdown GPT** et **JSON**.
+* Cliquez sur **Copier** pour copier le résultat dans le presse-papiers.
+* Cliquez sur **+ Ajouter à mes prompts** pour l'enregistrer en brouillon `1.0` (la sélection d'un **Espace de travail** et d'une **Catégorie** valides est obligatoire).
+* Lorsque le **Type de prompt** sélectionné est **Agent (System Prompt)**, le bouton devient automatiquement **+ Créer l'agent** : il crée un Agent privé en brouillon `1.0` avec ses instructions système pré-remplies et ouvre son éditeur.
 
 ---
 
-### Actions d'exportation et passerelle vers « Mes prompts »
+## 3. Optimisation de prompt
 
-Deux boutons d'action rapide situés en bas du volet droit permettent d'exploiter le prompt généré :
-* **Copier** : place l'intégralité du texte du format sélectionné dans votre presse-papier.
-* **+ Ajouter à Mes Prompts** : crée immédiatement une nouvelle fiche dans votre bibliothèque personnelle **Mes prompts**, pré-remplie avec le contenu généré. Vous pourrez ensuite :
-  * Lui attribuer une catégorie et des tags métier.
-  * Définir des variables dynamiques `{{variable}}`.
-  * La tester en direct face à différents modèles.
-  * La publier pour la rendre accessible à votre équipe.
+Utilisez **Outils > Builder > Optimisation de prompt** pour retravailler un prompt existant sans repartir de zéro.
 
----
-
-## 2. Prompt Improver (Optimisation et affinage)
-
-Le second mode du Prompt Lab, **Prompt Improver**, s'adresse aux utilisateurs disposant déjà d'un prompt existant et souhaitant en renforcer la qualité technique et l'efficacité opérationnelle.
-
-### Axes d'amélioration appliqués
-
-L'Improver soumet votre consigne à une série de règles d'ingénierie avancées :
-1. **Élimination du bruit et économie de jetons** : suppression des formules de politesse, des redondances et des tournures passives pour abaisser la consommation de tokens et la latence.
-2. **Déterminisme et contraintes négatives** : transformation des consignes vagues en obligations explicites et intégration de règles d'exclusion ("ne pas faire").
-3. **Détection automatique de variables dynamiques** : identification des données contextuelles fixes pour proposer des variables réutilisables au format `{{nom_variable}}`.
-4. **Robustesse face aux cas limites** : ajout de consignes sur le comportement attendu lorsque les données d'entrée sont incomplètes, contradictoires ou hors sujet.
-
-### Comparaison avant / après
-
-L'outil affiche un comparateur visuel mettant en évidence les modifications proposées. L'utilisateur peut ainsi valider chaque ajustement avant de remplacer le contenu initial ou d'enregistrer une nouvelle version.
+1. Sélectionnez un profil d'amélioration actif paramétré par l'Administrateur plateforme.
+2. Collez votre prompt existant dans le panneau gauche (dans la limite configurée, `50 000` caractères par défaut).
+3. Lancez l'optimisation : le moteur améliore la clarté et la structure tout en préservant les `{{variables}}` dynamiques et les contraintes de sécurité.
+4. Dans le panneau droit, alternez entre **Prompt amélioré** et **Diff visuel** pour vérifier chaque ajout ou suppression.
+5. Cliquez sur **Copier** ou **+ Ajouter à mes prompts** (en choisissant l'espace de travail et la catégorie de destination).
 
 ---
 
-## 3. Quelle démarche adopter selon votre cas d'usage ?
+## 4. Architecte de compétence (conversion de SOP et fichiers `SKILL.md`)
 
-| Situation de départ | Outil recommandé | Action clé |
-|---|---|---|
-| Vous partez d'une idée ou d'un besoin non encore formalisé | **Prompt Architect** | Décrire l'objectif, choisir le modèle cible et exporter le format adapté. |
-| Vous avez un prompt fonctionnel mais perfectible ou trop long | **Prompt Improver** | Optimiser la concision, durcir les contraintes et extraire les variables. |
-| Vous écrivez directement un prompt dans l'éditeur | **Améliorer le prompt** (Éditeur) | Retouche rapide en un clic sans changer d'écran. |
-| Vous souhaitez vérifier la conformité sur plusieurs LLM | **Test & évaluation multi-modèles** | Exécuter le prompt côte-à-côte avec des données réelles. |
+Utilisez **Outils > Builder > Architecte de compétence** pour convertir une procédure récurrente en **Compétence** gouvernée Power Prompt.
+
+### Saisie et pièce jointe SOP (carte gauche)
+1. Sélectionnez la **Tonalité** souhaitée.
+2. Si vous partez d'un document existant, cliquez sur **Joindre une SOP** (formats acceptés : `.docx`, `.pdf`, `.md`, `.txt`).
+   * Power Prompt extrait le texte strictement en mémoire vive sans trace sur disque et applique automatiquement le contrôle DLP.
+   * Cette fonction prend aussi bien en charge vos procédures Word/PDF internes que des fichiers Markdown au format ouvert `SKILL.md`.
+3. Ajoutez une consigne courte précisant l'usage attendu ou les critères de décision (jusqu'à `10 000` caractères), vérifiez la langue de sortie puis cliquez sur **Générer**.
+
+### Relecture de la compétence générée (carte droite)
+Le résultat s'affiche dans deux sous-onglets éditables :
+1. **Méthode SOP :** procédure Markdown structurée (objectif, règles, étapes, contrôle qualité, format de livrable). Par défaut, les compétences générées utilisent une sortie en texte libre Markdown sans imposer de schéma rigide.
+2. **Données & Livrables :** paramètres d'entrée et livrables structurés optionnels déduits automatiquement de la méthode.
+
+Cliquez sur **Copier** ou **+ Ajouter à mes compétences** pour enregistrer la compétence en brouillon `1.0` dans **Actifs > Compétences**, où vous pourrez lui associer des Connaissances, des Outils gouvernés et un modèle d'exécution avant publication.
+
+---
+
+## 5. Quel onglet choisir ?
+
+| Situation | Onglet recommandé |
+|---|---|
+| Créer un nouveau prompt à partir d'un besoin exprimé en texte libre | **Architecte de prompt** |
+| Rédiger les instructions système d'un nouvel Agent | **Architecte de prompt** (avec **Type de prompt = Agent (System Prompt)**) |
+| Corriger, structurer ou renforcer un prompt existant | **Optimisation de prompt** |
+| Transformer une SOP Word/PDF ou un fichier `SKILL.md` en Compétence réutilisable | **Architecte de compétence** |

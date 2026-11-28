@@ -1,29 +1,39 @@
 ---
-title: "Authorised AI Models Governance"
-description: "Enforce enterprise allowlists for AI models and external providers."
+title: "Authorised AI Models"
+description: "Managing the enterprise allowlist of authorised AI models, multi-provider catalogue sync, offline-resilient EUR pricing, and health monitoring with failover in Administration > AI Models."
 ---
 
-To comply with regulatory standards (**GDPR**, **EU NIS2**, and the **EU AI Act**), the Platform Administrator defines model access policies across the enterprise.
-
----
-
-## 1. Allowlist Principles
-
-In Power Prompt, users and managers can only select AI models previously vetted and enabled by the administrator:
-
-* **Eliminating Shadow AI:** No user can connect an unapproved model without prior validation by the technical or security team.
-* **Granular Provider Selection:** Administrators can authorise specific providers (e.g. West Europe-hosted Azure OpenAI) while strictly disallowing public consumer API endpoints.
-* **Sovereign Local Model Support:** Capability to enforce self-hosted open-weights models (vLLM, Ollama, TGI) for business units handling confidential or regulated data.
+**Administration > AI Models** governs the enterprise allowlist of AI models available to collaborators and managers across the platform. Collaborators can only run models that are both **Authorised** here and covered by an active organisation or team BYOK API key (eliminating Shadow AI and unapproved endpoints).
 
 ---
 
-## 2. Managing Authorised AI Models
+## 1. Asset-Level Model Routing
 
-1. Navigate to **Administration > AI Models & Providers**.
-2. The detected models list displays each model along with its status:
-   * **Approved (Whitelisted):** Immediately available in the model selector across all workspaces.
-   * **Disabled:** Completely hidden and blocked from execution.
-3. For each approved model, administrators can configure:
-   * **Maximum Context Window.**
-   * **Token Cap per Request (Max Output Tokens).**
-   * **Restriction on unverified models** for production environments.
+Power Prompt separates model governance from asset design across all editors, test runners, and provider gateways:
+* **Three asset-level routing modes:** Prompts, Skills, and Agents govern model selection via **Agnostic** (default), **Recommended**, or **Locked** (see [Creating & Managing Prompts](/user-guide/creating-prompts/) and [AI Agents & Personal Memory](/user-guide/agents/)).
+* **OpenRouter prepaid credit note:** Prepaid OpenRouter keys reserve credit against the model's maximum output window while a call is running; ensure prepaid balances maintain sufficient headroom when authorising large-window models.
+
+---
+
+## 2. Three Tabs of `Administration > AI Models`
+
+### 2.1 `Authorised` (Enterprise Allowlist)
+Lists every user-accessible AI model approved for the deployment:
+* **Columns:** `Model`, `Provider`, `Cost / 1M Input`, `Cost / 1M Output` (formatted in `€ EUR`, or `Dynamic` badge for dynamic meta-routers), `Health`, `Status`, `Lifecycle` (`Active`, `Deprecated`, `Retired`, `Archived`), and `Actions` (toggle status, edit pricing/tier/fallback, run health probe, delete).
+* **Toolbar:** Search, filters (**Lifecycle**, **Provider**, **Status**, **Health**), **Export CSV**, and **+ Add local model** (to declare self-hosted `Ollama`, `vLLM`, `LiteLLM`, or private enterprise gateway models).
+* **Offline-resilient EUR pricing & manual override protection:** Direct provider APIs do not always expose pricing tables. Power Prompt maintains a local PostgreSQL pricing reference updated on catalogue syncs so EUR FinOps attribution remains accurate even in isolated On-Premise environments. Any input/output price explicitly edited by a Platform Administrator is flagged as a manual override and never overwritten by subsequent syncs.
+
+### 2.2 `Catalogue` (Multi-Provider Discovery)
+Provides unified discovery across **OpenRouter** (covering all output modalities: `text`, `embeddings`, `image`, `video`, `transcription`, `speech`, `decisions`, `rerank`) and direct provider gateways (**OpenAI**, **Anthropic**, **Google**, **Mistral**):
+* Discovered models and gateway sync states (`Synced`, `Never synced`, `Error`, `No key`) are stored persistently in PostgreSQL.
+* Click **Sync Catalogue** or **Sync Prices** to refresh all configured gateways in parallel (also synchronised automatically on a 12-hour schedule).
+* If a gateway displays `No key`, follow the direct link to **Administration > System Setup > System API Keys** to register its discovery credential.
+* Select one or multiple discovered models to import directly into the **Authorised** allowlist with pre-matched EUR pricing.
+
+### 2.3 `Health & Incidents` (Monitoring & Two-Tier Failover)
+Monitors real-time model reliability and manages automatic failover strictly within the **User model scope**:
+* **Live health & incident history:** Tracks active availability, consecutive failure counts, incident timelines, and configurable alert notifications. Both cloud models and self-hosted local gateways are supported by health probes.
+* **Two-tier automatic failover:**
+  1. **Level 1 (Designated Fallback Model):** Configured per model in the edit modal. Validated against self-references, inactive/retired/archived targets, cycles (up to depth 5), and cross-scope mixing (User models can only fall back to other active **Authorised User Models**).
+  2. **Level 2 (Capability Tier Failover):** If no Level 1 fallback is available, Power Prompt automatically falls back to a healthy authorised user model in the same **Capability Tier** (`High Reasoning`, `Standard`, or `Fast Ingestion`), preferring predictable pricing and lowest cost among models accessible to the user's organisation/team keys.
+* **Clean lifecycle transitions:** Marking a model `Retired` or `Archived` (or deleting it) automatically removes incoming fallback references pointing to it and prevents archived models from executing.

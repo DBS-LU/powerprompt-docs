@@ -1,55 +1,47 @@
 ---
-title: "Prompt Template Catalogue"
-description: "Browse, instantiate, and adapt the 4,000 production-ready prompt templates available in Power Prompt."
+title: "Prompt Templates and Import"
+description: "Browsing the Templates tab under Assets > Prompts, instantiating templates into your workspace, and importing prompts via CSV."
 ---
 
-The **Template Catalogue** provides a comprehensive library of production-ready prompts designed in accordance with enterprise prompt engineering best practices, accelerating generative AI adoption across all business departments.
-
----
-
-## 1. A Repository of 4,000 Enterprise Templates
-
-The Power Prompt platform natively incorporates a central catalogue of **4,000 prompt templates**, featuring complete bilingual parity:
-* **2,000 templates in English**
-* **2,000 templates in French**
-
-These templates address essential organisational workflows across core disciplines:
-* **Human Resources:** Job descriptions, performance review grids, competency development plans, internal communications.
-* **Sales & Negotiation:** Lead qualification, commercial pitch preparation, objection handling, personalised follow-up sequences.
-* **Marketing & Communications:** Content drafting, campaign briefs, editorial guidelines, competitive syntheses.
-* **Customer Support:** Ticket triage, incident qualification, empathetic customer communications, structured troubleshooting guides.
-* **Finance, Operations & Legal:** Financial ratio interpretations, contract clause audits, budgetary planning notes.
-* **Engineering & IT:** Secure code audits, technical API documentation, SQL queries, business process modelling.
+The **Templates** tab under **Assets > Prompts > Templates** provides ready-to-use prompt structures displayed as cards, separated visually from your team's operational prompts table. Alongside CSV import and **Tools > Builder**, it helps teams set up and standardise their prompt library quickly.
 
 ---
 
-## 2. Exploring and Searching the Catalogue
+## 1. Browsing the Templates Tab
 
-To explore the template library:
-1. In the main left navigation bar, select **Modèles** (Templates).
-2. Use the search bar to locate specific topics or prompt styles.
-3. Filter by department or category to narrow down your selection.
-4. Select any template card to view its full details:
-   * Structured prompt instructions.
-   * Embedded dynamic variable placeholders `{{...}}`.
-   * Stated business objectives and expected sample outputs.
+1. Open **Assets > Prompts** in the left navigation sidebar.
+2. Click the **Templates** pill tab at the top of the page.
+3. Use the search bar and filters (category, tags) to locate a relevant prompt structure.
+4. Click a template card to inspect its title, description, prompt instructions, and declared `{{variables}}`.
+
+> **Note:** Templates displayed in the **Templates** tab are read-only reference blueprints for standard users and managers. They do not carry version histories or comments; versioning starts once you copy a template into a workspace as an operational Prompt.
 
 ---
 
-## 3. Instantiating a Template in Your Workspace
+## 2. Using a Template in Your Workspace
 
-Templates in the central catalogue serve as master blueprints. To use a template operationally and customise it for your team:
+To adapt a template for day-to-day work:
 
-1. On the template detail view, click **Utiliser ce modèle** (Use This Template).
-2. Choose your destination **Workspace** and the appropriate **category / folder**.
-3. Power Prompt instantly creates an autonomous copy of the prompt inside your **Mes prompts** library.
-4. You can freely adapt its instructions, fill in variables, adjust tone, or publish version increments without modifying the original central blueprint.
+1. Open the template card and click **Use this template** (or the corresponding instantiation action).
+2. Select the target **Workspace** and **Category** where the new prompt should be stored.
+3. Power Prompt creates an independent draft (`1.0`) in **Assets > Prompts**.
+4. Edit the instructions, variables, tags (up to `4`), or recommended models as needed, then click **Save** or **Publish**.
+
+Modifying or publishing your workspace copy never alters the source entry in the **Templates** tab.
 
 ---
 
-## 4. Governance and Customisation: SaaS vs On-Premise
+## 3. Importing Prompts via CSV
 
-The administration of the template catalogue depends on your deployment tier:
+Organisations migrating existing prompt libraries can import structured prompts in bulk using the CSV import tool:
 
-* **Public SaaS Deployment:** The 4,000 template library is a managed global repository curated and maintained by Power Prompt. All platform users can browse, test, and import these blueprints into their workspaces. Direct alteration of the central repository is not permitted.
-* **On-Premise and Private Cloud Deployments:** Only **Platform Administrators** possess permissions to configure, edit, unpublish, or add templates to the central catalogue. This enables organisations running Power Prompt in self-hosted environments to embed proprietary frameworks, internal compliance mandates, and role-specific prompting standards. For further details on catalogue management, consult the [Administrator Guide](/admin-guide/platform-governance/).
+* **Multilingual tag resolution:** Tag labels in the CSV file are matched automatically against the platform's managed bilingual tag list (English and French labels).
+* **4-tag limit enforcement:** Each imported row may specify up to **4 distinct tags**; rows exceeding this limit are flagged during validation so you can correct them before import.
+* **Classification assignment:** Imported prompts are assigned to a valid destination **Workspace** and **Category**.
+
+---
+
+## 4. Managing Templates in Self-Hosted Deployments
+
+* **Managed European SaaS:** The global **Templates** tab is maintained centrally; users browse and instantiate templates into their workspaces.
+* **On-Premise Deployments:** **Platform Administrators** can add, edit, import via CSV, or unpublish entries in the **Templates** tab to provide internal standard prompts tailored to the organisation's departments.

@@ -1,9 +1,9 @@
 ---
 title: Power Prompt Documentation
-description: Professional platform for AI prompt management, collaboration, version control, and multi-model testing.
+description: Official user, manager, administrator, and IT documentation for the Power Prompt enterprise AI governance and orchestration platform.
 template: splash
 hero:
-  tagline: Centralise knowledge, standardise practices, control costs, and transform individual AI usage into a lasting organisational asset.
+  tagline: User, operations, administration, and deployment manual for managing prompts, skills, agents, knowledge bases, BPMN processes, and AI governance.
   actions:
     - text: Getting Started
       link: /getting-started/overview/
@@ -13,7 +13,7 @@ hero:
       link: /installation/on-premise/
       icon: external
       variant: secondary
-    - text: Launch App
+    - text: Open Application
       link: https://app.powerprompt.eu
       icon: external
       variant: minimal
@@ -23,49 +23,59 @@ hero:
       variant: minimal
 ---
 
-## Documentation by Role
+## Documentation by profile
 
-Select your professional profile to access tailored guides and documentation:
+Select the section that corresponds to your role in Power Prompt:
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
 
-:::note[👤 1. User Guide]
-For prompt creators, business analysts, and operational team members.
-* **[Creating & Managing Prompts](/user-guide/creating-prompts/)**: Markdown editing, token estimation, and the "Improve" assistant.
-* **[Library, Categories & Tags](/user-guide/categories-and-library/)**: Organise, filter, and move prompt assets (4-tag rule).
-* **[Templates & Dynamic Variables](/user-guide/templates-and-variables/)**: Build reusable templates with typed variables and previews.
-* **[Prompt Template Catalogue](/user-guide/template-catalog/)**: Explore and instantiate 4,000 production-ready templates.
-* **[Versioning & Diff Tool](/user-guide/versioning-and-history/)**: Immutable change history, visual diff comparisons, and safe rollbacks.
-* **[Prompt Lab: Architect & Improver](/user-guide/prompt-lab/)**: Advanced prompt engineering studio, iterative generation, and prompt hardening.
-* **[Testing & Multi-Model Evaluation](/user-guide/testing-and-evaluation/)**: Test in real time and benchmark models (OpenAI, Anthropic, Google).
-* **[Collaboration & Comments](/user-guide/collaboration-and-comments/)**: Team discussions, peer mentions, and review tracking.
-* **[Browser Extension](/user-guide/browser-extension/)**: Fast access to favourites and direct insertion into web applications.
+:::note[1. User Guide]
+For collaborators creating and running governed AI assets in daily operations (**Tools**, **Assets**, and **Personal Space**).
+* **[Power Chat & Converter](/user-guide/power-chat/)**: Governed multi-model chat (`/Prompts`, `@Agents`, `#Knowledge`, RAM-only attachments) and document-to-Markdown conversion.
+* **[Builder: Prompt & Skill Studio](/user-guide/prompt-lab/)**: Prompt Architect, Prompt Improver, and Skill Architect (SOP & `SKILL.md` conversion).
+* **[Prompts](/user-guide/creating-prompts/)**, **[Library & Tags](/user-guide/categories-and-library/)**, **[Variables](/user-guide/templates-and-variables/)** & **[Templates](/user-guide/template-catalog/)**: Full prompt authoring, categories, dynamic `{{variables}}`, templates tab, and CSV import.
+* **[Skills & Portable Packages](/user-guide/skills/)**: Stateless SOP procedures, governed tools, structured deliverables, `.zip` import, and test drawer.
+* **[AI Agents & Personal Memory](/user-guide/agents/)**: Inline system instructions, bound Skills, inherited Knowledge and tools, model routing, and per-user memory.
+* **[Knowledge Bases & RAG Lab](/user-guide/knowledge/)**: RAM-only document ingestion, snippets, federated connectors, hybrid search, and Test & Query Lab.
+* **[BPMN 2.0 Processes & Runs](/user-guide/processes/)**: Visual BPMN studio, AI SOP import, human approval forms, parallel branches, and Process Runner.
+* **[Versioning](/user-guide/versioning-and-history/)**, **[Testing](/user-guide/testing-and-evaluation/)**, **[Collaboration](/user-guide/collaboration-and-comments/)**, **[Personal Integrations](/user-guide/personal-integrations/)** & **[Extensions](/user-guide/browser-extension/)**: Auto-draft lifecycle, OAuth 2.1 links, browser extension, and Microsoft 365 Add-in.
 :::
 
-:::note[👥 2. Manager Guide]
-For department heads and team managers.
-* **[Organisation & Team Hierarchy](/manager-guide/organization-and-teams/)**: Structure organisations and manage team member onboarding.
-* **[Workspace Management](/manager-guide/workspaces-management/)**: Provision workspaces, isolate sensitive assets, and assign access tiers.
-* **[AI Integrations & Team Keys](/manager-guide/team-api-keys/)**: Connect foundational providers and govern shared team credentials.
-* **[Analytics, Costs & Alerts](/manager-guide/cost-tracking/)**: Monitor token consumption, track expenditure, and configure budget alerts.
+:::note[2. Manager Guide]
+For Organisation Managers and Team Managers overseeing **Operations** (organisation, connectors, governance, executions, FinOps, and AI strategy).
+* **[Organisation & Teams](/manager-guide/organization-and-teams/)**, **[Users](/manager-guide/users-management/)** & **[Workspaces](/manager-guide/workspaces-management/)**: Team structures, directory locks, seat quotas, and collaborative workspace boundaries.
+* **[AI Keys & Providers (BYOK)](/manager-guide/team-api-keys/)**: Encrypted organisation and team API keys, inheritance, and sovereign AI gateways.
+* **[Connectors: M365, Google Drive & MCP](/manager-guide/connectors/)**: Step-by-step Entra ID and Google Workspace BYOA setup, remote MCP servers, and Action Webhooks.
+* **[AI Governance, Policies & DLP](/manager-guide/governance-and-policies/)**: Most Restrictive Wins policies, tools governance, DLP/PII rules, EU AI Act Registry, Security Audit Log, and GDPR.
+* **[Execution Center & HITL](/manager-guide/executions-and-approvals/)**: Live BPMN supervision, Approval Inbox, waterfall traces, and EU AI Act audit certificates.
+* **[Usage, FinOps & Quotas](/manager-guide/cost-tracking/)** & **[AI Strategy & ROI](/manager-guide/ai-strategy/)**: EUR FinOps attribution, monthly budgets, Activity Logs, adoption KPIs, and Value Model.
 :::
 
-:::note[🛡️ 3. Administrator Guide]
-For platform administrators and AI governance officers.
-* **[Platform Governance](/admin-guide/platform-governance/)**: Global multi-tenancy oversight (Enterprise and On-Premise exclusive).
-* **[System API Keys & Infrastructure](/admin-guide/system-api-keys/)**: Power native features (Improve, Prompt Lab) and monitor rate limits.
-* **[Authorised AI Models Governance](/admin-guide/authorized-ai-models/)**: Enforce model allowlists, block shadow AI, and filter providers.
-* **[RBAC Roles & Permissions Matrix](/admin-guide/rbac-matrix/)**: Configure detailed permission tiers across all operational scopes.
-* **[Security, Audit & Compliance](/admin-guide/security-compliance/)**: AES-256 encryption, tamper-evident audit trails, and GDPR / SOC 2 controls.
+:::note[3. Administrator Guide]
+For Platform Administrators operating **Administration** on On-Premise or dedicated deployments.
+* **[Platform Administration](/admin-guide/platform-governance/)**: Global console, Prompt Studio, Prompt Management, Translation Centre, Theme Studio, Emails, and Prompt Tags.
+* **[Enterprise Identity, SSO & SCIM](/admin-guide/identity-and-sso/)**: OIDC and SAML 2.0 federation, JIT and SCIM v2.0 provisioning, Group Mapping, Enforce SSO, and Break-Glass recovery.
+* **[System Keys, Models & Gateways](/admin-guide/system-api-keys/)**: Configuring provider gateways, encrypted system API keys, and scope-isolated system models with fallback models.
+* **[Authorised AI Models](/admin-guide/authorized-ai-models/)**: Enterprise allowlist, multi-provider catalogue sync, offline-resilient EUR pricing, and two-tier failover.
+* **[RBAC Roles & Permissions Matrix](/admin-guide/rbac-matrix/)**: Complete permissions table across all four roles and v2 modules.
+* **[Security, Audit & Compliance](/admin-guide/security-compliance/)**: Encryption, tamper-evident audit logs, DLP & PII policies, EU AI Act, and GDPR controls.
 :::
 
-:::note[⚙️ 4. IT & Infrastructure Guide]
-For CIOs, DevOps engineers, systems administrators, and on-premise integrators.
-* **[System Architecture Overview](/architecture/system-overview/)**: Fastify backend, Next.js frontend, and PostgreSQL 17 database.
-* **[On-Premise Deployment Guide](/installation/on-premise/)**: Production-hardened Docker Compose and Nginx SSL deployment recipe.
-* **[On-Premise Keys & Secrets](/installation/secrets-management/)**: Cryptographic key generation and `.env` hardening for private deployments.
-* **[Datacenter CORS & Network](/installation/datacenter-cors/)**: Network topology, datacenter reverse proxy, and API security.
-* **[Platform Integration API](/api/platform-core-api/)**: Programmatic prompt execution and enterprise workflow integration.
+:::note[4. IT & Infrastructure Guide]
+For IT teams, systems administrators, and integrators deploying or connecting Power Prompt.
+* **[System Architecture Overview](/architecture/system-overview/)**: Application stack, multi-tenant isolation, memory-only document extraction, and data flows.
+* **[On-Premise Deployment Guide](/installation/on-premise/)**: Containerised deployment, reverse proxy TLS hardening, local AI gateways, and connector prerequisites.
+* **[On-Premise Keys & Secrets](/installation/secrets-management/)**: Cryptographic key generation and environment file hardening.
+* **[Datacenter CORS & Network](/installation/datacenter-cors/)**: Origin validation, reverse proxy headers, and network configuration.
+* **[Platform Integration API](/api/platform-core-api/)**: Headless asset execution, run status inspection, and telemetry ingestion.
 :::
 
 </div>
+
+## Reference and onboarding
+
+* **[Roles & Access Rights](/getting-started/roles/)**: Scope and responsibilities of Standard User, Team Manager, Organisation Manager, and Platform Administrator.
+* **[Team & Enterprise Onboarding](/getting-started/onboarding-team/)**: Step-by-step checklist to configure a new organisation.
+* **[PRO Plan & Personal Space](/getting-started/personal-account/)**: Solo B2B workspace setup and personal account settings.
+* **[Account Login & Security](/getting-started/account-security/)**: Local login, enterprise SSO, Multi-Factor Authentication (MFA), and active sessions.
+* **[Best Practices](/references/best-practices/)** & **[Glossary](/references/glossary-and-checklist/)**: Operational standards and terminology reference.

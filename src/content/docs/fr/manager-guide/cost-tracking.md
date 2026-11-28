@@ -1,73 +1,64 @@
 ---
-title: "Analyses, surveillance des coûts et télémétrie IA"
-description: "Piloter les indicateurs FinOps, analyser la consommation par modèle, ventiler les coûts et exporter les rapports d'usage."
+title: "Utilisation, FinOps, quotas et journaux d'activité"
+description: "Suivre l'utilisation IA, la ventilation FinOps en EUR par équipe, modèle, type d'actif et utilisateur, piloter les quotas mensuels et consulter les journaux d'activité dans Opérations > Utilisation & coûts."
 ---
 
-Le module **Analyses** (*Analytics*), accessible sous la section **Analyses** (*Insights*) de la barre latérale, offre aux responsables d'organisation et d'équipe une observabilité complète sur les dépenses d'inférence, la consommation de jetons et l'adoption opérationnelle des modèles de langage (LLM).
+La section **Opérations > Utilisation & coûts** regroupe dans un espace unique à cinq onglets le suivi de consommation IA, l'imputation financière (**FinOps**), le pilotage des quotas et budgets mensuels, la télémétrie par clé API et les journaux d'activité opérationnels.
 
-![Tableau de bord Overview du menu Analytiques](/images/manager-analytics-interface.jpg)
-
----
-
-## 1. Organisation du module Analytiques
-
-L'en-tête du module propose cinq onglets thématiques spécialisés ainsi qu'un bouton d'exportation globale :
-
-* **Overview (Vue d'ensemble)** : tableau de bord synthétique réunissant les indicateurs de performance clés (KPIs), la consommation par modèle, la ventilation des coûts et le classement des clés API les plus actives.
-* **AI Usage (Usage des modèles)** : analyse granulaire approfondie de la volumétrie de jetons et des courbes d'inférence par modèle et par période temporelle.
-* **AI Strategy (Stratégie IA)** : gouvernance et politique d'orientation des modèles, seuils d'arbitrage et adéquation des modèles aux cas d'usage métiers.
-* **Activity Logs (Journaux d'activité)** : traçabilité chronologique exhaustive des requêtes d'inférence et des statuts d'exécution.
-* **API Keys (Analytique des clés)** : ventilation budgétaire détaillée par identifiant d'inférence et par équipe.
-* **Bouton `Export CSV`** : téléchargement immédiat des métriques pour le contrôle de gestion et la facturation interne.
+Tous les montants financiers sont unifiés en **`€ EUR`** et réconciliés 1:1 avec **Opérations > Exécutions > Journal d'exécution** et le catalogue tarifaire des modèles autorisés. Les totaux FinOps historiques sont préservés dans des agrégats quotidiens anonymisés même après purge de rétention des journaux détaillés.
 
 ---
 
-## 2. Les quatre indicateurs directeurs (KPIs de tête)
+## 1. Les cinq onglets de `Opérations > Utilisation & coûts`
 
-Quatre cartes d'indicateurs synthétisent en temps réel l'activité sur la période observée :
+### 1.1 `Utilisation IA` (onglet par défaut)
+Suit les tendances d'usage sur la période et le périmètre sélectionnés :
+* **5 cartes KPI :** Requêtes totales, volume de `TOKENS`, dépense cumulée (`€ EUR`), modèles IA actifs et contributeurs actifs.
+* **Courbes temporelles :** **Utilisation quotidienne des tokens** et **Évolution des coûts dans le temps** par modèle et par équipe.
+* **Filtres :** Période, organisation (Administrateur plateforme), équipe et espace de travail.
 
-| Indicateur | Valeur d'exemple | Signification opérationnelle |
-|---|---|---|
-| **PROMPT EXECUTIONS** | `544` | Volume cumulé d'appels et d'exécutions de prompts traités par la plateforme. |
-| **DAILY TOKEN USAGE** | `779,811` | Volume total de jetons traités au cours de la journée (entrée et sortie confondues). |
-| **COST** | `€2.8351` | Dépense financière cumulée sur la période observée en devise de référence. |
-| **COST / 1M TOKENS** | `€3.6357` | Coût moyen unitaire par million de jetons. Métrique de référence FinOps permettant de comparer l'efficacité économique globale de vos prompts. |
+### 1.2 `FinOps`
+Fournit la ventilation financière analytique et la refacturation interne :
+* **4 cartes KPI :** Coût total (`€ EUR`), Exécutions totales, Tokens entrants (`Tokens In`) et Tokens sortants (`Tokens Out`).
+* **Exporter CSV :** Télécharge un rapport CSV structuré combinant la synthèse globale et la ventilation par équipe (`Équipe`, `Exécutions`, `Tokens In`, `Tokens Out`, `Coût (€ EUR)`, `% Dépense totale`, `Statut budget`).
+* **Quatre tableaux d'attribution paginés :**
+  1. **Par équipe :** Exécutions, tokens entrants/sortants, coût (`€ EUR`), part de la dépense totale (`%`) et conformité au budget.
+  2. **Par modèle résolu :** Appels, volume de tokens, coût cumulé et coût moyen par exécution pour chaque modèle réellement appelé à l'exécution.
+  3. **Par type d'actif gouverné :** Répartition entre **Power Chat (Direct)**, **Prompts (Bibliothèque)**, **Compétences**, **Agents IA**, **Processus BPMN** et **Bases de connaissances**.
+  4. **Par utilisateur :** Consommation individuelle dans le périmètre autorisé du gestionnaire.
+
+### 1.3 `Quotas & budgets`
+Permet d'encadrer mensuellement les coûts et volumes de tokens par équipe et par utilisateur :
+* **4 cartes KPI :** **Dépense mensuelle totale**, **Équipes suivies**, **Utilisateurs suivis** et synthèse de conformité.
+* **Deux tableaux paginés :**
+  1. **Budgets et quotas d'équipe :** Dépense mensuelle (`€ EUR`), tokens mensuels, exécutions du mois, jauge d'utilisation, statut (`Conforme au quota`, `Proche de la limite`, `Dépassé` ou `Sans plafond` / `Illimité`) et bouton **Définir le quota**.
+  2. **Quotas et consommations utilisateurs :** Plafonds mensuels individuels en coût ou en tokens.
+
+#### Modes d'application des quotas
+Lors du paramétrage via **Définir le quota**, choisissez le comportement en cas de franchissement :
+
+| Mode | Comportement à l'exécution |
+|---|---|
+| **Alerte uniquement (`Alert Only`)** | Passe le statut à **Proche de la limite** ou **Dépassé** et avertit les gestionnaires sans interrompre les flux en cours. |
+| **Blocage strict (`Hard Block`)** | Bloque de façon transactionnelle toute nouvelle exécution IA dès que le plafond mensuel est atteint. Les boucles multi-tours d'Agents revérifient également le quota tous les 3 tours pour éviter tout dépassement. |
+
+### 1.4 `Clés API`
+Détaille la consommation et la fiabilité par clé API BYOK déclarée :
+* **4 cartes KPI :** **Total clés API**, **Clés actives**, volume d'appels et coût cumulé.
+* **Tableau paginé :** Liste chaque clé d'organisation ou d'équipe avec son statut (`Active` / `Révoquée`), ses invocations, son coût (`€ EUR`) et ses indicateurs de performance.
+
+### 1.5 `Journaux d'activité`
+Restitue le fil chronologique des événements opérationnels (connexions, modifications d'actifs, changements d'espaces de travail, invitations, mises à jour administratives) :
+* **4 cartes KPI :** **Total événements d'activité**, **Contributeurs actifs**, événements **Sécurité & gouvernance** et synthèse de la période.
+* **Tableau paginé (10 lignes par page) :** Filtrable par recherche libre, périmètre et période.
+* **Tiroir de détail d'activité :** Cliquer sur une ligne ouvre un tiroir latéral droit exposant l'**Identifiant d'événement**, l'**Acteur / Utilisateur**, les informations **Réseau & sécurité** et les **Métadonnées d'événement**.
+
+> **Note :** Les **Journaux d'activité** couvrent la télémétrie opérationnelle quotidienne. Le journal de sécurité inviolable à chaînage cryptographique (`SHA-256` et ancres `Ed25519`) destiné aux audits réglementaires est situé dans **Opérations > Gouvernance > Journal d'audit** (voir [Gouvernance IA, politiques & DLP](/fr/manager-guide/governance-and-policies/)).
 
 ---
 
-## 3. Analyse de consommation par modèle (Model Usage)
+## 2. Pratiques FinOps recommandées
 
-Le tableau central **Model Usage** détaille les performances et les coûts imputés à chaque modèle d'IA en production :
-
-* **Colonnes de suivi** :
-  * `ACTIVE AI MODELS` : identifiant technique précis du modèle (ex: `claude-3-5-sonnet-20241022`, `gpt-4o`, `mistral-large-2407`, `gemini-1.5-pro`, `claude-3-haiku-20240307`, `gpt-4o-mini`, `meta-llama/llama-3.1-70b-instruct`, `gemini-1.5-flash`).
-  * `PROMPT EXECUTIONS` : nombre de requêtes traitées par ce modèle.
-  * `DAILY TOKEN USAGE` : jetons consommés par ce modèle spécifique.
-  * `COST` : coût financier total généré.
-* **Lien `View Details >`** : renvoie directement vers l'onglet spécialisé **AI Usage** pour visualiser l'historique et les tendances par modèle.
-
----
-
-## 4. Ventilation des coûts (Cost Breakdown)
-
-Le bloc supérieur droit décompose la structure financière des requêtes selon trois composantes techniques :
-
-* **Input Cost (Coût d'entrée)** : dépense liée aux jetons injectés dans le prompt (instructions système, contexte et variables). Représente généralement 30% à 45% de la dépense globale (ex: *40% / €1.1341*).
-* **Output Cost (Coût de sortie)** : dépense liée aux jetons générés par le modèle lors de sa réponse. Ce coût unitaire étant généralement plus élevé que l'entrée, il représente souvent la majorité de la dépense (ex: *60% / €1.7011*).
-* **Prompt Cache Cost (Économie de cache)** : mesure de l'impact financier de la mise en cache des invites (*Prompt Caching* sur Claude et OpenAI). Lorsqu'un prompt système volumineux est réutilisé en boucle, la lecture depuis le cache réduit la dépense de 50% à 90% sur les jetons mis en mémoire.
-
----
-
-## 5. Classement des clés API (Top API Keys)
-
-Le bloc inférieur droit classe les clés d'inférence les plus sollicitées par les équipes :
-* **Colonnes** : libellé de la clé (`API KEYS`, ex: *Demo Team - Anthropic*, *Demo Team - OpenAI*, *Demo Team - Mistral*), nombre d'exécutions (`PROMPT EXECUTIONS`) et dépense cumulée (`COST`).
-* **Lien `View Details >`** : bascule vers l'onglet dédié **API Keys** pour inspecter les plafonds et l'historique de chaque clé.
-
----
-
-## 6. Pratiques recommandées pour les managers
-
-1. **Surveiller le ratio Coût / Million de jetons** : si cette métrique augmente de manière imprévue, vérifiez si des prompts simples ne sont pas indûment exécutés sur des modèles très onéreux (ex: Claude 3.5 Sonnet ou GPT-4o) alors qu'un modèle léger (ex: Haiku, GPT-4o mini, Flash) suffirait.
-2. **Optimiser la taille du prompt d'entrée** : utilisez le **Prompt Improver** du Prompt Lab pour éliminer les formulations redondantes et abaisser mécaniquement le *Input Cost*.
-3. **Exploiter la mise en cache** : pour les prompts systèmes complexes réutilisés fréquemment, veillez à stabiliser les premières balises afin de maximiser le taux de succès du *Prompt Caching*.
+1. **Suivre le coût moyen par exécution par modèle et par type d'actif :** Dans l'onglet **FinOps**, vérifiez si des compétences d'extraction ou de classification à fort volume consomment un modèle coûteux alors qu'un modèle autorisé plus sobre fournit une qualité équivalente.
+2. **Combiner suivi d'alerte et blocage strict :** Commencez en mode **Alerte uniquement** lors du démarrage d'une nouvelle équipe pour établir une base réelle de consommation, puis activez le **Blocage strict** sur les centres de coûts soumis à enveloppe budgétaire fixe.
+3. **Croiser les coûts avec la valeur créée :** Mettez en regard les dépenses de **Opérations > Utilisation & coûts > FinOps** et l'impact financier net calculé dans [Stratégie IA, ROI & modèle de valeur](/fr/manager-guide/ai-strategy/).

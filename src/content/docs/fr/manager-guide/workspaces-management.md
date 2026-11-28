@@ -1,90 +1,65 @@
 ---
-title: "Gestion des espaces de travail et périmètres d'accès"
-description: "Créer, configurer, isoler et superviser les espaces de travail et leurs membres depuis l'onglet Workspaces."
+title: "Gestion des espaces de travail et accès"
+description: "Créer, structurer et administrer les espaces de travail collaboratifs, leurs membres et leurs catégories de prompts dans Opérations > Organisation > Espaces de travail."
 ---
 
-L’**espace de travail (Workspace)** constitue l'unité fondamentale d'organisation et de collaboration dans Power Prompt. Accessible depuis l'onglet **Workspaces** du menu **Organisation** (section *Analyses* de la barre latérale), cette vue permet aux responsables d'administrer les périmètres étanches au sein des équipes, d'affecter les collaborateurs et de gérer le cycle de vie des bibliothèques de prompts.
+Un **Espace de travail (Workspace)** est le conteneur collaboratif principal au sein d'une équipe. Chaque actif gouverné de Power Prompt (**Prompts**, **Compétences**, **Agents**, **Processus** et **Bases de connaissances**) est rattaché à une **Équipe** et à un **Espace de travail**. Les collaborateurs disposant de plusieurs espaces sélectionnent leur Équipe et leur Espace de travail actifs directement depuis la carte **Contexte & Gouvernance** en haut de la colonne droite de [Power Chat](/fr/user-guide/power-chat/), et filtrent les catalogues par Équipe et par Espace dans la section **Actifs**.
 
-![Gestion des espaces de travail dans le menu Organisation](/images/manager-workspaces-interface.jpg)
-
----
-
-## 1. La console des espaces de travail (`Workspaces`)
-
-L'écran regroupe les outils de filtrage, un tableau de synthèse des espaces créés et un volet d'inspection latérale affichant la composition de l'espace sélectionné.
-
-### Barre d'outils et filtres
-
-En haut du tableau, plusieurs contrôles facilitent la recherche et la gestion des espaces :
-* **Barre de recherche (`Search...`)** : filtre textuel instantané sur les intitulés des espaces.
-* **Filtre Team (`Team: All`)** : restreint l'affichage aux espaces rattachés à une équipe spécifique (ex: *Demo Team*).
-* **Filtre Status (`Status: All`)** : filtre selon l'état opérationnel (*Active*, *Inactive*).
-* **Bouton `+ Create Workspace`** : ouvre le formulaire de création d'un nouvel espace de travail.
+La gestion s'effectue dans **Opérations > Organisation > Espaces de travail**.
 
 ---
 
-## 2. Le tableau des espaces de travail
+## 1. Console des espaces de travail
 
-Le tableau répertorie l'ensemble des espaces configurés au sein de l'organisation :
+### Barre d'outils
+* **Rechercher :** Filtre les espaces par nom.
+* **Filtre Équipe :** Restreint l'affichage aux espaces rattachés à une équipe précise.
+* **Filtre Statut :** Filtre sur `Actif` ou `Inactif`.
+* **Créer :** Ouvre la fenêtre modale de création d'un nouvel espace.
 
-| Colonne | Description | Rôle opérationnel |
-|---|---|---|
-| **WORKSPACES** | Nom de l'espace avec emoji / icône | Identification visuelle rapide (ex: `🤖 AI Prompt Lab (FR)`, `🚀 Business Prod (EN)`). |
-| **TEAM** | Équipe parente de rattachement | Équipe propriétaire des droits et des ressources de l'espace. |
-| **MEMBERS** | Compteur de membres affectés | Nombre de collaborateurs ayant accès à l'espace. |
-| **STATUS** | Badge d'état opérationnel | Statut de disponibilité (`Active` en vert). |
-| **UPDATED DATE** | Horodatage de dernière révision | Date et heure de la dernière modification apportée à l'espace. |
-| **ACTIONS** | 2 icônes d'action rapide | Crayon (éditer les paramètres) et Corbeille rouge (supprimer ou archiver l'espace). |
-
-Une barre de pagination en bas de tableau (`Showing X to Y of Z`, `Previous`, `Next`) permet de naviguer dans les listes volumineuses.
-
----
-
-## 3. Le volet d'inspection d'espace (Panneau latéral droit)
-
-Le clic sur une ligne du tableau (signalé par une barre bleue d'activation sur le bord gauche) ouvre la fiche détaillée de l'espace dans le volet droit :
-
-### En-tête de l'espace
-
-* **Titre et icône** : affiche l'intitulé complet de l'espace (ex: `Workspaces "🤖 AI Prompt Lab (FR)"`).
-* **Badge de statut** : confirme l'état opérationnel (`Active`).
-* **Bouton de fermeture (`✕`)** : permet de refermer le panneau latéral pour élargir la vue tabulaire.
-* **Sous-titre d'équipe** : rappelle l'équipe parente assignée (`Team: Demo Team`).
+### Tableau des espaces
+Le tableau pleine largeur paginé présente six colonnes :
+* **Nom :** Intitulé de l'espace (accompagné du nom d'organisation en vue multi-tenants Administrateur plateforme).
+* **Équipe :** Équipe parente propriétaire de l'espace.
+* **Membres :** Nombre de collaborateurs autorisés dans cet espace.
+* **Création :** Date de création (`JJ/MM/AAAA`).
+* **Statut :** Disponibilité opérationnelle (`Actif` ou `Inactif`).
+* **Actions :**
+  * **Consulter (icône œil) :** Ouvre le tiroir détaillé de l'espace à droite.
+  * **Éditer (icône crayon) :** Ouvre la modale de configuration pour modifier les propriétés ou gérer les membres.
+  * **Supprimer (icône corbeille) :** Supprime l'espace après confirmation (`DELETE`).
 
 ---
 
-### Description fonctionnelle (DESCRIPTION)
+## 2. Tiroir détaillé de l'espace de travail
 
-Ce bloc documente l'objet métier de l'espace (ex: *Espace de travail pour les francophones*). Il oriente les collaborateurs sur la destination et le contexte d'utilisation des prompts qui y sont regroupés.
+Un clic sur une ligne ouvre le tiroir latéral droit tout en conservant la barre de navigation gauche visible et cliquable :
+* **En-tête :** Affiche le nom de l'espace et son **Équipe** parente.
+* **Description :** Périmètre fonctionnel et usage attendu de l'espace.
+* **Membres (lecture seule) :** Liste l'ensemble des collaborateurs ayant accès à cet espace. L'ajout ou le retrait de membres s'effectue via le bouton **Éditer** en pied de tiroir.
+* **Catégories de prompts :** Répertorie toutes les catégories de prompts créées dans l'espace, avec une action de suppression rapide (confirmation simple) pour retirer les catégories inutilisées.
 
----
-
-### Annuaire des membres assignés (MEMBERS)
-
-Le volet liste nominativement l'ensemble des collaborateurs habilités à intervenir dans l'espace :
-* **Badge avatar** : initiales du collaborateur (ex: `SM`, `AM`, `SC`).
-* **Identité et coordonnées** : nom complet et adresse email professionnelle (ex: *Sarah Mitchell, sarah.mitchell@powerprompt.eu*).
-* **Statut individuel** : badge d'accès vert (`Active`).
+> **Note :** Chaque Prompt appartient obligatoirement à une hiérarchie **Équipe > Espace de travail > Catégorie**. Tout déplacement de prompt entre espaces implique de désigner une catégorie de destination valide.
 
 ---
 
-## 4. Créer et paramétrer un nouvel espace de travail
+## 3. Créer ou modifier un espace de travail
 
-Pour provisionner un nouvel espace :
-1. Rendez-vous dans le menu **Organisation** puis cliquez sur l'onglet **Workspaces**.
-2. Cliquez sur le bouton bleu **`+ Create Workspace`**.
-3. Renseignez :
-   * **Nom de l'espace** : intitulé explicite, précédé le cas échéant d'un emoji ou indicateur linguistique (ex: `🤖 Support Technique (FR)`).
-   * **Description** : finalité et règles d'usage attendues.
-   * **Équipe de rattachement** : sélectionnez l'équipe parente dans le menu déroulant.
-4. Sélectionnez les membres initiaux habilités à y accéder.
-5. Enregistrez : l'espace devient immédiatement actif et visible pour les collaborateurs désignés.
+1. Ouvrez **Opérations > Organisation > Espaces de travail** et cliquez sur **Créer** (ou cliquez sur l'icône crayon sur une ligne existante).
+2. Renseignez :
+   * **Nom de l'espace :** Intitulé métier ou linguistique explicite (par exemple *Contrats Juridiques (FR)* ou *Support Client (EN)*).
+   * **Description :** Périmètre et règles d'usage de l'espace.
+   * **Équipe parente :** Équipe propriétaire qui fournit les clés IA et la politique de sécurité d'équipe par défaut.
+3. Sélectionnez les membres de l'équipe autorisés à accéder à l'espace.
+4. Cliquez sur **Enregistrer**.
+
+### Protection des rattachements d'annuaire
+Lorsqu'un collaborateur bénéficie d'un accès automatique à une équipe et à ses espaces actifs via le **Group Mapping** d'annuaire, son retrait manuel dans la modale d'édition est bloqué afin que l'annuaire d'entreprise reste l'unique source de vérité.
 
 ---
 
-## 5. Structuration interne et bonnes pratiques
+## 4. Recommandations de structuration
 
-Pour maintenir vos espaces de travail clairs et exploitables :
-* **Isolation linguistique ou métier** : utilisez des espaces distincts selon la langue de travail (ex: FR vs EN) ou selon les départements (Marketing, Support, Juridique).
-* **Catégorisation claire** : créez de 3 à 6 catégories maîtresses par espace pour classer les prompts par thématique.
-* **Discipline sur les tags** : veillez à respecter la règle de 4 tags maximum par prompt pour maintenir une recherche transversale efficace.
+* **Aligner sur les périmètres métier :** Découpez les espaces par service (RH, Finance, Juridique, Commercial, IT), par périmètre projet ou par langue de travail (`FR` et `EN`).
+* **Maintenir des catégories lisibles :** Définissez 3 à 6 catégories claires par espace pour faciliter la recherche des `/Prompts` dans **Power Chat** et l'extension navigateur.
+* **Exploiter le modèle de valeur :** Comme [Stratégie IA : Modèle de valeur](/fr/manager-guide/ai-strategy/) permet de régler un taux horaire et des gains de temps par espace de travail, séparer les fonctions métier dans des espaces dédiés améliore la précision du calcul de ROI.

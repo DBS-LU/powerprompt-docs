@@ -69,3 +69,11 @@ The **DLP & PII Rules** catalogue serves as the single source of truth for confi
 3. **Regex (`REGEX`)**: captures custom structured corporate identifiers (contract numbers, employee IDs, internal API keys). Every expression is compiled via **Google RE2** and automatically benchmarked against a 100 KB corpus (strict 50 ms maximum budget) to prevent any runtime slowdown.
 
 For each rule, administrators select the applicable policy levels (`Standard Policy`, `Strict Policy`, `Critical Policy`) and enforcement action (`Inherit from policy`, `Redact data`, or `Block request`) directly inside the DLP rule modal.
+
+---
+
+## 5. Related Operational Guides
+
+* **[AI Governance, Policies & DLP](/manager-guide/governance-and-policies/):** Day-to-day administration of Enterprise Policies, Tools governance, DLP rules, EU AI Act Registry, Security Audit Log, and GDPR retention/erasure.
+* **[Execution Center & HITL](/manager-guide/executions-and-approvals/):** Supervising Approval Inbox decisions, waterfall traces, and EU AI Act Art. 12 audit certificates.
+* **[Enterprise Identity, SSO & SCIM](/admin-guide/identity-and-sso/):** OIDC/SAML 2.0 federation, SCIM v2.0 atomic offboarding, Group Mapping, Enforce SSO, and Break-Glass resilience.

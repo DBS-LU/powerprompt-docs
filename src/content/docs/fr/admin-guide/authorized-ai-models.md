@@ -1,30 +1,39 @@
 ---
-title: "Gouvernance des modèles IA autorisés"
-description: "Définir la liste blanche des modèles d'intelligence artificielle approuvés au sein de l'entreprise."
+title: "Modèles IA autorisés"
+description: "Gérer la liste blanche des modèles IA autorisés, la synchronisation multi-fournisseurs du catalogue, le référentiel tarifaire EUR résilient et le suivi de santé dans Administration > Modèles IA."
 ---
 
-
-Pour garantir la conformité aux exigences réglementaires (**RGPD**, directive européenne **NIS2**, et **EU AI Act**), l'Administrateur définit la politique d'accès aux modèles de langage utilisables au sein de l'entreprise.
-
----
-
-## 1. Principe de la Liste Blanche (Allowlist)
-
-Dans Power Prompt, les utilisateurs et les managers ne peuvent sélectionner que des modèles préalablement validés et activés par l'administrateur :
-
-* **Blocage du Shadow AI :** Aucun utilisateur ne peut connecter de modèle non homologué par la direction technique ou le RSSI.
-* **Sélection granulaire des fournisseurs :** L'administrateur peut autoriser un fournisseur spécifique (ex: Azure OpenAI hébergé en Europe de l'Ouest) tout en interdisant formellement les API directes US grand public.
-* **Support des modèles locaux souverains :** Possibilité de forcer l'usage exclusif de modèles open-weights auto-hébergés (vLLM, Ollama, TGI) pour les départements traitant des données critiques ou du secret d'affaires.
+La console **Administration > Modèles IA** pilote la liste blanche des modèles IA accessibles aux collaborateurs et gestionnaires sur la plateforme. Un utilisateur ne peut exécuter un modèle que s'il est simultanément **Autorisé** dans cette console et couvert par une clé API BYOK active de son organisation ou équipe (élimination du Shadow AI).
 
 ---
 
-## 2. Gérer la liste des modèles IA autorisés
+## 1. Routage des modèles au niveau des actifs
 
-1. Rendez-vous dans **Administration > Modèles IA & Fournisseurs**.
-2. La liste des modèles détectés s'affiche avec leur statut :
-   * **Approuvé (Whitelisted) :** Disponible immédiatement dans le menu déroulant de tous les espaces de travail.
-   * **Désactivé :** Totalement masqué et bloqué à l'exécution.
-3. Pour chaque modèle approuvé, l'administrateur peut paramétrer :
-   * **La fenêtre de contexte maximale (Context Window).**
-   * **Le plafond de jetons par requête (Max Output Tokens).**
-   * **L'interdiction de modèles non vérifiés** pour les environnements de production.
+Power Prompt sépare la gouvernance des modèles de la conception métier sur l'ensemble des éditeurs, bancs de test et passerelles fournisseurs :
+* **Trois modes de routage sur les actifs :** Prompts, Compétences et Agents pilotent le choix du modèle via **Agnostique** (par défaut), **Recommandé** ou **Verrouillé** (voir [Création & gestion des prompts](/fr/user-guide/creating-prompts/) et [Agents IA & mémoire personnelle](/fr/user-guide/agents/)).
+* **Remarque sur les clés prépayées OpenRouter :** OpenRouter réserve pendant la durée d'un appel le crédit correspondant à la fenêtre de sortie maximale du modèle ; prévoyez un solde adapté sur les clés prépayées lorsque vous autorisez des modèles à large fenêtre.
+
+---
+
+## 2. Les trois onglets de `Administration > Modèles IA`
+
+### 2.1 `Autorisés` (liste blanche d'entreprise)
+Recense chaque modèle utilisateur approuvé sur l'instance :
+* **Colonnes :** `Modèle`, `Fournisseur`, `Coût / 1M Entrée`, `Coût / 1M Sortie` (en `€ EUR`, ou badge `Dynamique` pour les méta-routeurs dynamiques), `Santé`, `Statut`, `Cycle de vie` (`Actif`, `Déprécié`, `Retiré`, `Archivé`) et `Actions` (activer/désactiver, éditer tarifs/niveau/repli, lancer une sonde de santé, supprimer).
+* **Barre d'outils :** Recherche, filtres (**Cycle de vie**, **Fournisseur**, **Statut**, **Santé**), **Exporter CSV** et **+ Ajouter un modèle local** (pour déclarer des modèles auto-hébergés `Ollama`, `vLLM`, `LiteLLM` ou passerelles privées).
+* **Tarification EUR résiliente et protection des tarifs manuels :** Les API directes de certains fournisseurs n'exposent pas de grille tarifaire. Power Prompt maintient un référentiel tarifaire local PostgreSQL mis à jour lors des synchronisations afin de garantir une imputation FinOps exacte en `€ EUR`, y compris en déploiement On-Premise isolé. Tout tarif modifié manuellement par un Administrateur plateforme est protégé et n'est jamais écrasé par les synchronisations ultérieures.
+
+### 2.2 `Catalogue` (découverte multi-fournisseurs)
+Centralise la découverte depuis **OpenRouter** (sur l'ensemble des modalités : `text`, `embeddings`, `image`, `video`, `transcription`, `speech`, `decisions`, `rerank`) et les passerelles directes (**OpenAI**, **Anthropic**, **Google**, **Mistral**) :
+* Les modèles découverts et l'état de synchronisation par passerelle (`Synchronisé`, `Jamais synchronisé`, `Erreur`, `Aucune clé`) sont persistés en PostgreSQL.
+* Cliquez sur **Synchroniser le catalogue** ou **Synchroniser les prix** pour actualiser toutes les passerelles en parallèle (également rafraîchi automatiquement toutes les 12 heures).
+* Si une passerelle affiche `Aucune clé`, utilisez le lien direct vers **Administration > Configuration > Clés API système** pour enregistrer la clé de découverte.
+* Sélectionnez un ou plusieurs modèles découverts pour les importer directement dans la liste blanche **Autorisés** avec leurs tarifs EUR associés.
+
+### 2.3 `Santé & incidents` (monitoring et bascule à deux niveaux)
+Suit la disponibilité en temps réel et pilote la bascule automatique dans le strict périmètre des **Modèles utilisateurs** :
+* **Santé temps réel et incidents :** Suivi de disponibilité, compteur d'échecs consécutifs, historique des incidents et alertes configurables. Les sondes prennent en charge les modèles cloud comme les passerelles locales auto-hébergées.
+* **Bascule automatique (Failover) à deux niveaux :**
+  1. **Niveau 1 (Modèle de repli désigné) :** Configuré par modèle dans la fenêtre d'édition. Validé contre les auto-références, cibles inactives/retirées/archivées, boucles (profondeur 5) et mélanges de portée (un modèle utilisateur ne peut basculer que vers un autre **Modèle utilisateur autorisé** actif).
+  2. **Niveau 2 (Bascule par niveau de capacité) :** Si aucun modèle de repli niveau 1 n'est disponible, Power Prompt bascule automatiquement vers un modèle utilisateur autorisé sain du même **Niveau de capacité** (`High Reasoning`, `Standard` ou `Fast Ingestion`), en privilégiant une tarification prévisible et le coût le plus bas parmi les modèles couverts par les clés actives de l'organisation ou de l'équipe.
+* **Transitions propres de cycle de vie :** Passer un modèle en `Retiré` ou `Archivé` (ou le supprimer) nettoie automatiquement les références de repli entrantes et empêche toute exécution sur un modèle archivé.

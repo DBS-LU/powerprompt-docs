@@ -1,137 +1,83 @@
 ---
-title: "Vue d'ensemble de l'architecture système"
-description: "Architecture globale des composants de Power Prompt, principes de découplage, modèle multi-tenant et garanties de sécurité."
+title: "Architecture système générale"
+description: "Vue d'ensemble des composants de Power Prompt, de l'isolation multi-tenant, du traitement documentaire en mémoire vive, des pipelines de gouvernance et des modes de déploiement."
 ---
 
-
-Ce document présente l'architecture globale de la plateforme Power Prompt, ses principes de découplage technologique, son modèle de sécurité multi-tenant et ses capacités d'intégration en entreprise.
-
----
-
-## 1. Principes d'architecture & Pile technologique
-
-Power Prompt repose sur une architecture moderne modulaire à haute performance, conçue pour répondre aux exigences de souveraineté des données, de résilience et de scalabilité.
-
-### Backend applicatif & Moteur d'exécution
-
-- **Moteur d'API :** Framework Node.js à très haute performance et faible latence, assurant le traitement asynchrone des flux de prompts et la validation stricte des schémas de requêtes.
-- **Langage :** TypeScript strict avec typage de bout en bout.
-- **Base de données relationnelle :** PostgreSQL (version 17 ou ultérieure), garantissant l'intégrité transactionnelle ACID et le partitionnement logique des données.
-- **Gestion des sessions & Authentification :** Jetons cryptographiques d'accès à courte durée, complétés par l'authentification multi-facteurs (MFA TOTP) et l'intégration SSO d'entreprise (OAuth 2.0 / SAML).
-- **Passerelles de modèles IA :** Abstraction multi-fournisseurs permettant de connecter des API cloud sécurisées hébergées en Europe (Azure OpenAI, Anthropic) ou des serveurs d'inférence souverains auto-hébergés (vLLM, Ollama, TGI).
-
-### Interface utilisateur (Tableau de bord Web)
-
-- **Architecture :** Application web monopage (SPA) optimisée, distribuée sous forme statique pour une vitesse de chargement instantanée.
-- **Sécurité de navigation :** Isolation complète des contextes et respect rigoureux des politiques de sécurité du contenu (CSP).
+Ce document présente l'architecture générale de Power Prompt, ses composants d'exécution modulaires, ses garanties d'isolation multi-tenant et ses modèles de déploiement.
 
 ---
 
-## 2. Flux de données & Diagramme conceptuel
+## 1. Socle technologique
 
-Le schéma ci-dessous illustre le cheminement sécurisé d'une interaction utilisateur, depuis les interfaces clientes jusqu'aux modèles d'intelligence artificielle :
+Power Prompt sépare l'interface utilisateur, le moteur API/gouvernance et la persistance relationnelle et vectorielle en couches distinctes prêtes pour la conteneurisation :
+
+| Couche | Technologie | Rôle |
+|---|---|---|
+| **Application Web (Frontend)** | **Next.js 16** (export statique), **React 19**, TypeScript | Interface web statique pré-compilée servie derrière Nginx avec en-têtes stricts de sécurité (CSP, HSTS) et zéro exposition de rendu serveur au runtime. |
+| **Moteur API & exécution (Backend)** | **Node.js 24 LTS**, **Fastify 5**, TypeScript | API REST, passerelle multi-LLM, contrôle des politiques de sécurité et DLP/PII, moteur d'agents, moteur de processus BPMN 2.0, moteur de connecteurs OAuth 2.0/2.1 et journal d'audit immuable. |
+| **Base de données & recherche vectorielle** | **PostgreSQL 17** avec **pgvector** | Stockage relationnel ACID, isolation logique par organisation, recherche hybride RAG (similarité vectorielle + recherche plein texte), coffre chiffré des livrables et partitions d'audit en ajout seul. |
+| **Extraction documentaire** | Moteur intégré en mémoire vive (**Anydoc**) | Extrait le texte et les tableaux des fichiers PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), HTML, CSV et Markdown strictement en RAM, sans écriture temporaire sur disque et sans stockage objet externe (aucun serveur S3/MinIO requis). |
+| **Bac à sable de calcul isolé** | Environnement d'exécution éphémère isolé | Exécute les calculs financiers et statistiques déterministes sans accès réseau, sans accès disque et sans mémoire partagée, avec plafonds stricts mémoire (`64 Mo`) et CPU (`1 000 ms`). |
+| **Clients intégrés** | Extension navigateur (MV3) & complément Microsoft 365 | Accès direct aux prompts et actifs autorisés depuis les principaux navigateurs ainsi que Word, Excel, PowerPoint et Outlook. |
+
+---
+
+## 2. Flux de données conceptuel
+
+Chaque requête interactive, boucle d'agent, étape BPMN ou appel API externe traverse la même chaîne d'authentification, de contrôle d'accès, de gouvernance et d'audit :
 
 ```mermaid
 graph TD
-    ClientWeb["Interface Web Utilisateur"]
-    ClientExt["Extension de Navigateur"]
+    ClientWeb["Interface Web (SPA statique)"]
+    ClientExt["Extension navigateur & complément M365"]
+    ClientAPI["Intégrations externes (API REST / Déclencheurs)"]
 
-    Gateway["Passerelle API & Contrôle d'accès"]
+    Proxy["Reverse Proxy durci (TLS 1.3 / CSP / HSTS)"]
+    API["API & Contrôle d'accès (JWT / SSO / RBAC / Rate Limit)"]
+    Policy["Passerelle de gouvernance & contrôle DLP/PII"]
+    Runtime["Moteur d'exécution (Chat, Compétences, Agents, BPMN 2.0)"]
+    Anydoc["Extraction documentaire en mémoire vive (RAM uniquement)"]
 
-    AuthModule["Module d'authentification & MFA"]
-    RBACModule["Moteur d'autorisations (RBAC)"]
-    PromptEngine["Moteur d'exécution de Prompts"]
+    DB[("PostgreSQL 17 + pgvector (Actifs, RAG, Coffre chiffré, Journal d'audit)")]
+    LLM["Passerelles IA autorisées (Cloud UE / Ollama & vLLM locaux)"]
+    Connectors["Connecteurs externes (OAuth 2.0/2.1 M365, Google Drive, MCP, Webhooks)"]
 
-    DB[("Base de données relationnelle sécurisée")]
-    Storage["Stockage d'objets chiffré"]
-    AIProviders["Fournisseurs de modèles IA (Cloud / On-Premise)"]
-
-    ClientWeb --> Gateway
-    ClientExt --> Gateway
-
-    Gateway --> AuthModule
-    Gateway --> RBACModule
-    RBACModule --> PromptEngine
-
-    PromptEngine --> DB
-    PromptEngine --> Storage
-    PromptEngine --> AIProviders
+    ClientWeb --> Proxy
+    ClientExt --> Proxy
+    ClientAPI --> Proxy
+    Proxy --> API
+    API --> Policy
+    Policy --> Runtime
+    Runtime --> Anydoc
+    Runtime <--> DB
+    Runtime --> LLM
+    Runtime --> Connectors
 ```
 
-### Cycle d'exécution d'un prompt
+### Garanties de la chaîne d'exécution
 
-1. **Transmission sécurisée :** Le client (interface web ou extension de navigateur) transmet les variables dynamiques avec l'identifiant du prompt via un canal chiffré HTTPS.
-2. **Contrôle d'accès :** La passerelle valide l'identité de l'utilisateur, vérifie son appartenance à l'équipe et s'assure qu'il détient les permissions requises sur l'espace de travail cible.
-3. **Interpolation & Préparation :** Le moteur récupère la version approuvée du modèle de prompt, substitue les variables et applique les règles de formatage.
-4. **Appel au modèle IA :** La requête est transmise au fournisseur de modèle homologué par l'administrateur, garantissant qu'aucune donnée n'est envoyée vers des modèles non autorisés.
-5. **Consignation & Traçabilité :** Le volume de jetons consommés et les métadonnées d'exécution sont enregistrés dans le journal d'audit interne pour le suivi budgétaire.
-6. **Restitution :** Le contenu généré est renvoyé en flux continu ou sous forme de structure JSON sécurisée au client.
-
----
-
-## 3. Garanties de sécurité applicative
-
-### Chiffrement des données
-
-* **Données en transit :** Toutes les communications sont obligatoirement chiffrées selon le protocole TLS 1.3.
-* **Données au repos :** Les clés d'API externes, les secrets d'intégration et les données sensibles sont chiffrés en base de données à l'aide d'un algorithme symétrique AES-256-GCM avec gestion de clés indépendantes.
-
-### Protection contre les abus (Rate Limiting)
-
-Une limitation de débit adaptative protège l'ensemble des points d'entrée de la plateforme contre les attaques par déni de service (DDoS) et les tentatives de force brute sur les formulaires d'authentification.
-
-### Politique de sécurité du contenu (CSP)
-
-L'application web applique des en-têtes CSP restrictifs interdisant tout chargement de scripts externes non homologués et protégeant les utilisateurs contre les attaques XSS et l'injection de code.
+1. **Inspection avant envoi :** les invites entrantes, extraits de pièces jointes et passages RAG sont évalués au regard de la politique de sécurité effective de l'organisation (combinant la politique par défaut et les politiques d'équipe selon le principe de la règle la plus restrictive) puis inspectés par le moteur DLP/PII avant toute transmission vers un modèle IA.
+2. **Quarantaine des contenus externes :** les données extraites de documents importés, de bases de connaissances ou de connecteurs externes sont isolées dans des balises dédiées afin de limiter les risques d'injection de prompt indirecte.
+3. **Points de contrôle humain (HITL) :** les opérations sensibles d'outils externes ou les tâches humaines BPMN suspendent l'exécution, sauvegardent l'état et attendent une validation humaine explicite avant de reprendre.
+4. **Chiffrement des livrables générés :** les fichiers produits par les outils natifs (Word, Excel, PowerPoint, graphiques, jusqu'à `25 Mo`) sont chiffrés en `AES-256-GCM` par organisation dans PostgreSQL et délivrés uniquement aux utilisateurs autorisés.
+5. **Audit immuable et comptabilité FinOps :** les traces d'exécution, empreintes de politiques, modèles résolus, volumes de tokens et coûts en euros sont consignés dans le journal d'exécution en ajout seul, en complément du journal d'audit de sécurité chaîné et signé cryptographiquement.
 
 ---
 
-## 4. Modèle Multi-Tenant & Cloisonnement des données
+## 3. Modèle d'isolation multi-tenant
 
-Power Prompt met en œuvre un modèle d'isolation multi-locataire déterministe garantissant une étanchéité absolue entre organisations clientes.
+Power Prompt repose sur un cloisonnement logique strict entre organisations :
 
-### 4.1 Invariant d'isolation : 1 Compte = 1 Organisation
-
-Pour éliminer tout risque de fuite de données entre locataires ou de confusion de privilèges :
-* Chaque compte utilisateur est rattaché de manière exclusive à une seule organisation d'entreprise.
-* Cette règle d'étanchéité est garantie au niveau transactionnel de la base de données, rendant structurellement impossible le partage accidentel d'un compte entre deux entités clientes distinctes.
-
-### 4.2 Hiérarchie structurelle des accès
-
-L'organisation des accès repose sur une structure à trois niveaux :
-
-```mermaid
-graph TD
-    Org["Organisation (Entité cliente racine & Facturation)"]
-    TeamA["Équipe A (Direction métier)"]
-    TeamB["Équipe B (Direction métier)"]
-    W1["Espace de travail 1 (Bibliothèques & Prompts)"]
-    W2["Espace de travail 2 (Bibliothèques & Prompts)"]
-    W3["Espace de travail 3 (Bibliothèques & Prompts)"]
-
-    Org --> TeamA
-    Org --> TeamB
-    TeamA --> W1
-    TeamA --> W2
-    TeamB --> W3
-```
-
-1. **Organisation :** Périmètre institutionnel et contractuel de l'entreprise cliente.
-2. **Équipe :** Département métier ou pôle d'activité (ex: Marketing, Juridique, Support).
-3. **Espace de travail :** Espace opérationnel de collaboration contenant les bibliothèques de prompts, les configurations de modèles IA et les processus associés.
-
-### 4.3 Révocation instantanée et déprovisionnement
-
-Lorsqu'un collaborateur quitte l'entreprise ou change de fonction, sa suppression au niveau de l'organisation déclenche une transaction atomique :
-* Tous ses droits d'accès aux équipes et espaces de travail sont révoqués instantanément.
-* Tous les jetons de session actifs émis pour ce compte sont immédiatement invalidés.
-* Ses clés d'API personnelles sont désactivées en temps réel.
+* **Invariant `1 Compte = 1 Organisation` :** chaque compte utilisateur actif appartient à une unique organisation, supprimant toute ambiguïté d'attribution de droits inter-organisations.
+* **Chiffrement dérivé par organisation :** les secrets d'organisation (clés API fournisseurs IA, secrets MFA, jetons OAuth 2.0/2.1 et livrables générés) sont chiffrés en `AES-256-GCM` avec des clés dérivées via `HKDF-SHA256` par organisation (et par contexte utilisateur/connecteur pour les jetons OAuth délégués).
+* **Cloisonnement hiérarchique :** l'accès aux espaces de travail, aux actifs, aux budgets et aux clés API suit strictement la hiérarchie `Organisation -> Équipe -> Espace de travail`, vérifiée côté serveur sur chaque requête.
+* **Étanchéité OAuth délégué :** les jetons OAuth personnels sont liés à l'utilisateur initiateur et systématiquement refusés (`HTTP 403`) sur les exécutions autonomes en arrière-plan (déclencheurs planifiés ou appels API externes) afin de prévenir toute délégation non autorisée.
 
 ---
 
-## 5. Modes de déploiement en entreprise
+## 4. Modes de déploiement
 
-Power Prompt s'adapte aux contraintes d'infrastructure de chaque organisation :
+Power Prompt propose deux topologies de production reposant sur le même code et les mêmes garanties de sécurité :
 
-* **Cloud SaaS infogéré :** Hébergé au sein de centres de données européens certifiés ISO 27001 et SOC 2, avec haute disponibilité et sauvegardes automatiques chiffrées.
-* **Déploiement On-Premise / Cloud Privé :** Possibilité de déployer la solution directement sur l'infrastructure souveraine de l'entreprise (serveurs physiques ou machines virtuelles Linux avec conteneurisation Docker). Pour ce scénario, reportez-vous au [Guide de déploiement On-Premise](/fr/installation/on-premise/).
+* **SaaS européen managé (`app.powerprompt.eu`) :** hébergé en centres de données européens avec réplication haute disponibilité PostgreSQL, sauvegardes chiffrées et segmentation réseau.
+* **On-Premise / Cloud privé auto-hébergé :** déployé dans le datacenter ou le cloud privé souverain du client via Docker Compose ou serveurs Linux, compatible avec un reverse proxy HTTPS interne, le SSO/SCIM d'entreprise et les passerelles d'inférence locales (**Ollama**, **vLLM**, **Azure OpenAI** privé). Consultez le [Guide de déploiement On-Premise](/fr/installation/on-premise/) pour la procédure complète.

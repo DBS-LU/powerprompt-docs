@@ -1,67 +1,65 @@
 ---
-title: "Embarquement Team & Enterprise"
-description: "Protocole de configuration en 6 étapes pour déployer Power Prompt au sein de votre organisation."
+title: "Embarquement Team et Enterprise"
+description: "Procédure de mise en service en sept étapes pour configurer une nouvelle organisation Team ou Enterprise dans Power Prompt."
 ---
 
-L’embarquement initial d'une organisation ou d'une équipe permet au responsable de poser les fondations d'un environnement collaboratif gouverné : inviter les collaborateurs, créer les espaces de travail, configurer les clés d'accès aux modèles d'IA et attribuer les droits d'accès.
+La mise en service d'une organisation **Team** ou **Enterprise** permet de poser la structure d'équipes, les clés fournisseurs d'IA, les règles de gouvernance et les accès avant l'ouverture de la plateforme aux collaborateurs.
 
 ---
 
-## Les 6 étapes d'initialisation
+## Dotation initiale automatique
 
-### Étape 1 : Inviter les premiers membres
+Lors de la création d'une nouvelle organisation, Power Prompt met automatiquement en place :
+* Trois politiques de sécurité de base dans **Opérations > Gouvernance > Politiques de sécurité** (*Corporate Standard*, *Strict GDPR* et *Critical Zero-Trust*), avec une politique par défaut assignée à l'organisation.
+* Sept capacités natives gouvernées dans **Opérations > Gouvernance > Outils** (recherche web, lecture de documents, génération Word/Excel/PowerPoint, rendu de graphiques et bac à sable de calcul isolé).
+* Une structure d'espace de travail initiale prête à accueillir vos équipes et vos catégories.
 
-Après la souscription d'un abonnement Team ou Enterprise, le responsable désigné reçoit une invitation lui permettant d'activer son organisation et d'accéder à la plateforme.
+> [!NOTE]
+> Power Prompt fonctionne exclusivement selon un modèle **BYOK (*Bring Your Own Key*)**. Aucune clé d'API de fournisseur IA tiers n'est pré-configurée pour vos exécutions. L'ajout d'au moins une clé fournisseur à l'étape 3 est requis avant d'exécuter un prompt, une compétence, un agent ou une conversation.
 
-À cette étape, il peut configurer l'organisation en créant des équipes et inviter les premiers membres par email.
+---
 
-Chaque utilisateur reçoit un email d'invitation lui permettant d'activer son compte et de finaliser son profil.
+## Procédure de mise en service en 7 étapes
 
-### Étape 2 : Créer vos espaces de travail
+### Étape 1 : structurer les équipes et les espaces de travail
 
-Les espaces de travail constituent l'unité principale de collaboration de Power Prompt.
+1. Ouvrez **Opérations > Organisation > Équipes** et créez les équipes métier correspondant à vos directions ou centres de coût (par exemple : *Juridique*, *Finance*, *Commercial*, *IT*).
+2. Ouvrez **Opérations > Organisation > Espaces de travail** et créez un ou plusieurs espaces collaboratifs rattachés à chaque équipe.
+3. Définissez les catégories dans chaque espace de travail afin de classer les Prompts dès le démarrage.
 
-Créez un ou plusieurs espaces de travail selon votre organisation :
+### Étape 2 : configurer l'identité et inviter les utilisateurs
 
-* Marketing
-* Produit
-* Support Client
-* Ressources Humaines
-* IT & Innovation
-* Projets transverses
+Choisissez le mode d'intégration adapté à votre politique IT :
+* **Invitations directes (standard) :** dans **Opérations > Organisation > Utilisateurs**, cliquez sur **Créer** (ou utilisez l'import CSV) pour envoyer les invitations d'activation et attribuer les rôles (**Utilisateur**, **Gestionnaire d'équipe** ou **Gestionnaire d'organisation**).
+* **SSO d'entreprise et provisioning annuaire (formule Enterprise) :** coordonnez avec votre Administrateur plateforme la configuration **OIDC** ou **SAML 2.0**, le provisioning **JIT** ou **SCIM v2.0** et le **Group Mapping** dans **Administration > Configuration > Identité & SSO**. Validez un test de connexion et désignez un administrateur de secours (*Break-Glass*) équipé de la MFA avant d'activer l'obligation SSO.
 
-Chaque espace de travail dispose de ses propres membres et contenus.
+### Étape 3 : raccorder les fournisseurs de modèles IA (BYOK)
 
-### Étape 3 : Organiser les équipes et les accès
+1. Ouvrez **Opérations > Organisation > Clés API**.
+2. Ajoutez votre clé API pour un ou plusieurs fournisseurs autorisés (**OpenRouter**, **OpenAI**, **Anthropic**, **Google Gemini**, **Mistral**, ou une passerelle privée telle qu'**Azure OpenAI**, **Ollama** ou **vLLM** en déploiement On-Premise).
+3. Choisissez la portée de la clé (toute l'organisation ou une équipe dédiée ; une clé d'équipe est prioritaire sur la clé d'organisation pour les exécutions de cette équipe).
+4. Testez la connectivité et vérifiez que les modèles attendus sont disponibles dans **Outils > Power Chat**.
 
-Attribuez les rôles et permissions appropriés aux utilisateurs.
+### Étape 4 : vérifier les politiques de sécurité, le DLP/PII et les outils
 
-Selon votre niveau d'abonnement, vous pouvez créer plusieurs équipes pour la gestion des accès.
+1. Ouvrez **Opérations > Gouvernance > Politiques de sécurité**, contrôlez la politique par défaut de l'organisation et affectez si nécessaire des politiques plus strictes aux équipes sensibles. Lorsque plusieurs politiques s'appliquent simultanément, Power Prompt applique automatiquement la règle la plus restrictive critère par critère.
+2. Ouvrez **Opérations > Gouvernance > Règles DLP & PII** pour vérifier les cinq détecteurs natifs (*E-mail*, *Téléphone*, *IBAN*, *Carte bancaire*, *Numéro de sécurité sociale*) et ajouter vos dictionnaires ou expressions régulières internes.
+3. Ouvrez **Opérations > Gouvernance > Outils** pour vérifier les capacités natives activées et les opérations soumises à approbation humaine (HITL).
 
-### Étape 4 : Configurer les fournisseurs IA
+### Étape 5 : configurer les connecteurs externes (optionnel)
 
-Connectez les fournisseurs d'intelligence artificielle utilisés par votre organisation.
+Si vos équipes exploitent des sources documentaires ou des orchestrateurs externes :
+1. Déclarez le connecteur dans **Opérations > Organisation > Connecteurs** (par exemple : **Microsoft SharePoint & OneDrive**, **Microsoft Outlook & Calendrier**, **Google Drive**, **Notion**, **Atlassian**, **Miro**, **n8n** ou **Power Automate**).
+2. Ajustez les opérations autorisées et les règles d'approbation humaine dans **Opérations > Gouvernance > Outils**.
+3. Indiquez aux collaborateurs qu'ils peuvent associer leur compte OAuth individuel depuis **Espace personnel > Intégrations**.
 
-Power Prompt prend en charge plusieurs fournisseurs de modèles, notamment OpenAI, Anthropic, Google, Mistral et bien d'autres fournisseurs compatibles dans les installations on premise.
+### Étape 6 : paramétrer les quotas FinOps et les repères de valeur
 
-Configurez les clés API nécessaires et validez les connexions avant de mettre les espaces de travail à disposition des utilisateurs.
+1. Ouvrez **Opérations > Utilisation & coûts > Quotas & budgets** pour définir des plafonds mensuels en euros, en tokens ou en nombre d'exécutions par équipe ou par utilisateur, en mode **Alerte seule** ou **Blocage strict**.
+2. Ouvrez **Opérations > Stratégie IA > Modèle de valeur** pour adapter le coût horaire et les hypothèses de temps gagné aux références de votre organisation.
 
-### Étape 5 : Structurer vos contenus
+### Étape 7 : alimenter les premiers actifs et ouvrir l'accès
 
-Avant l'ouverture officielle aux équipes, définissez :
-
-* Les catégories de classement.
-* Les conventions de nommage.
-* Les bibliothèques de prompts et modèles de référence.
-* Les règles de gouvernance et de validation.
-
-Cette étape facilite la capitalisation et la réutilisation des connaissances IA au sein de l'organisation.
-
-### Étape 6 : Lancer l'adoption
-
-Une fois la configuration terminée :
-
-* Informez les utilisateurs de l'ouverture de la plateforme.
-* Partagez les premières bonnes pratiques.
-* Publiez les modèles de prompts de référence.
-* Encouragez les équipes à centraliser leurs connaissances dans Power Prompt.
+1. Importez vos prompts existants via CSV ou appuyez-vous sur l'onglet **Actifs > Prompts > Modèles** pour démarrer rapidement.
+2. Chargez vos documents de référence dans **Actifs > Connaissances** et vérifiez la qualité de recherche dans **Actifs > Connaissances > Laboratoire de test & requêtes**.
+3. Utilisez **Outils > Builder** pour structurer vos procédures internes en **Compétences**, assembler vos premiers **Agents** ou générer vos premiers **Processus** avant l'ouverture à l'ensemble des utilisateurs.

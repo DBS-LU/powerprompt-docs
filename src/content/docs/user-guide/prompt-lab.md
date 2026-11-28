@@ -1,99 +1,83 @@
 ---
-title: "Prompt Lab: Architect & Improver"
-description: "AI-assisted engineering workspace to design, structure, optimize, and format production-ready system prompts."
+title: "Builder: Prompt Architect, Prompt Improver, and Skill Architect"
+description: "Using Tools > Builder to design prompts, audit and refine existing prompts, and convert SOPs or SKILL.md files into governed Skills."
 ---
 
-The **Prompt Lab** is Power Prompt's dedicated AI engineering studio, accessible directly from the primary workspace navigation. Powered by platform-configured language models, it assists teams in architecting new system prompts from scratch and refining existing instructions for production workloads.
+**Tools > Builder** is the assisted engineering workspace for creating structured prompts, refining existing prompts, and formalising operational procedures into governed **Skills**.
 
-The Prompt Lab provides two specialized modes:
-1. **Prompt Architect**: a conversational design assistant to craft and structure prompts from business requirements, offering instant format targeting (Standard Markdown, Claude XML, GPT Markdown, JSON).
-2. **Prompt Improver**: an advanced optimisation engine to audit, clarify, and harden existing prompts against production failure modes.
-
-![Prompt Lab Interface: Prompt Architect](/images/prompt-lab-interface.jpg)
+All three tabs of **Builder** run on the platform's managed system models under organisational security policies and daily feature quotas, so users can work in **Builder** even before configuring team-level execution API keys.
 
 ---
 
-## 1. Prompt Architect (Design and Generation)
+## 1. Builder Navigation
 
-The **Prompt Architect** mode bridges the gap between raw business intent and fully structured, production-ready system instructions.
+Open **Tools > Builder** to access three tabs sharing a consistent two-card workspace (configuration and input on the left, generated result and save actions on the right):
 
-### Workspace Layout
-
-The interface is organized into two synchronized panels:
-* **Left Panel (Chat Architecte de Prompts)**: conversational steering panel with model targeting and iterative dialogue controls.
-* **Right Panel (Prompt Généré)**: real-time code preview, multi-format switching tabs, and direct library export actions.
-
----
-
-### AI Configuration Controls
-
-Before or during your session with the Architect, three primary dropdown parameters guide prompt generation:
-
-| Parameter | Options | Operational Function |
+| Tab | Primary Purpose | Resulting Asset |
 |---|---|---|
-| **Type de prompt** (Prompt Type) | Standard / TOUT, Role & Persona, Procedural Workflow, Structured Extraction... | Determines the structural skeleton and operational persona. |
-| **Target AI Model** (`Modèle IA cible`) | Tous / Générique, Claude (Anthropic), GPT (OpenAI), Mistral / Llama... | Adapts prompt heuristics and formatting conventions to target LLM tokenizers. |
-| **Tonalité** (Tone) | Neutre, Professionnel, Pédagogique, Technique, Direct / Concis... | Calibrates stylistic register and verbosity. |
+| **Prompt Architect** | Generate a structured prompt (or an Agent system prompt) from natural-language requirements. | Draft `1.0` Prompt in **Assets > Prompts** (or Draft `1.0` Agent in **Assets > Agents** when the **Agent (System Prompt)** type is selected). |
+| **Prompt Improver** | Audit, clarify, and strengthen an existing prompt with a side-by-side visual diff. | Draft `1.0` Prompt in **Assets > Prompts** or copied text. |
+| **Skill Architect** | Turn a business method, SOP document (`.docx`, `.pdf`, `.txt`), or open-standard `SKILL.md` file into a structured governed Skill. | Draft `1.0` Skill in **Assets > Skills** with method instructions and optional I/O fields pre-filled. |
 
 ---
 
-### Iterative Conversational Workflow
+## 2. Prompt Architect
 
-The central dialogue box (*"Demandez le prompt que vous souhaitez ou dites-moi comment réviser la version actuelle..."*) supports iterative, multi-turn refinement:
+Use **Tools > Builder > Prompt Architect** when starting from a business requirement rather than an existing prompt.
 
-1. **State your objective**: describe your requirements in natural language (e.g., *"I need a production system prompt for a financial analyst extracting risk disclosures from quarterly reports"*).
-2. **Select output language**: pick your preferred output language (e.g., *English*, *Français*) using the lower-left selector.
-3. **Generate**: click the **Générer** button or press keyboard shortcut `Ctrl+Enter`. The character meter monitors input size (up to 5,000 characters per turn).
-4. **Iterate and revise**: refine the prompt progressively without starting over (e.g., *"Add strict negative constraints against unverified assumptions"*, or *"Force key metrics into bullet points"*). The Architect updates the right-hand output accordingly.
+### Configuration (Left Card)
+1. **Prompt Type:** Select the intended objective (including **Standard / All** for general prompts, or **Agent (System Prompt)** when designing the persona and behavioural instructions of an AI Agent).
+2. **Target Model:** Choose the target model family for structural formatting hints.
+3. **Tone:** Select the communication register expected in the output.
+4. **Requirement input:** Describe your task, context, expected deliverables, and constraints (up to `5,000` characters).
+5. **Output language:** Defaults to your active interface language and can be switched before generating.
+6. Click **Generate**.
 
----
-
-### Multi-Format Target Tabs (Right Panel)
-
-The **Prompt Généré** panel provides one-click format conversion adapted to modern LLM production stacks:
-
-* **Markdown Standard**: clean, human-readable layout featuring hierarchical headers, lists, and code blocks. Ideal for universal usage and cross-team review.
-* **Claude (Balises XML)**: strict XML tag encapsulation recommended by Anthropic (e.g., `<context>`, `<instructions>`, `<rules>`, `<examples>`, `<output_format>`). Minimizes prompt injection risks and ensures high guideline compliance.
-* **Markdown GPT**: tailored formatting optimized for OpenAI GPT system instructions and parsing rules.
-* **JSON**: structured JSON schema output, ideal for headless backend pipelines, API integration, and automated agents.
+### Reviewing and Saving (Right Card)
+* Switch between four output formats: **Markdown Standard**, **Claude (XML Tags)**, **Markdown GPT**, and **JSON**.
+* Click **Copy** to place the generated prompt in your clipboard.
+* Click **+ Add to My Prompts** to save it as a `1.0` draft (you must select a destination **Workspace** and **Category**).
+* When **Prompt Type** is set to **Agent (System Prompt)**, the save button automatically switches to **+ Create Agent**, creating a private `1.0` draft Agent with its system instructions pre-populated and opening the Agent editor.
 
 ---
 
-### Export Actions and Library Bridge
+## 3. Prompt Improver
 
-Two quick-action buttons at the bottom of the right panel streamline downstream delivery:
-* **Copier** (Copy): copies the complete formatted prompt to your clipboard.
-* **+ Ajouter à Mes Prompts** (Add to My Prompts): immediately creates a new record in your personal **Mes prompts** workspace, pre-populated with the generated content. From there, you can:
-  * Assign categories and up to 4 tags.
-  * Configure dynamic `{{variables}}`.
-  * Run side-by-side benchmark evaluations.
-  * Publish the prompt for team-wide sharing.
+Use **Tools > Builder > Prompt Improver** to refine an existing prompt without rebuilding it from scratch.
 
----
-
-## 2. Prompt Improver (Auditing and Hardening)
-
-The second mode, **Prompt Improver**, is dedicated to reviewing existing prompts to enhance reliability and reduce token overhead.
-
-### Key Optimization Pillars
-
-The Improver evaluates your instructions against core prompt engineering standards:
-1. **Token efficiency**: strips conversational fluff, passive voice, and redundant clauses to decrease latency and token spend.
-2. **Determinism and negative guardrails**: replaces ambiguous advice with mandatory rules and explicit boundary constraints.
-3. **Variable auto-detection**: locates hardcoded values (dates, tenant names, product codes) and suggests reusable `{{variable}}` slots.
-4. **Edge-case handling**: introduces fallback procedures when user inputs are corrupted, incomplete, or out of scope.
-
-### Side-by-Side Review
-
-Prompt Improver provides a visual diff highlighting proposed alterations. Users review each modification before applying changes or saving a new version draft.
+1. Select an active improvement profile configured by your Platform Administrator.
+2. Paste your existing prompt in the left panel (up to the configured input size ceiling, `50,000` characters by default).
+3. Click the optimisation action to analyse and rewrite the prompt while preserving dynamic `{{variables}}` and security constraints.
+4. On the right panel, switch between **Improved Prompt** and **Visual Diff** to inspect every addition and deletion before deciding what to keep.
+5. Click **Copy** or **+ Add to My Prompts** (selecting the target workspace and category).
 
 ---
 
-## 3. Workflow Decision Matrix
+## 4. Skill Architect (Converting Procedures and `SKILL.md` Files)
 
-| Starting Situation | Recommended Tool | Core Action |
-|---|---|---|
-| Unstructured idea or new business requirement | **Prompt Architect** | Describe the intent, select format, and export ready-to-run prompt. |
-| Working prompt that needs token reduction or hardening | **Prompt Improver** | Cut verbosity, enforce guardrails, and convert static terms to variables. |
-| In-progress drafting inside the primary editor | **Améliorer le prompt** (Editor) | Instant one-click AI improvement without leaving the page. |
-| Comparing multi-provider execution performance | **Test & Multi-Model Evaluation** | Run benchmark tests across OpenAI, Claude, and Gemini with real inputs. |
+Use **Tools > Builder > Skill Architect** to formalise a repeatable business method or import an existing Standard Operating Procedure (SOP) into a governed Power Prompt **Skill**.
+
+### Input and Document Attachment (Left Card)
+1. Select the desired **Tone**.
+2. Optionally click **Attach SOP** (accepted formats: `.docx`, `.pdf`, `.md`, `.txt`).
+   * Power Prompt extracts the document text strictly in memory with zero disk persistence and applies DLP inspection automatically.
+   * This works equally well for internal Word/PDF procedures and open-standard Markdown `SKILL.md` files.
+3. Add a brief instruction describing the expected workflow or decision criteria (up to `10,000` characters), verify the output language, and click **Generate**.
+
+### Generated Skill Review (Right Card)
+The generated result is presented in two editable sub-tabs:
+1. **Skill Method (SOP):** The structured Markdown operational method (objective, rules, step-by-step workflow, quality checks, and deliverable format). By default, generated Skills use freeform Markdown output without forcing rigid schemas.
+2. **Data & Deliverables (I/O):** Suggested structured input fields and optional output deliverables automatically deduced from the procedure.
+
+Click **Copy** or **+ Add to My Skills** to save the Skill as a `1.0` draft in **Assets > Skills**, where you can link Knowledge bases, governed Tools, and execution models before publishing.
+
+---
+
+## 5. Choosing the Right Builder Tab
+
+| Scenario | Recommended Tab |
+|---|---|
+| Starting a new prompt from a plain-language goal | **Prompt Architect** |
+| Drafting system instructions for a new Agent | **Prompt Architect** (with **Prompt Type = Agent (System Prompt)**) |
+| Cleaning up, structuring, or tightening an existing prompt | **Prompt Improver** |
+| Converting an internal Word/PDF SOP or a `SKILL.md` file into a reusable Skill | **Skill Architect** |

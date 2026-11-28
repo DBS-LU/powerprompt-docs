@@ -1,104 +1,76 @@
 ---
 title: "Organisation and Team Hierarchy"
-description: "Manage teams, supervise members, monitor team resources, and review activity logs from the Organisation menu."
+description: "Managing teams, members, workspaces, AI keys, and connectors from Operations > Organisation using unified tables and the side detail drawer."
 ---
 
-The **Organisation** menu, located under the **Insights** section of the navigation sidebar, serves as the operational command centre for Team Managers and organisation leads. It unifies the governance of human members, isolated workspaces, and AI inference configurations.
-
-![Organisation Console and Team Management](/images/organisation-teams-interface.jpg)
+**Operations > Organisation** is the central administration hub for Team Managers, Organisation Managers, and Platform Administrators. It consolidates team structures, user directories, collaborative workspaces, AI provider API keys, and external business connectors inside one unified interface.
 
 ---
 
-## 1. The Four Organisation Pillars
+## 1. Unified Navigation and Role Access
 
-The top navigation row presents four aggregate metric cards that double as fast navigation tabs:
+**Operations > Organisation** displays up to **six tabs** with live item counters. Visible tabs depend on your assigned role (see [Roles & Access Rights](/getting-started/roles/)):
 
-| Tab / Counter | Metric Shown | Operational Purpose |
+| Tab | Operational Purpose | Accessible Roles |
 |---|---|---|
-| **Teams** | Total teams created | Team roster, structural setup, and operational activity. |
-| **Users** | Total affiliated collaborators | User directory, account status, and role assignments. |
-| **Workspaces** | Configured isolated workspaces | Boundary perimeters for prompts, categories, and permissions. |
-| **API Keys** | Active inference API credentials | Governance of LLM model connections and team credentials. |
+| **Organisations** | Multi-tenant organisation overview, seat allocations, and ERP synchronisation. | Platform Administrator only |
+| **Teams** | Team creation, manager assignments, member rosters, and team resource overview. | Team Manager, Organisation Manager, Platform Administrator |
+| **Users** | Member directory, identity sources, bulk actions, invitations, and account lifecycle. | Team Manager, Organisation Manager, Platform Administrator |
+| **Workspaces** | Collaborative workspace provisioning, member assignments, and prompt categories. | Team Manager, Organisation Manager, Platform Administrator |
+| **API Keys** | Encrypted organisation and team AI provider keys (BYOK) with usage telemetry. | Team Manager, Organisation Manager, Platform Administrator |
+| **Connectors** | Technical registration of Microsoft 365, Google Drive, MCP, and Webhook connectors. | Organisation Manager, Platform Administrator |
+
+### Standardised Screen Layout
+Every tab in **Operations > Organisation** follows the same layout:
+* **Top toolbar:** Search input, contextual filter dropdowns (**Status**, **Team**, **Role**, **Provider**, **Scope**, or **Type**), and primary actions (**Create**, **Export**). Platform Administrators also see an organisation scope selector next to the search field.
+* **Full-width paginated table:** Single-line rows (10 rows per page by default, adjustable via the footer selector) with monochrome quick actions in the **Actions** column on the right.
+* **Right-hand Detail Drawer:** Clicking any row opens a structured side inspection drawer while keeping the left navigation sidebar fully visible and clickable. Creation and main edits use centered dialogs, and deleting shared entities requires typing `DELETE` in the confirmation dialog.
 
 ---
 
-## 2. Teams Overview
+## 2. Managing Teams (`Operations > Organisation > Teams`)
 
-When the **Teams** tab is active, the interface displays a two-column layout: the team directory on the left and the detailed operational card of the selected team on the right.
+The **Teams** tab lists all teams within your management scope. Team Managers see only their assigned teams; Organisation Managers see all teams in their organisation.
 
-### Left Panel: Teams Overview
+### Table Columns and Actions
+Each row displays **Name**, **Managers**, **Members**, **Workspaces**, **AI Keys**, **Created**, **Status**, and **Actions**:
+* **Inspect (eye icon):** Opens the Team Detail Drawer on the right.
+* **Invite Member:** Opens the member invitation dialog pre-scoped to this team. This button is automatically hidden if manual invitations are disabled by your organisation's identity settings (for example in SCIM-only mode).
+* **Edit (pencil icon):** Updates the team name, description, or assigned managers.
+* **Delete (trash icon):** Removes the team after typing `DELETE` to confirm.
 
-This panel lists all teams within your supervisory scope:
-* **`+ Create Team` Button**: provision a new team by specifying its title, designated manager, and operational mandate.
-* **Search Bar (`Search...`)**: filter teams dynamically by keyword.
-* **Team Cards**: summary blocks indicating:
-  * Team name (e.g., *Demo Team*).
-  * Operational status badge (e.g., green `Active` badge).
-  * Member headcount (e.g., *4 members*).
-  * Connected workspace count (e.g., *2 workspaces*).
-  * Key icon signaling active AI inference credentials.
-* **Pagination Controls**: standard navigation (`Previous`, page index, `Next`).
+### Team Detail Drawer
+Clicking a team row opens the right-hand drawer displaying:
+1. **Key resource indicators:** Active **Members**, **Workspaces**, **Active AI Providers**, and **Created Date**, along with the team description.
+2. **Active member list:** Lists every active member belonging to the team.
+3. **Footer actions:** **Edit** and **Delete**.
 
----
-
-## 3. Selected Team Detail View
-
-The right-hand panel provides full visibility into the active team's setup and activity.
-
-### Management Header
-
-* **Team Name & Status**: display header with live `Active` badge.
-* **Assigned Managers**: roster of authorized administrators (`Managers: Sarah Mitchell...`).
-* **`Edit Team` Button**: modify team properties, descriptions, or administrative settings.
-* **`Invite Member` Button**: launch the invitation drawer to add a user directly to this specific team.
+### Directory Mapping and RBAC Safeguards
+* **Directory-managed memberships:** Members assigned to a team automatically through corporate **Directory Group Mapping** (SSO / SCIM) display a lock icon and cannot be removed manually from the team. Update their group membership in your Identity Provider instead.
+* **Externally managed accounts:** Accounts synchronised via SCIM cannot have their status toggled locally inside Power Prompt.
+* **Anti-escalation boundary:** A Team Manager can manage standard members within their assigned teams only and cannot suspend or alter Organisation Managers, peer Team Managers, or Platform Administrators.
 
 ---
 
-### Team Resource KPIs
+## 3. Seat Allocation and Subscription Model
 
-Four summary cards highlight resource distribution for the selected team:
-1. **Members**: total collaborators assigned to the team.
-2. **Workspaces**: number of partitioned prompt workspaces available.
-3. **Active AI Providers**: count of operational AI connections (OpenAI, Anthropic, Google, private endpoints).
-4. **Date**: exact creation timestamp of the team within the platform.
+Power Prompt uses a per-seat B2B licensing model enforced consistently across invitations, SSO Just-in-Time (JIT) provisioning, SCIM v2.0, and account reactivations:
 
----
+| Plan | Container | Default Seat Capacity | Enterprise SSO / SCIM |
+|---|---|---|---|
+| **Power Prompt Pro** | Isolated individual container | `1` seat | Not included |
+| **Power Prompt Team** | Dedicated organisation | `20` seats (scalable via subscription) | Eligible |
+| **Power Prompt Enterprise (On-Premise)** | Dedicated customer instance | `20` seats (adjustable by Platform Administrator) | Eligible |
 
-### Team Overview Block (Structural Identity)
-
-This sub-panel summarizes core administrative parameters:
-* **Team Manager**: full name and corporate email address of the team lead.
-* **Team Description**: functional objective (e.g., *AI Innovation Team*).
-* **Created Date**: baseline creation timestamp.
-* **Status**: operational state (`Active`).
+* **Seat counting rule:** Only **Active** and **Pending** (invited) accounts consume a seat. **Suspended** accounts do not consume a seat, allowing immediate seat reallocation when a collaborator leaves.
+* **Quota enforcement:** If all allocated seats are occupied, new invitations, JIT logins, SCIM creations, and account reactivations are blocked cleanly until seats are freed or added.
+* **In-place upgrade (`Pro` to `Team`):** Upgrading a solo Pro subscription to a Team organisation preserves all existing prompts, skills, agents, knowledge bases, and processes in place while elevating the owner to Organisation Manager.
 
 ---
 
-### Recent Activity Block (Audit Trail & Access Tracking)
+## 4. Offboarding and Operational Continuity
 
-The **Recent Activity** stream delivers an audit trail of team-level security and access events:
-* **Event Type**: e.g., `LOGIN SUCCESS` upon verified authentication.
-* **Subject & Team Scope**: collaborator name and target team (e.g., *Alex Morgan • Demo Team*).
-* **Compliance Badge**: verification status (`SUCCESS`).
-* **Precise Timestamp**: exact date and minute (e.g., *26/09/2026 13:23*) ensuring transparent access monitoring.
-
----
-
-## 4. Inviting Collaborators and Managing Roles
-
-To onboard new members to a team:
-1. Click the blue **`Invite Member`** button in the team header (or switch to the **Users** tab).
-2. Enter the collaborator's corporate email address.
-3. Assign their initial privilege level:
-   * **Standard User**: accesses assigned team workspaces to draft, test, and execute prompts.
-   * **Team Manager**: oversees members, administers workspaces, and tracks aggregate team analytics.
-4. Dispatch the invite: the collaborator receives an onboarding email containing secure activation steps.
-
----
-
-## 5. Offboarding and Lifecycle Transitions
-
-During team restructurings, internal mobility, or staff departures:
-* **Account Deactivation**: revokes access credentials immediately without removing authored prompts or disrupting published version histories.
-* **Ownership Reassignment**: reassign workspace stewardship and critical prompts to a designated peer.
-* **Pre-Archiving Audit**: review the **Recent Activity** stream to confirm session closure before account retirement.
+When reorganising teams or offboarding collaborators:
+* **Suspend rather than delete first:** Suspending an account in [User Directory & Permissions](/manager-guide/users-management/) immediately invalidates active sessions, revokes personal OAuth connector tokens, pauses scheduled triggers owned by that user, and frees their licence seat without deleting authored team assets or execution history.
+* **Reassign stewardship:** Verify that every active team retains an active manager and that shared workspaces and scheduled processes have an assigned owner.
+* **GDPR erasure:** When permanent personal data erasure is required after offboarding, an Organisation Manager executes the certified erasure workflow in [AI Governance, Policies & DLP](/manager-guide/governance-and-policies/).

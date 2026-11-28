@@ -1,67 +1,65 @@
 ---
 title: "Team and Enterprise Onboarding"
-description: "6-step configuration protocol for deploying Power Prompt across your team or enterprise."
+description: "Step-by-step setup procedure to configure a new Team or Enterprise organisation in Power Prompt."
 ---
 
-Initial onboarding for a Team or Enterprise plan establishes the foundation of a governed collaborative environment: inviting collaborators, provisioning workspaces, configuring AI model provider connections, and assigning operational permissions.
+Setting up a **Team** or **Enterprise** organisation establishes the operational structure, AI provider credentials, governance baselines, and access rights required before opening the platform to users.
 
 ---
 
-## The 6-Step Onboarding Roadmap
+## Default Initial Provisioning
 
-### Step 1: Invite the First Members
+When a new organisation is provisioned, Power Prompt automatically creates:
+* Three baseline security policies in **Operations > Governance > Enterprise Policies** (*Corporate Standard*, *Strict GDPR*, and *Critical Zero-Trust*), with a default policy assigned to the organisation.
+* Seven built-in governed capabilities in **Operations > Governance > Tools** (web search, document reader, Word/Excel/PowerPoint generation, chart rendering, and isolated calculation sandbox).
+* An initial workspace structure ready to receive your teams and categories.
 
-Following the subscription to a Team or Enterprise plan, the designated lead receives an invitation allowing them to activate their organisation and access the platform.
+> [!NOTE]
+> Power Prompt operates strictly on a **Bring Your Own Key (BYOK)** basis. No third-party AI provider key is pre-configured for customer executions. Adding at least one provider API key in Step 3 is mandatory before running prompts, skills, agents, or chat sessions.
 
-At this stage, they can configure the organisation by creating teams and inviting the first members by email.
+---
 
-Each user receives an invitation email enabling them to activate their account and complete their profile.
+## 7-Step Setup Checklist
 
-### Step 2: Create Your Workspaces
+### Step 1: Structure Teams and Workspaces
 
-Workspaces represent the primary unit of collaboration in Power Prompt.
+1. Open **Operations > Organisation > Teams** and create functional teams aligned with your departments or cost centres (for example: *Legal*, *Finance*, *Sales*, *IT*).
+2. Open **Operations > Organisation > Workspaces** and create one or more collaborative workspaces under each team.
+3. Define workspace categories for organising Prompts cleanly from day one.
 
-Create one or more workspaces tailored to your organisation:
+### Step 2: Configure Identity and Invite Users
 
-* Marketing
-* Product
-* Customer Support
-* Human Resources
-* IT & Innovation
-* Cross-functional projects
+Choose the onboarding method that matches your IT policy:
+* **Direct invitations (standard):** In **Operations > Organisation > Users**, click **Create** (or import users via CSV) to send activation invitations and assign each user's role (**Standard User**, **Team Manager**, or **Organisation Manager**).
+* **Enterprise SSO and directory provisioning (Enterprise plan):** Coordinate with your Platform Administrator to configure **OIDC** or **SAML 2.0**, **Just-In-Time (JIT)** or **SCIM v2.0** provisioning, and **Group Mapping** in **Administration > System Setup > Identity & SSO**. Verify a test sign-in and designate a recovery administrator (*Break-Glass*) with MFA before enabling mandatory SSO enforcement.
 
-Each workspace has its own members and dedicated content.
+### Step 3: Connect AI Model Providers (BYOK)
 
-### Step 3: Organise Teams and Access Rights
+1. Open **Operations > Organisation > API Keys**.
+2. Add your API key for one or more authorised providers (**OpenRouter**, **OpenAI**, **Anthropic**, **Google Gemini**, **Mistral**, or a private gateway such as **Azure OpenAI**, **Ollama**, or **vLLM** in On-Premise deployments).
+3. Choose whether the key applies to the entire organisation or to a specific team (team keys override organisation keys for that team's executions).
+4. Validate connectivity and confirm that your users see the expected models in **Tools > Power Chat**.
 
-Assign appropriate roles and permissions to users.
+### Step 4: Review Security Policies, DLP & PII, and Tools Governance
 
-Depending on your subscription tier, you can create multiple teams for access management.
+1. Open **Operations > Governance > Enterprise Policies**, review the default organisation policy, and assign stricter policies to sensitive teams if needed. When multiple policies apply, Power Prompt automatically enforces the most restrictive rule per criterion.
+2. Open **Operations > Governance > DLP & PII Rules** to review the five built-in PII detectors (*Email*, *Phone*, *IBAN*, *Credit Card*, *SSN*) and add any organisation-specific keyword lists or regular expressions.
+3. Open **Operations > Governance > Tools** to review which native capabilities are active and which actions require Human-in-the-Loop (HITL) approval.
 
-### Step 4: Configure AI Providers
+### Step 5: Configure Optional External Connectors
 
-Connect the artificial intelligence providers used by your organisation.
+If your teams connect external data sources or automation tools:
+1. Register the connector in **Operations > Organisation > Connectors** (for example: **Microsoft SharePoint & OneDrive**, **Microsoft Outlook & Calendar**, **Google Drive**, **Notion**, **Atlassian**, **Miro**, **n8n**, or **Power Automate**).
+2. Review operation-level permissions and HITL requirements in **Operations > Governance > Tools**.
+3. Inform end users that they can link their individual OAuth accounts from **Personal Space > Integrations**.
 
-Power Prompt supports multiple model providers, including OpenAI, Anthropic, Google, Mistral, and many other compatible providers in on-premise deployments.
+### Step 6: Set FinOps Budgets and Value Benchmarks
 
-Configure the required API keys and validate connections before making workspaces available to users.
+1. Open **Operations > Usage & Costs > Quotas & Budgets** to define monthly EUR budgets, token ceilings, or execution caps per team or user, selecting either **Alert Only** or **Hard Block** enforcement.
+2. Open **Operations > AI Strategy > Value Model** to align the hourly rate and time-saving assumptions with your organisation's internal benchmarks.
 
-### Step 5: Structure Your Content
+### Step 7: Populate Initial Assets and Open Access
 
-Before officially opening the platform to teams, define:
-
-* Classification categories.
-* Naming conventions.
-* Prompt and reference template libraries.
-* Governance and validation rules.
-
-This step facilitates the capitalisation and reuse of AI knowledge across the organisation.
-
-### Step 6: Launch Adoption
-
-Once configuration is complete:
-
-* Inform users of the platform launch.
-* Share initial best practices.
-* Publish reference prompt templates.
-* Encourage teams to centralise their knowledge within Power Prompt.
+1. Import existing prompt collections via CSV or instantiate ready-to-use structures from **Assets > Prompts > Templates**.
+2. Upload key internal reference documents into **Assets > Knowledge** and verify retrieval quality in **Assets > Knowledge > Test & Query Lab**.
+3. Use **Tools > Builder** to convert internal procedures into governed **Skills**, assemble domain **Agents**, or generate initial **Processes** before onboarding all collaborators.

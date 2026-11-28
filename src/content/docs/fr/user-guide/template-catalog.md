@@ -1,55 +1,47 @@
 ---
-title: "Catalogue de modèles de prompts"
-description: "Explorer, instancier et adapter les 4 000 modèles de prompts prêts à l'emploi du catalogue Power Prompt."
+title: "Modèles de prompts et import"
+description: "Utiliser l'onglet Actifs > Prompts > Modèles pour consulter et instancier des modèles de prompts, et importer des prompts existants par CSV."
 ---
 
-Le **Catalogue de modèles de prompts** met à votre disposition un réservoir exhaustif de prompts professionnels prêts à l'emploi. Conçus selon les meilleures pratiques d'ingénierie de prompt, ces modèles prêts à l'emploi accélèrent l'adoption de l'IA générative dans tous les métiers de l'entreprise.
-
----
-
-## 1. Un vivier de 4 000 modèles de prompts d'entreprise
-
-La plateforme Power Prompt intègre nativement un catalogue de **4 000 modèles de prompts**, avec une parité linguistique intégrale :
-* **2 000 modèles de prompts en français**
-* **2 000 modèles de prompts en anglais**
-
-Ces modèles de prompts couvrent les cas d'usage majeurs des organisations :
-* **Ressources Humaines :** Fiches de poste, grilles d'évaluation, plans de développement des compétences, communications internes.
-* **Ventes & Négociation :** Qualification de prospects, préparation d'entretiens commerciaux, réponses aux objections, relances personnalisées.
-* **Marketing & Communication :** Rédaction d'articles, briefs de campagne, lignes éditoriales, synthèses concurrentielles.
-* **Service Client & Support :** Triage de tickets, qualification d'incidents, réponses types empathiques, résolutions guidées.
-* **Finance, Gestion & Juridique :** Analyse de ratios financiers, détection de clauses contractuelles sensibles, notes de cadrage budgétaire.
-* **Ingénierie & IT :** Revue de code sécurisé, documentation technique d'API, requêtes SQL, modélisation de processus métier.
+L'onglet **Modèles** accessible dans **Actifs > Prompts > Modèles** présente des modèles de prompts prêts à l'emploi sous forme de cartes, visuellement distincts du tableau des prompts opérationnels. Associé aux outils d'import CSV et à **Outils > Builder**, il permet à une entreprise de démarrer rapidement et de structurer sa bibliothèque sans partir de zéro.
 
 ---
 
-## 2. Explorer et rechercher dans le catalogue
+## 1. Parcourir l'onglet Modèles
 
-Pour consulter le vivier de modèles de prompts :
-1. Dans le menu de navigation principal à gauche, cliquez sur **Modèles**.
-2. Utilisez la barre de recherche textuelle pour cibler une thématique précise.
-3. Filtrez par catégories métiers pour affiner votre exploration.
-4. Cliquez sur la carte d'un modèle de prompt pour ouvrir sa fiche détaillée :
-   * Consignes d'ingénierie intégrées.
-   * Emplacements des variables dynamiques `{{...}}`.
-   * Objectifs et résultats types attendus.
+1. Ouvrez **Actifs > Prompts** dans la barre latérale gauche.
+2. Sélectionnez l'onglet **Modèles** en haut de la page.
+3. Utilisez la barre de recherche et les filtres (catégorie, tags) pour identifier un modèle adapté à votre besoin.
+4. Ouvrez une carte pour consulter son titre, sa description, ses instructions et les variables `{{...}}` qu'elle utilise.
+
+> **Note :** les entrées de l'onglet **Modèles** sont des références en lecture seule pour les utilisateurs et managers. Elles ne disposent ni d'historique de versions ni de commentaires ; le cycle de versionnement commence dès que vous créez une copie opérationnelle dans un espace de travail.
 
 ---
 
-## 3. Instancier un modèle de prompt dans votre espace de travail
+## 2. Instancier un modèle dans un espace de travail
 
-Les modèles de prompts du catalogue central constituent des structures de référence. Pour utiliser un modèle de prompt au quotidien et le personnaliser pour votre équipe :
+Pour adapter un modèle à votre activité quotidienne :
 
-1. Depuis la fiche détaillée du modèle de prompt, cliquez sur le bouton **Utiliser ce modèle**.
-2. Sélectionnez l'**espace de travail** (Workspace) de destination ainsi que la **catégorie** de classement.
-3. Power Prompt crée instantanément une copie autonome de ce prompt dans votre bibliothèque **Mes prompts**.
-4. Vous pouvez ensuite adapter librement les instructions, renseigner vos variables, ajuster le ton ou publier différentes révisions sans altérer le modèle de prompt d'origine du catalogue.
+1. Ouvrez la carte du modèle et cliquez sur **Utiliser ce modèle**.
+2. Choisissez l'**Espace de travail** et la **Catégorie** de destination.
+3. Power Prompt crée une copie indépendante en brouillon (`1.0`) dans **Actifs > Prompts**.
+4. Ajustez librement le texte, les variables, les tags (jusqu'à `4`) ou les modèles d'exécution, puis cliquez sur **Enregistrer** ou **Publier**.
+
+Les modifications apportées à votre prompt opérationnel n'affectent jamais le modèle source de l'onglet **Modèles**.
 
 ---
 
-## 4. Gouvernance et personnalisation : SaaS vs On-Premise
+## 3. Importer des prompts par fichier CSV
 
-Le mode de gestion du catalogue de modèles dépend de votre type de déploiement :
+Une organisation disposant déjà d'une bibliothèque existante peut l'intégrer rapidement grâce à l'outil d'import CSV :
 
-* **Version SaaS publique :** Le catalogue de 4 000 modèles de prompts est un référentiel global supervisé et enrichi en continu par les équipes Power Prompt. Tous les utilisateurs peuvent consulter ces modèles et les importer dans leurs espaces de travail. La modification directe du catalogue central n'y est pas ouverte.
-* **Déploiement On-Premise et Cloud privé :** Seuls les **Administrateurs de la plateforme** ont la possibilité de configurer, éditer, masquer ou enrichir le catalogue de modèles de prompts. Cela permet aux organisations déployant Power Prompt sur leur propre infrastructure d'intégrer leurs référentiels internes, chartes métiers et exigences de conformité spécifiques. Pour plus de détails sur cette configuration, consultez le [Guide Administrateur](/fr/admin-guide/platform-governance/).
+* **Résolution multilingue des tags :** les libellés de tags indiqués dans le fichier CSV sont reconnus automatiquement en français et en anglais d'après le référentiel de tags de la plateforme.
+* **Respect du plafond de 4 tags :** chaque ligne importée peut contenir au maximum **4 tags distincts** ; toute ligne dépassant cette limite est signalée lors de la validation.
+* **Classement direct :** les prompts importés sont rattachés à un **Espace de travail** et une **Catégorie** valides dès l'importation.
+
+---
+
+## 4. Administration de l'onglet Modèles
+
+* **Déploiement SaaS européen :** le catalogue de l'onglet **Modèles** est maintenu de manière centralisée ; les utilisateurs consultent les modèles et les instancient dans leurs espaces de travail.
+* **Déploiement On-Premise :** les **Administrateurs plateforme** peuvent créer, modifier, importer par CSV ou retirer des entrées dans l'onglet **Modèles** afin de mettre des prompts de référence internes à disposition des équipes.

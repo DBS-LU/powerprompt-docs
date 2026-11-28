@@ -1,68 +1,64 @@
 ---
-title: "Versioning and Prompt History"
-description: "Automatic version tracking, side-by-side visual diff comparison, release notes, and safe version rollback."
+title: "Versioning, Auto-Draft, and Visual Diff"
+description: "Unified two-digit versioning (1.0, 1.1, 2.0), direct editing with automatic drafts, visual version comparison, and automatic resolution across assets."
 ---
 
-Power Prompt ensures absolute traceability and robustness for enterprise prompt assets through automated, immutable version control. Every modification is recorded to protect prompt lifecycles.
-
-![Compare Versions Modal (Side-by-Side and Visual Diff)](/images/compare-versions-interface.jpg)
-
----
-
-## 1. Version Creation and Draft Management
-
-Power Prompt distinguishes work-in-progress drafting from official publication:
-
-* **Save (or `Ctrl+S`)**: saves your work as a private **Draft** (marked by an orange dot in the right-hand panel). This draft is strictly personal to you, does not increment the official version number, and does not affect team members using the prompt in production.
-* **Publish Version (`Publish Version`)**: formalises changes and automatically generates a new incremented version (`V1`, `V2`, `V3`). The prompt transitions to `• Published` (green badge) and becomes the official version accessible to team members. This action resets the comment thread for the new version: discussions from the prior version are automatically archived and remain consultable in the version-filtered history.
-
-Each published version preserves a complete snapshot of the prompt:
-* **Precise Timestamp**: exact date and time of publication.
-* **Author Attribution**: collaborator who published the revision.
-* **Release Notes**: brief explanation detailing what was altered or added (e.g., *"Examples added for more context"*).
-* **Complete Content**: prompt text, system instructions, dynamic variables, and associated execution models.
-* **Dedicated Comment Thread**: team feedback and review threads remain faithfully linked to that specific historical revision.
+Power Prompt applies a single, consistent versioning model across **Prompts**, **Skills**, **Agents**, **Knowledge** bases, and **Enterprise Policies**. Published versions are cryptographically immutable so that audit trails and execution certificates always reference the exact text that ran.
 
 ---
 
-## 2. Visual Version Comparator (Compare Versions)
+## 1. Two-Digit Semantic Numbering (`MAJOR.MINOR`)
 
-To inspect differences between two revisions before deployment or diagnose prompt regressions, Power Prompt embeds a dedicated comparison modal accessible in one click.
-
-### Opening the Comparator
-
-1. Open the target prompt in edit mode.
-2. In the right-hand sidebar, under the active version indicator (e.g., green `V2` badge), click the **`Compare versions`** button.
-3. The **Compare versions** modal opens at the centre of your screen.
+All governed assets use two-digit decimal version numbers (`1.0`, `1.1`, `1.2`, `2.0`):
+* **Initial draft and publication:** Every new asset starts as **Draft `1.0`** and publishes directly as **Published `1.0`** in one click (no intermediate publication modal).
+* **Minor update (`+0.1`, default):** Used for compatible refinements, wording improvements, or minor updates (for example, `1.0 -> 1.1`).
+* **Major version (`+1.0`):** Used for structural changes, updated input/output contracts, or new tool bindings (for example, `1.0 -> 2.0`, or `1.3 -> 2.0`).
 
 ---
 
-### The Two Inspection Modes
+## 2. Direct Editing and Automatic Draft (`Direct-Edit & Auto-Draft`)
 
-The modal provides two complementary viewing modes via top tabs:
+Power Prompt removes manual draft-unlock steps while protecting live production versions:
 
-* **Side-by-Side**: displays the current version in the left column and the selected historical version in the right column. Ideal for reading full instructions in parallel and verifying variable syntax `{{variable}}`.
-* **Visual Diff**: highlights additions in green, deletions in red or strikethrough, and line-by-line character shifts.
+1. **Direct editing:** Opening a published asset (such as `1.0 Published`) opens all fields directly for editing if your role grants write access. There is no separate "Create a new draft" button.
+2. **Automatic draft creation on Save:** When you modify a published version (`1.0`) and click **Save**, Power Prompt automatically creates a single working draft (`1.1 Draft`) without altering `1.0 Published`. Active users, Agents, and Processes continue executing `1.0 Published`.
+3. **Single active draft:** Each asset can have at most one working draft above its latest published version.
+4. **Discarding a working draft:** Clicking **Delete** while editing a `1.1` working draft deletes **only the draft** (after single-click confirmation) and restores `1.0 Published` directly into the editor.
+5. **Publishing updates:** Clicking **Publish** on a modified published asset or on a `1.1` draft opens the **Publish Version** modal:
+   * Choose **Minor update (+0.1)** or **Major version (+1.0)**.
+   * Enter mandatory **Release Notes *** describing what changed.
+   * Selecting **Major version (+1.0)** from a `1.1` draft renumbers and promotes the draft directly to **`2.0` Published** without leaving a phantom `1.1` version.
+
+| Current Asset State | **Save** Action | **Publish** Action | **Delete** Action |
+|---|---|---|---|
+| **New creation** | Creates **Draft `1.0`** | Creates and publishes **Published `1.0`** (1 click) | Hidden |
+| **Draft `1.0` (never published)** | Updates **Draft `1.0`** | Publishes **Published `1.0`** (1 click) | Deletes the entire asset |
+| **Published `1.0` (unmodified)** | Disabled | Disabled | Deletes or archives the asset (`DELETE` confirmation) |
+| **Published `1.0` (modified)** | Automatically creates **Draft `1.1`** | Opens **Publish Version** modal (`1.1` or `2.0`) | Deletes or archives the asset (`DELETE` confirmation) |
+| **Draft `1.1` (above Published `1.0`)** | Updates **Draft `1.1`** | Opens **Publish Version** modal (`1.1` or `2.0`) | Deletes **only Draft `1.1`** and reloads **Published `1.0`** |
 
 ---
 
-### Version Selector and Release Notes
+## 3. Comparing Versions (`Compare`)
 
-In the right column of the modal:
-* **Version Dropdown**: choose any prior milestone (`V1`, `V2`...). The version name displays in the header (e.g., `Version Name: Beta version`).
-* **Release Notes Panel**: presents the release notes attached to both versions, providing immediate visibility into historical context.
-* **Creation Timestamp**: displays the exact date the prior version was published (e.g., `15/08/2026`).
+Editors always load the latest active head (the working draft if one exists, otherwise the latest published version). To inspect earlier versions or review pending draft edits:
+
+1. Click **Compare** in the right-hand **Status** card (available whenever an asset has at least two active versions, such as `1.0` published + `1.1` draft, or `1.0` + `1.1` published).
+2. Switch between **Side-by-side** view and **Visual Diff** (highlighting additions and deletions).
+3. Review each version's release notes, author, and publication date.
+
+Depending on the asset type, the comparator shows:
+* **Prompts:** Prompt content and release notes.
+* **Skills:** Operational procedure (SOP) instructions and release notes.
+* **Agents:** Configuration summary (Skills, Knowledge, Models, Memory), role summary, and system instructions.
+* **Knowledge:** Document manifest (file names, sizes, chunk counts), notes/snippets, and description.
 
 ---
 
-## 3. Restoring an Earlier Version (Rollback)
+## 4. Automatic Resolution Across Assets (`Latest Published`)
 
-If recent edits degrade model output quality or introduce unwanted regressions:
+Dependencies between assets (**Agents** referencing **Skills** or **Knowledge** bases, **Processes** referencing **Agents** or **Skills**) always resolve dynamically to the **latest published version**:
 
-1. Inside the comparison modal, choose the healthy historical version in the right column.
-2. Click the blue **`Rollback to this version`** button (located in the bottom-right corner of the modal).
-3. Power Prompt immediately restores the prompt instructions, variables, and parameters of that historical version.
-
-### Immutable Audit Trail Principle
-
-Restoring an earlier version never deletes or overwrites existing history. Instead, Power Prompt creates a **new incremented version** whose content replicates the selected historical baseline. Full auditability and change provenance are preserved.
+* **Strict draft isolation:** A working draft (`1.1 Draft`) is never executed by a parent Agent, a BPMN Process, **Tools > Power Chat**, or external extensions. Drafts run exclusively inside their own editor test runner (or **Test & Query Lab** for Knowledge bases).
+* **Immediate propagation upon publication:** As soon as you publish a new version of a Skill or Knowledge base, subsequent executions of every Agent or Process that references it automatically use the new published version without requiring you to re-publish parent assets.
+* **Exact audit pinning at runtime:** Every execution records the exact resolved version number and cryptographic content hash in **Operations > Executions > Execution Ledger**.

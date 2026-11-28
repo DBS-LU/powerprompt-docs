@@ -1,68 +1,64 @@
 ---
-title: "Versioning et historique des prompts"
-description: "Création automatique de versions, comparateur visuel (Side-by-Side et Visual Diff), notes de version et restauration sécurisée."
+title: "Versionnement, brouillon automatique et comparaison visuelle"
+description: "Numérotation unifiée à deux chiffres (1.0, 1.1, 2.0), édition directe avec brouillon automatique, comparaison visuelle et résolution automatique entre actifs."
 ---
 
-Power Prompt garantit la traçabilité et la robustesse des prompts grâce à un système complet de gestion de versions. Chaque modification est enregistrée de façon immuable pour sécuriser le cycle de vie de vos prompts de production.
-
-![Modal Comparer les versions (Side-by-Side et Visual Diff)](/images/compare-versions-interface.jpg)
-
----
-
-## 1. Création de versions et gestion des brouillons
-
-Power Prompt distingue le travail de rédaction en cours de la publication officielle :
-
-* **Enregistrer (ou `Ctrl+S`)** : sauvegarde vos modifications sous forme de version **Brouillon** (*Draft* avec puce orange dans le volet droit). Ce brouillon reste strictement personnel et privé, sans incrémenter de version officielle et sans impacter les utilisateurs du prompt en production.
-* **Publier la version (`Publish Version`)** : formalise vos modifications et génère automatiquement une nouvelle version incrémentée (`V1`, `V2`, `V3`). Le prompt passe au statut `• Publié` (badge vert) et devient la version officielle accessible aux collaborateurs. Cette action réinitialise le fil de commentaires pour la nouvelle version : les échanges de la version antérieure sont automatiquement archivés et demeurent consultables dans l'historique grâce au filtre de version.
-
-Chaque version publiée conserve l'empreinte complète de l'état du prompt :
-* **Horodatage exact** : date et heure précises de la publication.
-* **Auteur** : identité du collaborateur ayant publié le changement.
-* **Notes de version (Release Notes)** : texte explicatif décrivant les améliorations apportées (ex: *"Exemples ajoutés pour plus de contexte"*).
-* **Contenu intégral** : instructions, rôles système, variables dynamiques et modèles d'exécution associés.
-* **Fil de discussion dédié** : les échanges et commentaires de l'équipe restent fidèlement rattachés à cette révision dans l'historique.
+Power Prompt applique un modèle de versionnement unique sur les **Prompts**, **Compétences**, **Agents**, bases de **Connaissances** et **Politiques de sécurité**. Chaque version publiée est immuable afin que les journaux d'audit et certificats d'exécution reflètent exactement le contenu exécuté.
 
 ---
 
-## 2. Le comparateur visuel de versions (Compare versions)
+## 1. Numérotation à deux chiffres (`MAJEURE.MINEURE`)
 
-Pour analyser précisément les écarts entre deux révisions avant un déploiement ou pour comprendre une régression, Power Prompt intègre un comparateur visuel accessible en un clic.
-
-### Ouvrir le comparateur
-
-1. Ouvrez le prompt souhaité en mode édition.
-2. Dans le volet latéral droit, sous l'indicateur de version active (ex: badge vert `V2`), cliquez sur le bouton **`Compare versions`** (ou *Comparer les versions*).
-3. La fenêtre modale **Compare versions** s'ouvre au centre de l'écran.
+Tous les actifs gouvernés utilisent une numérotation décimale à deux positions (`1.0`, `1.1`, `1.2`, `2.0`) :
+* **Brouillon initial et première publication :** tout nouvel actif démarre en **Brouillon `1.0`** et se publie directement en **Publié `1.0`** en un clic (sans fenêtre modale intermédiaire).
+* **Mise à jour mineure (`+0.1`, choix par défaut) :** adaptée aux ajustements de formulation, précisions ou évolutions compatibles (par exemple `1.0 -> 1.1`).
+* **Version majeure (`+1.0`) :** adaptée aux évolutions structurelles, nouveaux contrats de données ou changements d'outils (par exemple `1.0 -> 2.0` ou `1.3 -> 2.0`).
 
 ---
 
-### Les deux modes d'affichage
+## 2. Édition directe et brouillon automatique
 
-Le comparateur propose deux modes de visualisation en onglets supérieurs :
+Power Prompt supprime toute étape manuelle de déverrouillage tout en protégeant intégralement les versions en production :
 
-* **Side-by-Side (Côte-à-côte)** : affiche la version actuelle dans la colonne gauche et la version historique sélectionnée dans la colonne droite. Idéal pour relire l'intégralité du texte en parallèle et vérifier la continuité des variables `{{variable}}`.
-* **Visual Diff (Différentiel visuel)** : met en relief les ajouts (surlignés en vert), les suppressions (surlignées en rouge) et les modifications de caractères ligne par ligne.
+1. **Édition directe :** ouvrir un actif publié (`1.0 Publié`) affiche directement ses champs en mode éditable si votre rôle vous autorise à le modifier. Aucun bouton préalable « Créer un nouveau brouillon » n'est nécessaire.
+2. **Création automatique du brouillon à l'enregistrement :** lorsque vous modifiez une version publiée (`1.0`) et cliquez sur **Enregistrer**, Power Prompt crée automatiquement un brouillon de travail unique (`1.1 Brouillon`) sans toucher à la `1.0 Publié`. Les collaborateurs, Agents et Processus continuent d'exécuter `1.0 Publié`.
+3. **Brouillon actif unique :** un actif comporte au maximum un seul brouillon en cours au-dessus de sa dernière version publiée.
+4. **Suppression d'un brouillon de travail :** cliquer sur **Supprimer** depuis un brouillon `1.1` supprime **uniquement le brouillon** (après confirmation en un clic) et recharge directement `1.0 Publié` dans l'éditeur.
+5. **Publication d'une nouvelle version :** cliquer sur **Publier** sur une version publiée modifiée ou sur un brouillon `1.1` ouvre la fenêtre **Publier la version** :
+   * Choisissez **Mise à jour mineure (+0.1)** ou **Version majeure (+1.0)**.
+   * Saisissez les **Notes de version *** obligatoires résumant les changements.
+   * Choisir **Version majeure (+1.0)** depuis un brouillon `1.1` renumérote et promeut directement le brouillon en **`2.0` Publié**, sans créer de version `1.1` fantôme.
+
+| État courant de l'actif | Action **Enregistrer** | Action **Publier** | Action **Supprimer** |
+|---|---|---|---|
+| **Création** | Crée **Brouillon `1.0`** | Crée et publie **Publié `1.0`** (1 clic) | Masqué |
+| **Brouillon `1.0` (jamais publié)** | Met à jour **Brouillon `1.0`** | Publie **Publié `1.0`** (1 clic) | Supprime l'actif complet |
+| **Publié `1.0` (non modifié)** | Désactivé | Désactivé | Supprime ou archive l'actif (saisie `DELETE`) |
+| **Publié `1.0` (modifié)** | Crée automatiquement **Brouillon `1.1`** | Ouvre la fenêtre **Publier la version** (`1.1` ou `2.0`) | Supprime ou archive l'actif (saisie `DELETE`) |
+| **Brouillon `1.1` (sur Publié `1.0`)** | Met à jour **Brouillon `1.1`** | Ouvre la fenêtre **Publier la version** (`1.1` ou `2.0`) | Supprime **uniquement Brouillon `1.1`** et recharge **Publié `1.0`** |
 
 ---
 
-### Sélecteur de version et Notes de version
+## 3. Comparer deux versions (`Comparer`)
 
-Dans la colonne droite de la fenêtre modale :
-* **Menu déroulant de version** : sélectionnez n'importe quelle version antérieure (`V1`, `V2`...). L'intitulé de la version s'affiche en en-tête (ex: `Version Name: Beta version`).
-* **Bloc Release Notes** : affiche les notes de version respectives de la version actuelle et de l'ancienne version, garantissant une compréhension immédiate du contexte métier d'époque.
-* **Horodatage de référence** : rappelle la date de création de l'ancienne version (ex: `15/08/2026`).
+Les éditeurs ouvrent toujours la tête active la plus récente (le brouillon en cours s'il existe, sinon la dernière version publiée). Pour consulter l'historique ou vérifier les modifications d'un brouillon :
+
+1. Cliquez sur **Comparer** dans la carte **Statut** à droite (le bouton est actif dès que l'actif dispose d'au moins deux versions actives, par exemple `1.0` publiée + `1.1` brouillon, ou `1.0` + `1.1` publiées).
+2. Alternez entre le mode **Côte à côte** et le **Diff visuel** (ajouts et suppressions surlignés).
+3. Consultez les notes de version, l'auteur et la date de publication de chaque version.
+
+Selon le type d'actif, la comparaison porte sur :
+* **Prompts :** contenu du prompt et notes de version.
+* **Compétences :** instructions de la méthode opératoire (SOP) et notes de version.
+* **Agents :** synthèse de configuration (Compétences, Connaissances, Modèles, Mémoire), description du rôle et instructions système.
+* **Connaissances :** liste des documents (nom, taille, nombre de segments), notes et description.
 
 ---
 
-## 3. Restaurer une ancienne version (Rollback)
+## 4. Résolution automatique sur la dernière version publiée
 
-Si une mise à jour récente dégrade la fidélité des réponses générées ou introduit des comportements indésirables :
+Les liaisons entre actifs (**Agents** utilisant des **Compétences** ou des bases de **Connaissances**, **Processus** appelant des **Agents** ou des **Compétences**) pointent automatiquement vers la **dernière version publiée** :
 
-1. Dans la fenêtre modale de comparaison, sélectionnez la version saine dans la colonne de droite.
-2. Cliquez sur le bouton bleu **`Rollback to this version`** (situé en bas à droite de la modale).
-3. Power Prompt restaure immédiatement le contenu, les variables et les paramètres de cette version antérieure.
-
-### Principe d'immuabilité et de traçabilité
-
-La restauration n'écrase jamais l'historique : elle crée une **nouvelle version** reprenant le contenu de l'ancienne version choisie. La chaîne de traçabilité demeure ainsi continue et auditable à tout moment.
+* **Isolation stricte des brouillons :** un brouillon (`1.1 Brouillon`) n'est jamais exécuté par un Agent parent, un Processus BPMN, **Outils > Power Chat** ou les extensions. Il ne peut être testé que dans le banc de test local de son éditeur (ou dans le **Laboratoire de test & requêtes** pour une base de Connaissances).
+* **Propagation immédiate à la publication :** dès qu'une nouvelle version d'une Compétence ou d'une base de Connaissances est publiée, toutes les exécutions suivantes des Agents ou Processus qui l'utilisent bénéficient automatiquement de cette mise à jour sans republication manuelle du parent.
+* **Traçabilité exacte à l'exécution :** chaque exécution enregistre le numéro de version exact et l'empreinte cryptographique dans **Opérations > Exécutions > Journal d'exécution**.

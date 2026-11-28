@@ -1,47 +1,67 @@
 ---
 title: "Connexion et sécurité du compte"
-description: "Authentification, authentification multi-facteur (MFA), réinitialisation de mot de passe et gestion des sessions."
+description: "Authentification locale, SSO d'entreprise (OIDC et SAML 2.0), double authentification (MFA), récupération de mot de passe et gestion des sessions."
 ---
 
-Power Prompt met en œuvre des mécanismes de protection stricts afin de sécuriser l'accès aux comptes, aux bibliothèques de prompts et aux clés de modèles d'IA.
-
----
-
-## Se connecter à Power Prompt
-
-1. Rendez-vous sur la page de connexion officielle de votre instance Power Prompt.
-2. Saisissez votre adresse email professionnelle.
-3. Renseignez votre mot de passe et validez.
-4. Si l'authentification multi-facteur est activée sur votre compte ou imposée par votre organisation, saisissez le code temporaire à 6 chiffres généré par votre application d'authentification (TOTP).
+Power Prompt applique des contrôles stricts d'authentification, de chiffrement et de gestion des sessions afin de protéger les comptes utilisateurs, les actifs IA gouvernés et les clés connectées.
 
 ---
 
-## Authentification multi-facteur (MFA)
+## 1. Se connecter à Power Prompt
 
-L’authentification multi-facteur (MFA) ajoute une couche de protection essentielle contre le vol d'identifiants :
-* **Obligatoire au niveau organisation :** Dans les abonnements Enterprise ou selon la politique de sécurité du client, le MFA peut être imposé à l'ensemble des collaborateurs.
-* **Obligatoire par rôle :** Les rôles à privilèges élevés (*Administrateur plateforme*, *Responsable d'organisation*, *Responsable d'équipe*) doivent obligatoirement activer le MFA.
-* **Optionnelle :** Tout utilisateur individuel peut activer le MFA depuis les paramètres de son profil utilisateur pour sécuriser son compte.
+Selon la configuration retenue par votre organisation, trois méthodes de connexion sont prises en charge :
 
-Power Prompt prend en charge les applications d'authentification standard (Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden).
+### Adresse e-mail et mot de passe local
+1. Ouvrez la page de connexion de votre instance Power Prompt.
+2. Saisissez votre adresse e-mail professionnelle et votre mot de passe, puis cliquez sur **Se connecter**.
+3. Si la **double authentification (MFA)** est activée sur votre compte, saisissez le code à 6 chiffres généré par votre application d'authentification (ou l'un de vos codes de secours à usage unique).
+
+### SSO d'entreprise (OIDC / SAML 2.0)
+Si votre organisation a configuré une fédération d'identité (**Microsoft Entra ID**, **Okta**, **Keycloak** ou tout autre fournisseur compatible) :
+1. Sur la page de connexion, sélectionnez **Continuer avec le SSO d'entreprise** et saisissez votre adresse e-mail professionnelle.
+2. Power Prompt identifie automatiquement votre organisation à partir de votre domaine de messagerie vérifié et vous redirige vers votre fournisseur d'identité.
+3. Une fois authentifié sur votre fournisseur d'identité, votre session Power Prompt s'ouvre automatiquement.
+
+> [!NOTE]
+> Lorsqu'une organisation active **Enforce SSO** (SSO obligatoire), les mots de passe locaux, les boutons de connexion Google/Microsoft génériques et la réinitialisation locale de mot de passe sont désactivés pour les membres courants. Pour **SAML 2.0**, démarrez toujours la connexion depuis la page de connexion Power Prompt (flux initié par le fournisseur de service).
+
+### Connexion OAuth standard (Google / Microsoft)
+Lorsque l'authentification locale reste autorisée par votre organisation, les boutons Google et Microsoft de la page de connexion peuvent également être utilisés.
 
 ---
 
-## Réinitialisation de mot de passe
+## 2. Double authentification (MFA TOTP)
 
-En cas d'oubli de mot de passe :
-1. Sur l'écran de connexion, cliquez sur le lien **Mot de passe oublié ?**.
-2. Renseignez l’adresse email associée à votre compte.
-3. Consultez votre boîte de réception et ouvrez l'email sécurisé de réinitialisation.
-4. Cliquez sur le lien à usage unique (valable pour une durée limitée).
-5. Définissez un nouveau mot de passe robuste respectant les critères minimaux de complexité imposés par la plateforme.
+Power Prompt est compatible avec les applications d'authentification **TOTP** standards telles que **Microsoft Authenticator**, **Google Authenticator**, **1Password** et **Bitwarden**.
+
+### Activer la MFA
+1. Ouvrez **Espace personnel > Sécurité**.
+2. Lancez l'assistant de **double authentification**.
+3. Scannez le QR code avec votre application d'authentification (Étape 1 : **Lier l'application d'authentification**).
+4. Saisissez le code de vérification à 6 chiffres affiché par l'application (Étape 2 : **Vérifier le code d'authentification**).
+5. Téléchargez et conservez vos **codes de secours** à usage unique dans un gestionnaire de mots de passe sécurisé (Étape 3 : **Conserver les codes de secours**).
+
+> [!IMPORTANT]
+> L'activation de la MFA est vivement recommandée pour tous les profils à privilèges (**Administrateurs plateforme**, **Gestionnaires d'organisation** et **Gestionnaires d'équipe**). Tout **Gestionnaire d'organisation** désigné comme compte de secours (*Break-Glass*) dans une organisation en SSO obligatoire doit maintenir sa MFA TOTP active en permanence.
 
 ---
 
-## Sessions actives et verrouillage automatique
+## 3. Récupération de mot de passe
 
-Pour limiter les risques de compromission sur les postes de travail partagés ou distants :
+Pour les organisations autorisant les mots de passe locaux :
+1. Sur l'écran de connexion, cliquez sur **Mot de passe oublié ?**.
+2. Saisissez votre adresse e-mail enregistrée.
+3. Ouvrez l'e-mail reçu et cliquez sur le lien sécurisé à usage unique et à durée limitée.
+4. Définissez un nouveau mot de passe conforme aux règles de complexité.
 
-- **Expiration de session par inactivité :** Après une période d’inactivité prolongée, la session expire et exige une ré-authentification.
-- **Protection contre les attaques par force brute :** Le compte est temporairement verrouillé après plusieurs tentatives de connexion infructueuses consécutives.
-- **Politique de complexité :** Les mots de passe doivent respecter des règles minimales de longueur, de mélange de caractères et ne pas figurer dans les dictionnaires de mots de passe compromis.
+Si votre organisation impose le **SSO**, la gestion et la réinitialisation du mot de passe s'effectuent directement dans votre annuaire d'entreprise.
+
+---
+
+## 4. Sessions, révocation et protection du compte
+
+* **Jetons courts et rotation sécurisée :** les sessions reposent sur des jetons d'accès de courte durée couplés à un cookie de rafraîchissement sécurisé `HttpOnly` (`7` jours) avec rotation à usage unique.
+* **Révocation des autres sessions :** dans **Espace personnel > Sécurité**, cliquez sur **Révoquer toutes les autres sessions** pour déconnecter immédiatement tous les autres navigateurs ou postes reliés à votre compte.
+* **Protection contre la force brute :** les points d'entrée d'authentification et de MFA appliquent des limites de fréquence strictes et un verrouillage temporaire après plusieurs échecs consécutifs.
+* **Révocation immédiate au départ d'un collaborateur :** lorsqu'un administrateur ou un annuaire **SCIM v2.0** suspend ou supprime un compte, toutes les sessions et tous les jetons actifs sont révoqués instantanément et les déclencheurs autonomes planifiés rattachés à ce compte sont mis en pause automatiquement.
+* **Continuité en cas de panne de l'IdP :** les organisations en SSO obligatoire doivent désigner au moins un compte de secours (*Break-Glass*) protégé par MFA TOTP. La procédure détaillée d'accès d'urgence est remise de façon privée aux administrateurs clients lors de la mise en service.

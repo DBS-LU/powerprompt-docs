@@ -1,101 +1,75 @@
 ---
-title: "AI Integrations and API Key Governance"
-description: "Manage organization and team API keys, administer key inheritance, track inference costs, and configure AI providers."
+title: "AI Keys and Providers (BYOK)"
+description: "Configuring encrypted organisation and team AI provider API keys, managing inheritance, verifying connectivity, and connecting sovereign gateways in Operations > Organisation > API Keys."
 ---
 
-To enable users to test and execute prompts against real-world models, Power Prompt provides a unified API key governance console. Located within the **API Keys** tab of the **Organisation** menu (under the *Insights* section in the navigation sidebar), this interface enables managers to oversee model connections, inspect usage telemetry, and govern credential lifecycles.
+Power Prompt operates on a strict **100% Bring Your Own Key (BYOK)** model for business inference. New organisations start with zero pre-injected provider keys; managers connect their organisation's own AI provider accounts in **Operations > Organisation > API Keys** so collaborators can run authorised models in **Power Chat**, **Skills**, **Agents**, and **BPMN Processes**.
 
-![API Key Management Console in the Organisation Menu](/images/manager-api-keys-interface.jpg)
-
----
-
-## 1. The Key Management Console
-
-The screen brings together a multi-criteria filter toolbar, a centralized credentials table, and an interactive real-time inspection drawer.
-
-### Search Toolbar and Filter Controls
-
-Located directly above the main table, five controls allow managers to quickly filter credentials:
-* **Search Bar (`Search...`)**: immediate text search matching provider names or scope strings.
-* **Provider**: filter by AI provider (e.g., *OpenRouter*, *Anthropic*, *Google*, *Mistral AI*, *OpenAI*).
-* **Scope**: filter by organizational level (*Organisation* or *Team*).
-* **Team**: target a specific team roster.
-* **Status**: filter by operational state (*Active*, *Inactive*).
-* **`+ Add` Button**: opens the drawer to provision a new API credential.
+> **Important:** Access to **Operations > Organisation > API Keys** is restricted to Team Managers, Organisation Managers, and Platform Administrators. Standard Users cannot view or modify API credentials.
 
 ---
 
-## 2. Credentials Table and Key Inheritance
+## 1. The API Keys Console
 
-The main table lists configured credentials alongside their governance attributes:
+### Toolbar Controls
+* **Search:** Filter configured keys by provider name or scope.
+* **Provider:** Filter by AI provider (`OpenAI`, `Anthropic`, `Google`, `Mistral AI`, `OpenRouter`, or configured private gateways).
+* **Scope:** Filter by `Organisation` or `Team`.
+* **Team:** Narrow the list to a specific team.
+* **Status:** Filter by `Active` or `Inactive`.
+* **Create:** Open the modal to register a new organisation or team API key.
 
-| Column | Description | Operational Role |
-|---|---|---|
-| **PROVIDER** | Provider brand logo and name | Visual identification of the connected AI infrastructure. |
-| **TARGET SCOPE** | Assigned target entity | Application perimeter: root tenant (*Power Prompt Demo Tenant*) or specific team (*Demo Team*). |
-| **EFFECTIVE KEY** | Origin and pedigree of the key | Distinguishes root organization credentials (`ORG KEY`) from inherited team credentials (`INHERITED (ORG KEY)`). |
-| **STATUS** | Operational status badge | Live indicator of credential availability (`Active` in green). |
-| **LAST ROTATED** | Rotation timestamp | Date and time of the last key rotation. |
-| **ACTIONS** | 4 quick-action buttons | Immediate management: toggle state, edit properties, verify connectivity, or revoke key. |
-
----
-
-### The Key Inheritance Architecture
-
-Power Prompt streamlines multi-team administration through automatic key inheritance:
-* **Organisation Key (`ORG KEY` in purple)**: configured at the tenant root. Serves as the default shared inference engine for the entire organization.
-* **Inherited Key (`INHERITED (ORG KEY)` in green)**: teams automatically inherit organization-level keys without requiring redundant setup or duplicate billing accounts.
-* **Team Overrides**: if a team operates under an isolated budget or dedicated enterprise agreement, managers can provision team-specific keys that cleanly override root inheritance.
-
----
-
-### Quick Row Actions (ACTIONS)
-
-Each table row provides four immediate operational actions:
-1. **Toggle State (Power icon)**: temporarily suspend or resume inference traffic without deleting the configured secret.
-2. **Edit (Pencil icon)**: update the API token or modify target scope assignments.
-3. **Test and Synchronize (Refresh icon)**: execute a real-time connectivity ping against the provider API to update the *Last Checked* status.
-4. **Revoke (Trash icon)**: permanently delete the credential from the platform.
+### Table Columns and Quick Actions
+The full-width paginated table displays eight columns:
+* **Provider:** Provider logo and display name.
+* **Scope:** Target organisation or team name.
+* **Key Type:** Origin and effective state (`Org Default`, `Team Custom Key`, `Inherited Org Key`, `User Custom Key`, `Deactivated`, or `Not Set`).
+* **Masked Key:** Masked credential prefix/suffix for identification.
+* **Invocations (30d):** Execution count over the last 30 days.
+* **Cost (30d):** Cumulative estimated spend over the last 30 days in `€ EUR`.
+* **Status:** Active or inactive state.
+* **Actions:**
+  * **Inspect (eye icon):** Opens the Key Detail Drawer on the right.
+  * **Toggle Active (power icon):** Suspends or resumes traffic on this key without deleting the secret.
+  * **Edit (pencil icon):** Rotates the secret token or adjusts key settings.
+  * **Test Connectivity (refresh icon):** Executes a live connectivity check against the provider API.
+  * **Delete (trash icon):** Permanently deletes the credential after typing `DELETE`.
 
 ---
 
-## 3. Key Inspector Panel (Right Drawer)
+## 2. Key Inheritance Architecture
 
-Selecting any row in the table opens an inspection card on the right-hand side, divided into two distinct sections:
+Power Prompt reduces administrative overhead across multi-team organisations through automatic key inheritance:
 
-### Configuration Details (CONFIGURATION DETAILS)
+| Key Type | How It Works |
+|---|---|
+| **Organisation Key (`Org Default`)** | Configured once at organisation root. Automatically powers all authorised models for that provider across every team in the organisation. |
+| **Inherited Key (`Inherited Org Key`)** | Teams automatically inherit active organisation keys without duplicating provider billing accounts or configuration. |
+| **Team Override (`Team Custom Key`)** | A team with a dedicated budget, separate provider contract, or isolated cost centre can register a team-specific key that overrides the organisation default for that team only. |
 
-* **Scope**: corporate entity or team assigned to the key.
-* **Masked Key**: secure display format (e.g., `*********84756`), revealing only terminal characters for administrative verification without compromising secrets.
-* **Last Checked**: exact date and time of the most recent verified health check.
-
----
-
-### Usage Telemetry (USAGE - LAST 30 DAYS)
-
-This card aggregates real-time operational telemetry for the active credential over the preceding 30 days:
-* **`Analytics ↗` Link**: provides direct navigation into the deep Analytics dashboard for comprehensive reporting.
-* **Invocations**: total prompt runs and test executions processed through the key (e.g., `52 / 30 Days`).
-* **Estimated Cost**: cumulative financial expenditure computed in platform currency (e.g., `€0.0308 EUR`).
-* **Success Rate**: reliability percentage of upstream API requests (e.g., `100% Operational` in green).
-* **Last Active**: timestamp of the most recent user inference request.
+> **Note:** Only authorised AI models (enabled in **Administration > AI Models**) that are covered by at least one **active** organisation or team API key appear in user model selectors. Disabling a key immediately stops routing new runs through it.
 
 ---
 
-## 4. Supported AI Providers
+## 3. Key Detail Drawer
 
-The platform natively supports leading model providers and inference gateways:
-* **OpenRouter**: universal gateway offering unified model routing, latency optimisation, and broad model access.
-* **Anthropic**: direct connection to Claude models (Claude 3.5 Sonnet, Claude 3.5 Haiku, Claude 3 Opus).
-* **Google**: integration with the Gemini family (Gemini 1.5 Pro, Gemini 1.5 Flash, Gemini 2.0).
-* **Mistral AI**: sovereign European foundation models (Mistral Large, Codestral, Pixtral).
-* **OpenAI**: frontier models including GPT-4o, GPT-4o mini, and advanced reasoning architectures (o1, o3-mini).
-* **Private Endpoints & Sovereign Gateways**: OpenAI-compatible API endpoints (e.g., vLLM, Ollama, LiteLLM) for on-premise or sovereign deployments.
+Clicking any row opens the right-hand **Key Detail Drawer**:
+* **Configuration:** Displays target **Scope**, **Masked Key**, and **Last Check** timestamp.
+* **Usage (Last 30 days):** Displays **Invocations**, **Estimated Cost (`€ EUR`)**, **Success Rate**, and a direct **FinOps Analytics** link to [Usage, FinOps & Quotas](/manager-guide/cost-tracking/).
+* **Footer actions:** **Test Key** and **Delete**.
 
 ---
 
-## 5. Security Standards and Secret Rotation
+## 4. Supported Providers and Sovereign Gateways
 
-* **AES-256 Storage Encryption**: all credentials are encrypted at rest within the database.
-* **Zero Browser Secret Exposure**: plaintext keys are never returned to client browsers following initial submission.
-* **Rotation Governance**: monitor the `LAST ROTATED` column to enforce regular credential cycling (recommended every 90 days).
+Depending on the provider gateways enabled for your instance, you can connect:
+* **Cloud AI Providers:** **OpenAI**, **Anthropic**, **Google (Gemini)**, **Mistral AI**, and **OpenRouter**.
+* **Sovereign & Local Gateways (On-Premise / Private Cloud):** OpenAI-compatible inference gateways such as **Ollama**, **vLLM**, **LiteLLM**, or private regional endpoints declared by your Platform Administrator.
+
+---
+
+## 5. Security Standards and Rotation
+
+* **Encrypted at rest:** All API keys are encrypted with AES-256 before database storage.
+* **Zero browser exposure:** Plaintext API keys are never returned to client browsers after initial submission.
+* **Regular rotation:** Use the **Edit** action to rotate keys periodically (recommended every 90 days) and run **Test Connectivity** immediately afterward to confirm uninterrupted service.

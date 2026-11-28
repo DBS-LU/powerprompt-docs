@@ -1,92 +1,44 @@
 ---
-title: "Personal Account Setup"
-description: "Individual account creation, automatic default provisioning, and personal workspace capabilities."
+title: "PRO Plan and Personal Space"
+description: "Operating a single-seat PRO account and configuring your Personal Space settings, security, integrations, and extensions."
 ---
 
-The Power Prompt personal account is designed for professionals, consultants, researchers, trainers, and individual users seeking to centralise, structure, refine, and reuse their prompts within a dedicated environment.
-
-No team configuration or advanced administration is required to start using the platform.
-
----
-
-## Automatic Provisioning
-
-Upon creating your account, Power Prompt automatically configures your personal environment so you can begin working immediately.
-
-The following elements are created automatically:
-
-- Your personal workspace.
-- Your default usage parameters.
-- The required permissions to use the platform.
-
-No additional technical or administrative configuration is needed.
+Every Power Prompt user has access to **Personal Space** from the bottom of the left navigation sidebar. Independent professionals subscribed to the **PRO** plan also operate inside a dedicated single-seat organisation container.
 
 ---
 
-## Creating Your Account
+## 1. The PRO Plan (Single-Seat B2B Account)
 
-To create a personal account:
+The **PRO** plan is designed for independent consultants, specialists, and single-user professionals who need a dedicated, isolated environment.
 
-1. Navigate to the Power Prompt registration page.
-2. Enter your email address.
-3. Set a password compliant with the platform security requirements.
-4. Validate your email address using the activation link received.
-5. Complete your user profile.
-6. Sign in to the platform.
-
-Following your initial sign-in, you are directly redirected to your personal workspace.
+* **Dedicated container:** Upon subscription activation, Power Prompt automatically provisions an isolated single-seat organisation (`1` seat) with an initial workspace, default security policies, and the seven built-in governed capabilities.
+* **BYOK AI execution:** Before running prompts, skills, agents, or chats, add at least one AI provider API key in **Operations > Organisation > API Keys**.
+* **Full Tools and Assets access:** You can use **Power Chat**, **Builder**, **Converter**, **Prompts**, **Skills**, **Agents**, **Processes**, and **Knowledge** within your private container.
+* **Upgrading to Team or Enterprise:** To collaborate with colleagues across multiple teams and shared workspaces, upgrade your subscription to a **TEAM** or **ENTERPRISE** plan.
 
 ---
 
-## What You Can Do with Your Personal Workspace
+## 2. Navigating Personal Space
 
-Your personal workspace enables you to:
+Click your name or profile icon at the bottom of the left sidebar to open **Personal Space**, which contains five tabs:
 
-### Create and Organise Your Prompts
-
-- Draft prompts in Markdown.
-- Organise your content using categories and tags.
-- Quickly search for prompts and templates.
-
-### Use Simple Prompts and Parameterized Prompts
-
-- Create simple prompts ready for immediate execution in your personal library.
-- Create parameterized prompts (prompt templates) incorporating dynamic variables to standardise and reuse your best practices.
-
-### Refine Your Prompts
-
-- Use the **Improve** feature to optimise the wording, structure, and quality of your prompts.
-- Estimate token consumption prior to execution.
-
-### Test Your Prompts
-
-- Configure your own artificial intelligence providers.
-- Execute prompts directly from Power Prompt.
-- Compare outputs across multiple compatible AI models.
-
-### Manage Versions
-
-- Maintain a full change history.
-- Visually compare different versions.
-- Restore a previous version whenever necessary.
-
-### Capitalise on Your Knowledge
-
-- Progressively build your personal library of AI knowledge and best practices.
-- Readily reuse top-performing prompts in your daily activities.
+| Tab | What You Can Configure |
+|---|---|
+| **Profile** | Personal details (first name, last name, email address, display preferences). On organisations using **SCIM v2.0** directory synchronisation, identity attributes are managed by your corporate directory and shown in read-only mode. |
+| **Security** | Local password change (when local sign-in is enabled), **Two-Factor Authentication (MFA TOTP)** setup and recovery backup codes, and active session review (**Revoke All Other Sessions**). |
+| **Preferences** | Interface language (**English (UK)** or **Français**), regional formatting, and light/dark appearance (unless your organisation enforces a corporate theme). |
+| **Extensions** | Installation links and status for the **Browser Extension** (**Chrome**, **Microsoft Edge**, **Firefox**, **Safari**, **Brave**, **Vivaldi**) and the **Microsoft 365 Add-in** (**Word**, **Excel**, **PowerPoint**, **Outlook**). |
+| **Integrations** | Individual OAuth 2.0 / 2.1 connections for external connectors enabled by your organisation (such as **Microsoft SharePoint & OneDrive**, **Microsoft Outlook & Calendar**, **Google Drive**, **Notion**, **Atlassian**, or **Miro**). |
 
 ---
 
-## Upgrading to Team and Enterprise Plans
+## 3. Managing Personal Integrations
 
-As your requirements expand, you can upgrade to a Team or Enterprise plan to access additional capabilities such as:
+When your Organisation Manager enables an external connector that uses delegated user authentication:
 
-- Collaborative workspaces.
-- Cross-team content sharing.
-- Centralised user and access management.
-- Platform governance features.
-- Advanced dashboards and analytics.
-- Security and audit policies.
-- Organisation-wide AI integration administration.
-
-All of your prompts, templates, categories, and settings are preserved during the plan transition.
+1. Open **Personal Space > Integrations**.
+2. Locate the connector in the list and click **Connect**.
+3. Complete the authentication consent flow on the external provider's sign-in page.
+4. Once redirected back to Power Prompt, the connector displays a **Connected** status.
+5. Click a connector row to open the detail drawer and inspect the exact list of **Authorised operations** allowed for your organisation.
+6. To revoke access at any time, click **Disconnect** in the drawer or row actions; your stored token is immediately revoked and deleted.

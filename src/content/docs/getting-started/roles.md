@@ -1,77 +1,81 @@
 ---
-title: "Roles and Permissions"
-description: "User profiles, operational scopes, responsibilities, and visibility matrix in Power Prompt."
+title: "Roles and Access Rights"
+description: "Operational scopes, responsibilities, and access boundaries of the four roles in Power Prompt."
 ---
 
-Power Prompt relies on a Role-Based Access Control (RBAC) model.
+Power Prompt enforces Role-Based Access Control (RBAC) across all workspaces, assets, executions, and administrative consoles. Every user account is assigned a role within its organisation, complemented by team and workspace memberships.
 
-The permissions granted to each user depend on their role within the organisation and the authorisations assigned to them in the workspaces to which they belong.
+---
 
-## Roles Overview
+## 1. Roles Summary
 
-| Role | Description | Visibility |
-|---|---|---|
-| **Standard User** (`User`) | Business user leveraging platform capabilities on a daily basis. | Visible according to their team or organisation |
-| **Team Manager** (`Team Manager`) | Operational lead for one or more teams. Supervises content, members, and usage. | Visible to members of their team |
-| **Organisation Manager** (`Org Manager`) | Functional administrator for an organisation. Manages users, teams, workspaces, and governance policies. | Visible to all members of the same organisation |
-| **Platform Administrator** (`Platform Admin`) | Global administrator of the Power Prompt environment. Reserved for operations teams and On-Premise deployments. | Hidden from regular users |
+| Role | Operational Scope | Access to **Operations** | Access to **Administration** |
+|---|---|---|---|
+| **Standard User** (`User`) | Assigned teams and workspaces | Own approvals in **Executions** only | Hidden |
+| **Team Manager** (`Team Manager`) | Managed teams and their workspaces | **Executions**, **Usage & Costs**, **AI Strategy**, **Organisation** (scoped to managed teams) | Hidden |
+| **Organisation Manager** (`Org Manager`) | Entire organisation (single tenant) | Full **Operations** section including **Governance** and **Organisation** (all teams) | Hidden |
+| **Platform Administrator** (`Platform Admin`) | Global platform (all organisations) | Full **Operations** across organisations | Full **Administration** section |
 
-## Standard User (`User`)
+---
 
-The standard user uses Power Prompt as part of their day-to-day professional activities.
+## 2. Standard User (`User`)
 
-Depending on granted permissions, they can specifically:
+The Standard User creates, organises, and executes governed AI assets within their assigned workspaces.
 
-- Create and edit prompts.
-- Use organisational prompt templates.
-- Execute simple prompts and parameterized prompts.
-- Leverage assistance and enhancement features.
-- Test prompts against authorised AI models.
-- Review and compare versions.
-- Participate in collaborative discussions.
-- Share content with authorised members.
-- Access their content.
+Key capabilities:
+* Use **Tools > Power Chat**, **Tools > Builder**, and **Tools > Converter**.
+* Create, edit, test, and publish their own **Prompts**, **Skills**, **Agents**, **Knowledge** bases, and **Processes** within their workspace boundaries.
+* Use published assets shared with their **Team** or **Entire Organisation**.
+* Modify or delete their own published Prompts; published Prompts created by other members are read-only for Standard Users.
+* Configure personal OAuth 2.0/2.1 connections in **Personal Space > Integrations** and manage MFA and active sessions in **Personal Space > Security**.
+* Submit reviews assigned to them in **Operations > Executions > Approval Inbox**.
 
-## Team Manager (`Team Manager`)
+Restrictions:
+* Cannot invite users, manage teams, configure organisation API keys or connectors, edit governance policies, view organisation-wide FinOps budgets, or access **Administration**.
 
-The team manager oversees the operational management of one or more teams.
+---
 
-Their responsibilities specifically include:
+## 3. Team Manager (`Team Manager`)
 
-- Managing team members.
-- Organising categories.
-- Defining standards and naming conventions.
-- Managing authorised AI providers for the team.
-- Monitoring usage statistics and token consumption.
-- Validating, publishing, archiving, or withdrawing content.
+The Team Manager supervises one or more functional teams, their workspaces, their operational budgets, and the quality of published assets.
 
-## Organisation Manager (`Org Manager`)
+Additional capabilities over Standard User:
+* Manage members, workspaces, and categories within their assigned teams in **Operations > Organisation**.
+* Register and rotate team-scoped AI provider API keys in **Operations > Organisation > API Keys**.
+* Create runtime API keys and scheduled triggers for their managed teams.
+* Publish assets with **Entire Organisation** visibility where authorised, and edit, move, or archive published assets belonging to their team.
+* Inspect private (**Only Me**) assets belonging to their team members in **read-only audit mode** (indicated by an audit icon; managers cannot silently alter a private draft).
+* Monitor team executions, approve Human-in-the-Loop (HITL) tasks, review team consumption and quotas in **Operations > Usage & Costs**, and track adoption in **Operations > AI Strategy**.
 
-The organisation manager leads the adoption and governance of Power Prompt within their organisation.
+---
 
-Their responsibilities specifically include:
+## 4. Organisation Manager (`Org Manager`)
 
-- Configuring organisation settings.
-- Managing users and teams.
-- Creating and administering workspaces.
-- Assigning roles and permissions.
-- Managing security and compliance policies.
-- Tracking consolidated consumption and costs.
-- Accessing organisational reports and audit logs.
+The Organisation Manager is the functional and governance administrator of the organisation.
 
-## Platform Administrator
+Additional capabilities over Team Manager:
+* Structure all teams, workspaces, and users in **Operations > Organisation** (when directory provisioning via SCIM is enabled, directory-managed user attributes and group assignments are displayed in read-only mode).
+* Configure organisation-level AI provider API keys and register external connectors (**Microsoft 365**, **Google Drive**, **MCP**, **Webhooks**) in **Operations > Organisation > Connectors**.
+* Administer all six tabs of **Operations > Governance** for the organisation:
+  * **Enterprise Policies** (organisation default policy and team-specific policies).
+  * **Tools** (activation and HITL approval rules for native capabilities and external connectors).
+  * **DLP & PII Rules** (built-in detectors and custom rules).
+  * **EU AI Act Registry** (risk assessment and compliance documentation export).
+  * **Security Audit Log** (read-only verification of organisation security events).
+  * **GDPR & Retention** (retention durations, subject access exports, and Article 17 erasure certificates).
+* Configure budgets, quotas, and alerts across the entire organisation in **Operations > Usage & Costs** and customise ROI benchmarks in **Operations > AI Strategy > Value Model**.
+* If designated as an emergency recovery administrator (*Break-Glass*), temporarily disable mandatory SSO enforcement during an identity provider outage.
 
-The platform administrator holds full access to the entire Power Prompt infrastructure.
+---
 
-Their responsibilities specifically include:
+## 5. Platform Administrator (`Platform Admin`)
 
-- Creating and administering organisations.
-- Managing users globally and their affiliations.
-- Managing authorised AI models at the platform level.
-- Managing shared system API keys.
-- Configuring global security settings.
-- Supervising audit logs.
-- Monitoring platform performance and metrics.
+The Platform Administrator operates the underlying Power Prompt platform. In European SaaS mode, this role is restricted to platform operations; in On-Premise deployments, it is assigned to the customer's IT administration team.
 
-> [!NOTE]
-> This role is reserved for administrators of On-Premise deployments and authorised operations teams.
+Key responsibilities:
+* Provision and manage organisations and global user directories in **Administration > Administration**.
+* Configure provider gateways, system API keys, system models, email transport, prompt tags, and **Identity & SSO** (**OIDC**, **SAML 2.0**, **SCIM v2.0**, **Group Mapping**) in **Administration > System Setup**.
+* Govern the central list of authorised cloud and local AI models and monitor availability in **Administration > AI Models**.
+* Manage system instructions and assistance parameters in **Administration > Prompt Studio**, interface themes in **Administration > Theme Studio**, and multilingual labels in **Administration > Translation Centre**.
+
+For a detailed action-by-action breakdown, see the [RBAC Roles & Permissions Matrix](/admin-guide/rbac-matrix/).

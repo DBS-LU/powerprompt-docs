@@ -1,39 +1,46 @@
 ---
-title: "Collaboration and Comments"
-description: "Collaborate across teams, propose prompt enhancements, mention peers, and track review decisions."
+title: "Collaboration, Sharing Scopes, and Comments"
+description: "Using version-scoped comments, understanding visibility levels across asset types, read-only manager audit mode, and copying assets."
 ---
 
-Power Prompt fosters collaborative prompt engineering and continuous quality improvement through contextual commenting and threaded review workflows.
-
----
-
-## 1. Adding a Comment to a Prompt
-
-To initiate an exchange or document qualitative feedback on a prompt:
-1. Open the prompt in the editor via **Mes prompts**.
-2. Locate the **Comments** block in the right sidebar.
-3. Type your observation or suggestion in the text area at the bottom of the panel.
-4. Click the send button (paper airplane icon).
-
-### Version Filtering and Contextual Anchoring
-
-To ensure feedback remains clear and relevant as prompts evolve:
-* **Version Filter:** The dropdown selector at the top of the block (e.g. `Current Version ▾`) lets you filter comments to display only those linked to the active revision, or view discussions across all versions.
-* **Version Badges:** Each comment displays a distinct tag showing the exact version it was posted against (e.g. `Draft of V3`), ensuring that notes retain their context even after multiple iterations.
-
-### Common Comment Use Cases:
-* **Proposing an Enhancement:** Suggest a more concise formulation or a stricter output constraint.
-* **Flagging Inaccuracies:** Notify the author of unexpected hallucination or behavioural edge cases.
-* **Requesting Review:** Invite peer or legal review prior to production certification.
-* **Documenting Engineering Rationale:** Record why specific few-shot examples or formatting delimiters were chosen.
+Power Prompt supports structured team collaboration across **Prompts**, **Skills**, **Agents**, **Processes**, and **Knowledge** bases while maintaining clear ownership and audit boundaries.
 
 ---
 
-## 2. Threaded Discussions and Peer Mentions
+## 1. Version-Scoped Comments
 
-To keep discussions structured without cluttering the main prompt instruction canvas:
-* **Threaded Replies:** Reply directly to an existing comment to maintain focused discussion threads.
-* **Peer Mentions (`@username`):** Type `@` followed by a teammate's name to alert them directly. The tagged collaborator receives an instant notification via the platform interface or email.
-* **Discussion Lifecycle:** Each version of a prompt has its own dedicated discussion thread. When a new version is published, the associated thread is reset and starts empty, while exchanges from prior versions remain archived.
+Every saved **Prompt**, **Skill**, **Agent**, and **Knowledge** base displays a **Comments (N)** card in the right-hand column of its editor:
 
-This ensures full provenance for prompting decisions across the lifespan of your enterprise library.
+1. Open the saved asset in edit or view mode.
+2. Scroll to the **Comments** card below the **Status** block.
+3. Use the compact version filter next to the title to display comments for the active version (`1.0`, `1.1`, `2.0`), an earlier version, or **All**.
+4. Enter your review note, feedback, or requested adjustment and submit.
+
+Comments remain linked to the version on which they were posted so reviewers can follow why changes were made across iterations.
+
+---
+
+## 2. Visibility Levels and Audit Access
+
+### Prompts (`Assets > Prompts`)
+* **Before first publication (`Draft 1.0`):** Visible only to the author and in read-only audit mode to authorised managers.
+* **Once published:** Automatically available to members of the assigned **Workspace** and **Category**.
+
+### Skills, Agents, Processes, and Knowledge (`Classification`)
+From the **Classification** menu inside the editor, published assets support three visibility scopes:
+
+| Visibility | Who Can View and Run | Who Can Set This Scope |
+|---|---|---|
+| **Only Me** | Creator only (plus read-only audit inspection by Team Managers, Organisation Managers, and Platform Administrators). Locked automatically on an unpublished `1.0` draft. | Any authenticated user |
+| **Team** | All members of the owning team (default scope upon first publication). | Authorised team members and managers |
+| **Entire Organisation** | All teams within the organisation (while remaining maintained by the owning team). | Team Managers, Organisation Managers, and Platform Administrators |
+
+> **Read-only audit mode:** When a Team Manager or Organisation Manager opens a collaborator's private (**Only Me**) asset, the interface opens in read-only mode (indicated by an audit eye icon). Managers can review compliance without modifying the author's private draft.
+
+---
+
+## 3. Copying vs Duplicating Assets
+
+Across catalogues and editors, Power Prompt distinguishes two distinct actions:
+* **Copy (clipboard icon):** Copies clean Markdown content to your clipboard for direct reuse in external tools (for Prompts, copies instructions; for Skills, copies the operational SOP together with declared inputs and structured outputs; for Agents, copies system instructions). Copy events on saved assets are counted in adoption metrics under **Operations > AI Strategy > Adoption & ROI**.
+* **Duplicate (copy-plus icon):** Creates an independent new draft copy inside Power Prompt that you can reclassify and evolve separately.

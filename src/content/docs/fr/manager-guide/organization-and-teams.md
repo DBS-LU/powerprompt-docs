@@ -1,104 +1,76 @@
 ---
-title: "Organisation et gestion des équipes"
-description: "Piloter les équipes, superviser les membres, consulter les métriques et suivre l'activité depuis le menu Organisation."
+title: "Organisation et équipes"
+description: "Gérer les équipes, les membres, les espaces de travail, les clés IA et les connecteurs depuis Opérations > Organisation avec les tableaux unifiés et le tiroir latéral."
 ---
 
-Le menu **Organisation**, accessible dans la section **Analyses** (*Insights*) de la barre latérale, constitue le centre de pilotage des responsables d'équipe (*Team Managers*) et des gestionnaires d'organisation. Il centralise la gouvernance des structures humaines, des espaces de travail et des ressources d'inférence.
-
-![Console Organisation et gestion des équipes](/images/organisation-teams-interface.jpg)
+La section **Opérations > Organisation** constitue le centre d'administration quotidien des Gestionnaires d'équipe, Gestionnaires d'organisation et Administrateurs plateforme. Elle réunit dans une interface homogène la structure des équipes, l'annuaire des utilisateurs, les espaces de travail, les clés API fournisseurs IA et les connecteurs métier externes.
 
 ---
 
-## 1. Les quatre piliers de l'Organisation
+## 1. Navigation unifiée et droits d'accès
 
-L'en-tête de la console présente quatre cartes d'indicateurs globaux qui font également office d'onglets de navigation rapide :
+**Opérations > Organisation** présente jusqu'à **six onglets** dotés de compteurs dynamiques. Les onglets visibles dépendent de votre rôle (voir [Rôles & droits d'accès](/fr/getting-started/roles/)) :
 
-| Onglet / Compteur | Indicateur affiché | Rôle opérationnel |
+| Onglet | Rôle opérationnel | Rôles autorisés |
 |---|---|---|
-| **Teams** (Équipes) | Nombre total d'équipes créées | Liste des équipes, configuration métier et suivi des activités. |
-| **Users** (Utilisateurs) | Nombre de collaborateurs rattachés | Annuaire des utilisateurs, statuts des comptes et attributions de rôles. |
-| **Workspaces** (Espaces) | Nombre d'espaces de travail configurés | Périmètres d'isolation des prompts et des catégories. |
-| **API Keys** (Clés API) | Nombre de clés d'inférence actives | Gouvernance des accès aux modèles de langage (LLM). |
+| **Organisations** | Vue multi-organisations, gestion des sièges et synchronisation ERP. | Administrateur plateforme uniquement |
+| **Équipes** | Création d'équipes, affectation des gestionnaires, membres et ressources d'équipe. | Gestionnaire d'équipe, Gestionnaire d'organisation, Administrateur plateforme |
+| **Utilisateurs** | Annuaire des membres, sources d'identité, actions groupées, invitations et cycle de vie. | Gestionnaire d'équipe, Gestionnaire d'organisation, Administrateur plateforme |
+| **Espaces de travail** | Création des espaces collaboratifs, affectation des membres et catégories de prompts. | Gestionnaire d'équipe, Gestionnaire d'organisation, Administrateur plateforme |
+| **Clés API** | Clés fournisseurs IA chiffrées d'organisation et d'équipe (BYOK) et suivi d'usage. | Gestionnaire d'équipe, Gestionnaire d'organisation, Administrateur plateforme |
+| **Connecteurs** | Déclaration technique des connecteurs Microsoft 365, Google Drive, MCP et Webhooks. | Gestionnaire d'organisation, Administrateur plateforme |
+
+### Ergonomie standardisée des 6 onglets
+Chaque onglet de **Opérations > Organisation** partage la même structure :
+* **Barre d'outils supérieure :** Champ de recherche, filtres contextuels (**Statut**, **Équipe**, **Rôle**, **Fournisseur**, **Périmètre** ou **Type**) et actions principales (**Créer**, **Exporter**). Les Administrateurs plateforme disposent également d'un sélecteur d'organisation à droite de la recherche.
+* **Tableau pleine largeur paginé :** Lignes simples (10 lignes par page par défaut, ajustable en pied de tableau) avec colonne **Actions** monochrome à droite.
+* **Tiroir latéral droit :** Cliquer sur une ligne ouvre un tiroir de consultation à droite tout en laissant la barre latérale de navigation gauche entièrement visible et cliquable. La création et l'édition principale utilisent des fenêtres modales centrées ; la suppression d'une entité partagée exige la saisie exacte de `DELETE`.
 
 ---
 
-## 2. Vue d'ensemble des équipes (Teams overview)
+## 2. Gérer les équipes (`Opérations > Organisation > Équipes`)
 
-Lorsque l'onglet **Teams** est sélectionné, l'écran s'organise en deux volets : la liste des équipes à gauche et la fiche détaillée de l'équipe sélectionnée à droite.
+L'onglet **Équipes** répertorie toutes les équipes de votre périmètre. Un Gestionnaire d'équipe voit uniquement les équipes qu'il administre ; un Gestionnaire d'organisation supervise l'ensemble des équipes de son organisation.
 
-### Le panneau de gauche : Teams overview
+### Colonnes et actions du tableau
+Chaque ligne affiche **Nom**, **Gestionnaires**, **Membres**, **Espaces**, **Clés IA**, **Création**, **Statut** et **Actions** :
+* **Consulter (icône œil) :** Ouvre le tiroir détaillé de l'équipe à droite.
+* **Inviter un membre :** Ouvre la modale d'invitation pré-rattachée à cette équipe. Ce bouton est masqué automatiquement si les invitations manuelles sont désactivées dans la configuration d'identité de l'organisation (par exemple en mode SCIM strict).
+* **Éditer (icône crayon) :** Modifie le nom, la description ou les gestionnaires assignés.
+* **Supprimer (icône corbeille) :** Supprime l'équipe après confirmation explicite par saisie de `DELETE`.
 
-Ce volet répertorie l'ensemble des équipes de votre périmètre :
-* **Bouton `+ Create Team`** : permet de créer une nouvelle équipe en définissant son intitulé, son responsable et sa description.
-* **Barre de recherche (`Search...`)** : filtre instantanément les équipes par mot-clé.
-* **Cartes d'équipe** : chaque bloc résume les indicateurs essentiels :
-  * Intitulé de l'équipe (ex: *Demo Team*).
-  * Badge de statut opérationnel (ex: `Active` en vert).
-  * Nombre de membres affectés (ex: *4 members*).
-  * Nombre d'espaces de travail rattachés (ex: *2 workspaces*).
-  * Icône de clé signalant si des clés API d'inférence sont associées à l'équipe.
-* **Pagination** : contrôle de navigation (`Previous`, numéros de pages, `Next`).
+### Tiroir détaillé de l'équipe
+Un clic sur une ligne ouvre le tiroir latéral droit présentant :
+1. **Indicateurs clés :** Nombre de **Membres**, **Espaces de travail**, **Fournisseurs IA actifs**, **Date de création** et description complète.
+2. **Liste des membres actifs :** Tous les collaborateurs rattachés à l'équipe.
+3. **Pied de tiroir :** Boutons **Éditer** et **Supprimer**.
 
----
-
-## 3. Fiche détaillée de l'équipe sélectionnée
-
-Le panneau de droite affiche la vue opérationnelle complète de l'équipe active.
-
-### En-tête de gestion
-
-* **Nom et statut** : titre de l'équipe avec badge d'état (`Active`).
-* **Ligne des responsables** : affiche la liste des gestionnaires habilités (`Managers: Sarah Mitchell...`).
-* **Bouton `Edit Team`** : permet de modifier le nom, la description ou les paramètres de l'équipe.
-* **Bouton `Invite Member`** : ouvre le formulaire d'invitation pour ajouter un collaborateur directement dans cette équipe.
+### Verrous d'annuaire et garde-fous RBAC
+* **Rattachements gérés par annuaire :** Les membres affectés automatiquement via le **Group Mapping** (SSO / SCIM) affichent un cadenas et ne peuvent pas être retirés manuellement. Le retrait s'effectue directement dans le groupe de votre fournisseur d'identité.
+* **Comptes gérés en externe :** Le statut d'un compte synchronisé via SCIM ne peut pas être basculé localement dans Power Prompt.
+* **Règle anti-escalade :** Un Gestionnaire d'équipe administre uniquement les membres standard de ses équipes et ne peut ni suspendre ni modifier un Gestionnaire d'organisation, un autre Gestionnaire d'équipe ou un Administrateur plateforme.
 
 ---
 
-### Indicateurs de performance de l'équipe (KPIs)
+## 3. Allocation des sièges et modèle d'abonnement
 
-Quatre cartes résument les ressources allouées à l'équipe sélectionnée :
-1. **Members** : effectif total des collaborateurs rattachés.
-2. **Workspaces** : nombre d'espaces de travail cloisonnés à disposition de l'équipe.
-3. **Active AI Providers** : nombre de fournisseurs d'IA (OpenAI, Anthropic, Google, passerelles privées) raccordés et fonctionnels.
-4. **Date** : date et heure de création de l'équipe dans le système.
+Power Prompt applique un décompte de licences par siège contrôlé de façon transactionnelle lors des invitations, connexions SSO JIT, synchronisations SCIM v2.0 et réactivations :
 
----
+| Offre B2B | Conteneur | Capacité par défaut | Éligibilité SSO / SCIM |
+|---|---|---|---|
+| **Power Prompt Pro** | Conteneur individuel isolé | `1` siège | Non inclus |
+| **Power Prompt Team** | Organisation dédiée | `20` sièges (évolutif selon l'abonnement) | Éligible |
+| **Power Prompt Enterprise (On-Premise)** | Instance dédiée client | `20` sièges (ajustable par l'Administrateur plateforme) | Éligible |
 
-### Volet Team Overview (Informations structurelles)
-
-Ce bloc détaille l'identité administrative de l'équipe :
-* **Team Manager** : nom et adresse email professionnelle du gestionnaire référent.
-* **Team Description** : mission et périmètre fonctionnel (ex: *AI Innovation Team*).
-* **Created Date** : horodatage de référence de la création.
-* **Status** : état du compte (`Active`).
+* **Règle de décompte :** Seuls les comptes au statut **Actif** et **En attente** (invités) consomment un siège. Un compte **Suspendu** libère immédiatement son siège pour un nouveau collaborateur.
+* **Protection du quota :** Lorsque tous les sièges attribués sont occupés, toute nouvelle invitation, création JIT, création SCIM ou réactivation est bloquée proprement jusqu'à libération ou ajout de sièges.
+* **Passage sur place (`Pro` vers `Team`) :** La montée de gamme d'un compte Pro vers une organisation Team conserve intégralement les prompts, compétences, agents, bases de connaissances et processus existants tout en élevant le titulaire au rôle de Gestionnaire d'organisation.
 
 ---
 
-### Volet Recent Activity (Traçabilité et sécurité)
+## 4. Départs et continuité opérationnelle
 
-Le bloc **Recent Activity** fournit un journal d'audit en direct des événements liés à l'équipe :
-* **Type d'événement** : ex: `LOGIN SUCCESS` lors d'une connexion réussie d'un membre.
-* **Identité et rattachement** : nom du collaborateur et équipe concernée (ex: *Alex Morgan • Demo Team*).
-* **Statut de l'événement** : badge de conformité (`SUCCESS`).
-* **Horodatage à la minute près** : date et heure précises de l'événement (ex: *26/09/2026 13:23*), garantissant une surveillance continue des accès.
-
----
-
-## 4. Inviter des collaborateurs et gérer les rôles
-
-Pour ajouter un collaborateur à une équipe :
-1. Cliquez sur le bouton bleu **`Invite Member`** dans l'en-tête de l'équipe (ou rendez-vous sur l'onglet **Users**).
-2. Saisissez l'adresse email professionnelle du collaborateur.
-3. Définissez son niveau de prérogatives :
-   * **Utilisateur standard** : accède aux espaces de travail de l'équipe pour rédiger, tester et utiliser les prompts.
-   * **Team Manager (Responsable d'équipe)** : supervise les membres, gère les espaces de travail et suit les statistiques de l'équipe.
-4. Validez l'envoi : le collaborateur reçoit son invitation avec les instructions d'activation sécurisée de son compte.
-
----
-
-## 5. Cycle de vie et départs (Offboarding)
-
-En cas de réorganisation, de mobilité interne ou de départ d'un collaborateur :
-* **Désactivation de compte** : révoque immédiatement les droits d'accès sans supprimer les prompts créés ni altérer l'historique des versions publiées.
-* **Réassignation des prompts** : transférez la gestion des bibliothèques à un autre membre de l'équipe.
-* **Audit préalable** : vérifiez le flux des actions dans le journal **Recent Activity** avant d'archiver un compte.
+Lors d'une réorganisation d'équipe ou du départ d'un collaborateur :
+* **Privilégier la suspension avant toute suppression :** Suspendre un compte dans [Utilisateurs & gestion des accès](/fr/manager-guide/users-management/) révoque aussitôt ses sessions actives, purge ses jetons OAuth personnels, met en pause ses déclencheurs planifiés et libère son siège sans supprimer les actifs créés pour l'équipe ni l'historique d'exécution.
+* **Réattribuer les responsabilités :** Vérifiez que chaque équipe active dispose d'un gestionnaire actif et que les processus planifiés ont un responsable désigné.
+* **Effacement RGPD :** Lorsqu'un effacement définitif des données personnelles est requis après un départ, un Gestionnaire d'organisation exécute la procédure certifiée dans [Gouvernance IA, politiques & DLP](/fr/manager-guide/governance-and-policies/).
