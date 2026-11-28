@@ -32,7 +32,7 @@ Use the **`+`** menu in the composer or type trigger characters directly in the 
 | **`/` (Prompts)** | Insert a published Prompt into the conversation. | Grouped into three deduplicated sections: **My Favourites**, **My Private Creations**, and **Team Catalogue**. If the prompt defines `{{variables}}`, inline fields appear above the composer. You remain free to choose any authorised model in the chat selector. |
 | **`@` (Agents)** | Delegate the request to a published specialised Agent. | Grouped into **My Favourites**, **My Private Creations**, and **Team Catalogue**. Agents automatically apply their instructions, skills, tools, knowledge bases, and model lock (if locked). Skills are not invoked directly with `@`; they run through Agents, Processes, or the Skill editor test drawer. |
 | **`#` (Knowledge)** | Attach one or more RAG knowledge bases to ground the answer. | Access checks enforce each knowledge base's classification level (restricted and confidential bases remain confined to members of their owning team). Sources used are displayed as citations below the assistant reply. |
-| **`+ > Attach document`** | Extract text from up to `3` files per message (`25 MB` max per file) via the memory-only document engine. | Accepted formats: `.pdf` (digital text), `.docx`, `.xlsx`, `.pptx`, `.odt`, `.rtf`, `.csv`, `.txt`, `.md`. Files are processed exclusively in RAM with zero server disk persistence. Scanned PDFs without a text layer are rejected cleanly. Extracted content stays available across follow-up turns in the same thread. |
+| **`+ > Attach document`** | Extract text from up to `3` files per message (`15 MB` max per file, `100,000` extracted characters max per turn) via the memory-only document engine. | Accepted formats: `.pdf` (digital text), `.docx`, `.xlsx`, `.pptx`, `.odt`, `.rtf`, `.csv`, `.txt`, `.md`. Files are processed exclusively in RAM with zero server disk persistence. Scanned PDFs without a text layer are rejected cleanly. Extracted content stays available across follow-up turns in the same thread. |
 
 ---
 
@@ -74,4 +74,4 @@ Open **Tools > Converter** to convert office documents into clean GitHub-Flavore
 3. Review the extracted Markdown preview along with detected format, character count, file size, and extraction duration.
 4. Use the action buttons to **Copy Markdown**, **Copy for Word / Outlook**, or **Download .md** directly in your browser.
 
-> **Note:** Scanned PDF files without an embedded text layer cannot be converted without prior OCR and return a clear message indicating that no extractable text layer was detected.
+> **Limits:** Maximum `15 MB` per file and `20` conversions per minute. Scanned PDF files without an embedded text layer cannot be converted without prior OCR and return a clear message indicating that no extractable text layer was detected.

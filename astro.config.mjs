@@ -71,6 +71,7 @@ export default defineConfig({
           },
           items: [
             { label: 'Platform Overview', translations: { fr: 'Vue d’ensemble' }, slug: 'getting-started/overview' },
+            { label: 'Which Component to Use?', translations: { fr: 'Quel composant choisir ?' }, slug: 'getting-started/choosing-the-right-component' },
             { label: 'Roles & Access Rights', translations: { fr: 'Rôles & droits d’accès' }, slug: 'getting-started/roles' },
             { label: 'Team & Enterprise Onboarding', translations: { fr: 'Embarquement Team & Enterprise' }, slug: 'getting-started/onboarding-team' },
             { label: 'PRO Plan & Personal Space', translations: { fr: 'Offre PRO & Espace personnel' }, slug: 'getting-started/personal-account' },
@@ -151,6 +152,7 @@ export default defineConfig({
           },
           items: [
             { label: 'Best Practices & AI Governance', translations: { fr: 'Bonnes pratiques & méthodologie IA' }, slug: 'references/best-practices' },
+            { label: 'Troubleshooting & Common Messages', translations: { fr: 'Dépannage et messages fréquents' }, slug: 'references/troubleshooting' },
             { label: 'Glossary & Checklists', translations: { fr: 'Glossaire & checklists de démarrage' }, slug: 'references/glossary-and-checklist' },
           ],
         },

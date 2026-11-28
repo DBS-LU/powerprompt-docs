@@ -23,6 +23,17 @@ hero:
       variant: minimal
 ---
 
+## Where to start by goal
+
+| Goal | Starting Point |
+|---|---|
+| Choose between a Prompt, Skill, Agent, Process, or Knowledge Base | [Which Component to Use?](/getting-started/choosing-the-right-component/) |
+| Run a governed multi-model chat or analyse an office document | [Power Chat & Converter](/user-guide/power-chat/) |
+| Set up a new organisation, teams, workspaces, and BYOK API keys | [Team & Enterprise Onboarding](/getting-started/onboarding-team/) |
+| Connect Microsoft 365 (SharePoint, Outlook), Google Drive, or MCP | [Connectors: M365, Google Drive & MCP](/manager-guide/connectors/) |
+| Configure security policies, DLP rules, and EU AI Act governance | [AI Governance, Policies & DLP](/manager-guide/governance-and-policies/) |
+| Resolve a block, missing connector, quota limit, or error message | [Troubleshooting & Common Messages](/references/troubleshooting/) |
+
 ## Documentation by profile
 
 Select the section that corresponds to your role in Power Prompt:
@@ -78,4 +89,4 @@ For IT teams, systems administrators, and integrators deploying or connecting Po
 * **[Team & Enterprise Onboarding](/getting-started/onboarding-team/)**: Step-by-step checklist to configure a new organisation.
 * **[PRO Plan & Personal Space](/getting-started/personal-account/)**: Solo B2B workspace setup and personal account settings.
 * **[Account Login & Security](/getting-started/account-security/)**: Local login, enterprise SSO, Multi-Factor Authentication (MFA), and active sessions.
-* **[Best Practices](/references/best-practices/)** & **[Glossary](/references/glossary-and-checklist/)**: Operational standards and terminology reference.
+* **[Best Practices](/references/best-practices/)**, **[Troubleshooting](/references/troubleshooting/)**, and **[Glossary](/references/glossary-and-checklist/)**: Operational standards, common error resolution, and terminology reference.

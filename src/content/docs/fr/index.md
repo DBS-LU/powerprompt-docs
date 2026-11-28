@@ -23,6 +23,17 @@ hero:
       variant: minimal
 ---
 
+## Par où commencer par objectif
+
+| Objectif | Point d'entrée |
+|---|---|
+| Choisir entre Prompt, Compétence, Agent, Processus ou base de Connaissances | [Quel composant choisir ?](/fr/getting-started/choosing-the-right-component/) |
+| Lancer une discussion multi-modèles gouvernée ou analyser un document | [Power Chat & Convertisseur](/fr/user-guide/power-chat/) |
+| Mettre en service une organisation, ses équipes, espaces et clés API BYOK | [Embarquement Team & Enterprise](/fr/getting-started/onboarding-team/) |
+| Connecter Microsoft 365 (SharePoint, Outlook), Google Drive ou MCP | [Connecteurs : M365, Google Drive & MCP](/fr/manager-guide/connectors/) |
+| Configurer les politiques de sécurité, règles DLP et conformité EU AI Act | [Gouvernance IA, politiques & DLP](/fr/manager-guide/governance-and-policies/) |
+| Résoudre un blocage, un connecteur manquant, un quota ou un message d'erreur | [Dépannage et messages fréquents](/fr/references/troubleshooting/) |
+
 ## Documentation par profil
 
 Sélectionnez la section correspondant à votre rôle dans Power Prompt :
@@ -78,4 +89,4 @@ Pour les équipes IT, administrateurs systèmes et intégrateurs déployant ou c
 * **[Embarquement Team & Enterprise](/fr/getting-started/onboarding-team/)** : étapes de mise en service d'une organisation.
 * **[Offre PRO & Espace personnel](/fr/getting-started/personal-account/)** : fonctionnement d'un compte individuel PRO et réglages de l'Espace personnel.
 * **[Connexion & sécurité du compte](/fr/getting-started/account-security/)** : authentification locale, SSO d'entreprise, double authentification MFA et gestion des sessions.
-* **[Bonnes pratiques](/fr/references/best-practices/)** et **[Glossaire](/fr/references/glossary-and-checklist/)** : repères méthodologiques et définitions.
+* **[Bonnes pratiques](/fr/references/best-practices/)**, **[Dépannage](/fr/references/troubleshooting/)** et **[Glossaire](/fr/references/glossary-and-checklist/)** : repères méthodologiques, résolution des blocages courants et définitions.
