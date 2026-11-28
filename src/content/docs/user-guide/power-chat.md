@@ -12,7 +12,7 @@ The **Tools** section of the left sidebar provides daily workspaces for interact
 Open **Tools > Power Chat** to run governed conversations against the AI models authorised for your active team and workspace.
 
 ### Scope and Governance Panel
-* **Active Team & Workspace context:** The unified **Context & Governance** card at the top of the right-hand column (above **New chat**) anchors the conversation to your active Team and Workspace. When your account has access to multiple teams or workspaces, click the top row (`Team · Workspace`) to switch context in one click; switching during an ongoing conversation starts a clean new chat in the target workspace to keep FinOps attribution and GDPR isolation airtight. Single-workspace accounts operate automatically in their assigned workspace without extra switcher controls. The active context determines which `/Prompts`, `@Agents`, `#Knowledge` bases, and AI provider keys are available by default.
+* **Active Team & Workspace context:** The unified **Context & Governance** card at the top of the right-hand column (above **New chat**) anchors the conversation to your active Team and Workspace. When your account has access to multiple teams or workspaces, click the top row (`Team · Workspace`) to switch context in one click; switching during an ongoing conversation starts a clean new chat in the target workspace to keep FinOps attribution and GDPR isolation airtight. Single-workspace accounts operate automatically in their assigned workspace without extra switcher controls. The active context determines which `/Prompts`, `@Agents`, `#Knowledge` bases, and AI provider keys are available by default. If you open a saved conversation belonging to a workspace you no longer have access to, the thread opens in read-only mode with a prompt to start a new chat in your active workspace.
 * **Effective security policy:** Immediately below the context row (or as the sole line for single-workspace accounts), the read-only policy status displays the effective security policy currently governing the conversation (for example, *Standard*, *Strict*, or *Critical*). Switching context or attaching an `@Agent` automatically re-evaluates the effective policy by combining the organisation default policy, your team policies, and the agent's owner team policy (most restrictive rule wins per criterion).
 * **Fail-closed protection:** If no active security policy is published for the organisation, sending messages is disabled until an Organisation Manager publishes one.
 
@@ -25,7 +25,7 @@ The right-hand column manages your conversation history (**New conversation**, s
 
 ## 2. Adding Context: `/Prompts`, `@Agents`, `#Knowledge`, and Attachments
 
-Use the **`+`** menu in the composer or type trigger characters directly in the message box:
+Use the **`+`** menu in the composer or type trigger characters directly in the message box. When you have access to multiple workspaces, each picker includes an **Active context** / **All accessible** toggle (defaulting to **Active context**) so you can stay focused on the current workspace or browse across all authorised spaces:
 
 | Trigger | Purpose | Ordering and Access Rules |
 |---|---|---|
