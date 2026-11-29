@@ -98,7 +98,7 @@ Generate unique cryptographic keys following the [On-Premise Cryptographic Keys 
 # Power Prompt Enterprise v2 On-Premise Configuration
 # ==============================================================================
 NODE_ENV=production
-DEPLOYMENT_MODE=on_premise
+DEPLOYMENT_TOPOLOGY=ON_PREMISE
 PORT=8080
 HOST=0.0.0.0
 
@@ -133,11 +133,12 @@ SECURITY_AUDIT_SIGNING_KEY_ID=key-2026-11-onprem
 SECURITY_AUDIT_SIGNING_KEY=CHANGE_ME_ED25519_PRIVATE_PKCS8_DER_BASE64
 SECURITY_AUDIT_VERIFY_KEYS='{"key-2026-11-onprem":"CHANGE_ME_ED25519_PUBLIC_SPKI_DER_BASE64"}'
 
-# 4. Extension Pinning & Internal Outbound CIDR Allowlist (anti-SSRF)
+# 4. Extension Pinning & Internal Outbound CIDR Allowlist (anti-SSRF, requires DEPLOYMENT_TOPOLOGY=ON_PREMISE)
 ALLOWED_EXTENSION_IDS=
-ON_PREMISE_ALLOWED_INTERNAL_CIDRS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+CONNECTOR_ALLOWED_CIDRS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+MCP_ALLOWED_INTERNAL_CIDRS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
 
-# 5. Offline Deterministic RAG Embeddings (enable if no external embedding API is configured)
+# 5. RAG Embedding Mode: true = 100 % offline local vectors | false = semantic OpenAI via DB System API Key
 PP_FORCE_DETERMINISTIC_EMBEDDINGS=true
 
 # 6. Initial SUPER_ADMIN Bootstrap (remove SEED_PASSWORD immediately after first login!)
@@ -146,6 +147,8 @@ SEED_PASSWORD=CHANGE_ME_INITIAL_STRONG_PASSWORD_ONCE
 ```
 
 > **LLM API Keys:** Never place `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or any LLM secret in `.env`. 100 % of AI provider gateways and LLM API keys are configured via the secure web interface (`ADMINISTRATION > System Setup` and `OPERATIONS > Organisation > API Keys`) and stored encrypted with `AES-256-GCM` in PostgreSQL.
+
+> **Choosing `PP_FORCE_DETERMINISTIC_EMBEDDINGS` (`true` vs `false`):** Set `true` for air-gapped or Zero Cloud Egress deployments (instant local lexical vectors, zero external traffic). Set `false` when an OpenAI or compatible System API Key is authorised in the web interface to benefit from semantic RAG search across synonyms and multilingual queries (with automatic fallback to deterministic mode if unavailable). Decide before ingesting your first Knowledge Bases: changing this mode later requires restarting the backend and re-indexing existing Knowledge Bases so stored and query vectors share the same vector space.
 
 Lock down permissions immediately:
 
@@ -312,7 +315,7 @@ sudo nginx -t && sudo systemctl reload nginx
 ## 5. Connecting Enterprise AI Gateways
 
 Configure LLM gateways directly inside the web interface (`ADMINISTRATION > System Setup > Provider gateways`, `System API Keys`, `System Models`, and `ADMINISTRATION > AI Models > Authorised`):
-* **Sovereign Local Inference (Zero Cloud Egress):** Deploy an OpenAI-compatible inference server (`vLLM` or `Ollama`) on internal GPU hardware, allow its subnet in `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`, and register its private URL in `Provider gateways`.
+* **Sovereign Local Inference (Zero Cloud Egress):** Deploy an OpenAI-compatible inference server (`vLLM` or `Ollama`) on internal GPU hardware, enable `DEPLOYMENT_TOPOLOGY=ON_PREMISE`, allow its subnet in `CONNECTOR_ALLOWED_CIDRS` / `MCP_ALLOWED_INTERNAL_CIDRS`, and register its private URL in `Provider gateways`.
 * **Private Cloud Endpoints (`Azure OpenAI` / `AWS Bedrock`):** Register your Private Link / VPC endpoint URL and organisation API keys in `OPERATIONS > Organisation > API Keys`.
 
 ---
@@ -329,7 +332,7 @@ Power Prompt supports delegated user connectors (`Microsoft SharePoint & OneDriv
 | **Microsoft Outlook & Calendar** | `login.microsoftonline.com`, `graph.microsoft.com` |
 | **Google Drive (Google Workspace)** | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` |
 | **Open SaaS MCP Servers (DCR)** | `mcp.notion.com`, `mcp.atlassian.com`, `mcp.miro.com` (if enabled) |
-| **Internal Automations & MCP** | Private LAN/VLAN endpoints allowlisted in `ON_PREMISE_ALLOWED_INTERNAL_CIDRS` |
+| **Internal Automations & MCP** | Private LAN/VLAN endpoints allowlisted in `CONNECTOR_ALLOWED_CIDRS` / `MCP_ALLOWED_INTERNAL_CIDRS` |
 
 > **Known Vendor Whitelist Limitation (`Canva`, `Figma`):** Hosted MCP servers operated by Canva and Figma enforce closed partner redirect-URI whitelists and reject private corporate domains in public DCR. In On-Premise environments, prioritise native connectors (`SharePoint`, `Outlook`, `Google Drive`), open MCP servers (`Notion`, `Atlassian`, `Miro`), internal MCP servers, and Webhooks (`n8n`, `Power Automate`).
 

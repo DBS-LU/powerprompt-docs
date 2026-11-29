@@ -121,3 +121,11 @@ Le clic sur **Publier** applique trois garde-fous :
 Si un Agent utilise un connecteur externe à consentement OAuth 2.1 individuel (Microsoft SharePoint, Microsoft Outlook, Google Drive ou serveur MCP authentifié par utilisateur) :
 * **Exécutions interactives (`Power Chat` ou lancement manuel de processus) :** L'Agent s'exécute avec les droits propres de l'utilisateur connecté. Si le compte n'est pas encore lié ou si le jeton a expiré, Power Prompt restaure le brouillon du message et propose un lien direct vers **Espace personnel > Intégrations**.
 * **Exécutions autonomes (déclencheur planifié ou clé API externe sans session utilisateur interactive) :** Les appels vers un connecteur OAuth personnel sont bloqués (`HTTP 403`) par conception afin qu'une exécution autonome ne puisse jamais emprunter les identifiants personnels d'un utilisateur ou d'un approbateur. Pour une automatisation sans utilisateur présent, utilisez un connecteur géré par l'organisation.
+
+---
+
+## 6. Assistant officiel intégré `@Power Prompt`
+
+Chaque organisation (`PRO`, `TEAM`, `ENTERPRISE`) dispose nativement de l'assistant officiel **`@Power Prompt`** (disponible en français et en anglais dans **Outils > Power Chat**) :
+* **Adossé aux bases de connaissances officielles v2 :** Répond aux questions d'usage courant sur **Outils**, **Actifs**, **Opérations** et **Espace personnel** à partir des guides officiels Utilisateur & Studio et Manager, Gouvernance & Opérations.
+* **Cloisonnement strict par rôle :** `@Power Prompt` couvre exclusivement les écrans accessibles aux organisations clientes et renvoie poliment vers l'administrateur plateforme (`SUPER_ADMIN`) pour toute question d'`Administration` globale ou d'infrastructure On-Premise.

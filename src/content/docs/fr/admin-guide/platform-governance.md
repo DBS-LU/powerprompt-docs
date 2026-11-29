@@ -79,3 +79,9 @@ En complément de [Clés système, modèles & passerelles](/fr/admin-guide/syste
 
 * **Emails :** Paramétrage SMTP sortant, édition des modèles d'e-mails transactionnels bilingues (invitations, réinitialisations, MFA, notifications HITL) et consultation du journal d'envoi dans un tiroir latéral droit.
 * **Tags de Prompts :** Administration de la taxonomie globale bilingue des tags (plafonnés à `4` tags par Prompt sur toute la plateforme). Le libellé anglais est obligatoire, la clé technique générée est immuable après création, et tout tag utilisé par un Prompt ou Modèle actif est protégé contre la suppression (`HTTP 409`).
+
+---
+
+## 7. Assistant plateforme intégré `@Power Prompt Admin`
+
+Les Super Administrateurs disposent en complément de l'assistant **`@Power Prompt Admin`** (français et anglais, strictement isolé dans l'organisation Système et inaccessible aux organisations clientes). Il regroupe les trois bases de connaissances officielles (Utilisateur & Studio, Manager & Opérations, et Administration Plateforme & IT / On-Premise) pour accompagner la configuration SSO/SCIM, la gouvernance des modèles IA, la conformité sécurité et l'exploitation On-Premise.

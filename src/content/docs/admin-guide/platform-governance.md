@@ -79,3 +79,9 @@ Alongside [Provider gateways, System API Keys, and System Models](/admin-guide/s
 
 * **Emails:** Configures outbound SMTP settings, edits bilingual transactional email templates (invitations, password resets, MFA, HITL notifications), and inspects outbound email delivery logs in a right-hand detail drawer.
 * **Prompt Tags:** Manages the global bilingual taxonomy of Prompt tags (capped at `4` tags per Prompt across the platform). English labels are mandatory, generated technical keys are immutable after creation, and tags currently referenced by active Prompts or Templates are protected against accidental deletion (`HTTP 409`).
+
+---
+
+## 7. Built-in `@Power Prompt Admin` Platform Assistant
+
+Platform Super Administrators also have access to **`@Power Prompt Admin`** (English and French, isolated strictly inside the System organisation and unavailable to client tenants). It combines all three official Knowledge Bases (User & Studio, Manager & Operations, and Platform Administration & IT / On-Premise) to assist with SSO/SCIM federation, AI Models governance, security compliance, and On-Premise operations.

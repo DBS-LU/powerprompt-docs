@@ -27,20 +27,20 @@ All domain, CORS, and network allowlist settings reside in a single environment 
 
 | Variable | Description | Example | Required |
 |---|---|---|---|
-| `DEPLOYMENT_MODE` | Declares On-Premise runtime rules | `on_premise` | **Yes** |
+| `DEPLOYMENT_TOPOLOGY` | Declares On-Premise network topology for outbound SSRF controls | `ON_PREMISE` | **Yes** |
 | `FRONTEND_URL` | Primary HTTPS URL of the web application | `https://powerprompt.internal.company.com` | **Yes** |
 | `API_PUBLIC_URL` / `BACKEND_URL` | HTTPS base URL used for API and OAuth/SSO callbacks | `https://powerprompt.internal.company.com` | **Yes** |
 | `ALLOWED_ORIGINS` | Comma-separated list of additional allowed corporate HTTPS origins | `https://powerprompt.internal.company.com,https://ai.company.com` | Recommended if multi-domain |
 | `COOKIE_SECURE` | Enforces `Secure` flag on `HttpOnly` refresh cookies | `true` | **Yes** |
 | `ALLOWED_EXTENSION_IDS` | **Strict allowlist** of permitted browser extension IDs (`chrome-extension://<id>`) | `abcdef1234567890abcdef1234567890` | Required if the browser extension is deployed |
-| `ON_PREMISE_ALLOWED_INTERNAL_CIDRS` | Private RFC 1918 CIDRs permitted for **outbound** backend calls (local vLLM/Ollama, internal MCP servers, n8n) | `10.0.0.0/8,172.16.0.0/12,192.168.0.0/16` | Recommended On-Premise |
+| `CONNECTOR_ALLOWED_CIDRS` / `MCP_ALLOWED_INTERNAL_CIDRS` | Private RFC 1918 CIDRs permitted for **outbound** backend calls (local vLLM/Ollama, internal MCP servers, n8n; requires `DEPLOYMENT_TOPOLOGY=ON_PREMISE`) | `10.0.0.0/8,172.16.0.0/12,192.168.0.0/16` | Recommended On-Premise |
 
 ---
 
 ## 4. Production Security Behaviour
 
 1. **No Wildcard Browser Extension Origin:** In production, wildcard `chrome-extension://*` origins are **rejected**. Only explicit extension identifiers listed in `ALLOWED_EXTENSION_IDS` are accepted.
-2. **Outbound SSRF Protection:** By default, outbound backend calls block private IPv4/IPv6 ranges and cloud metadata endpoints (`169.254.169.254`). In On-Premise deployments, list only the specific internal subnets hosting your local LLM inference servers (`vLLM`/`Ollama`), internal MCP servers, or automation tools (`n8n`) inside `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`.
+2. **Outbound SSRF Protection:** By default, outbound backend calls block private IPv4/IPv6 ranges and cloud metadata endpoints (`169.254.169.254`). In On-Premise deployments, list only the specific internal subnets hosting your local LLM inference servers (`vLLM`/`Ollama`), internal MCP servers, or automation tools (`n8n`) inside `CONNECTOR_ALLOWED_CIDRS` and `MCP_ALLOWED_INTERNAL_CIDRS` with `DEPLOYMENT_TOPOLOGY=ON_PREMISE`.
 3. **Server-to-Server Requests (No `Origin` Header):** Health probes (`/api/system/health`), monitoring scripts, and backend API clients sending no `Origin` header bypass browser CORS checks while remaining strictly subject to API key or token authentication.
 
 ---

@@ -121,3 +121,11 @@ Clicking **Publish** enforces three safeguards:
 If an Agent attaches an external connector that uses individual OAuth 2.1 user consent (such as Microsoft SharePoint, Microsoft Outlook, Google Drive, or a user-authenticated MCP server):
 * **Interactive runs (`Power Chat` or manual process launches):** The Agent runs with the signed-in user's own permissions. If the user has not linked their account yet or their token expired, Power Prompt restores the user's draft and opens a guided prompt to **Personal Space > Integrations**.
 * **Autonomous runs (scheduled triggers or external API keys without an interactive user session):** Calls to personal OAuth connectors are blocked (`HTTP 403`) by design so an autonomous job can never borrow another user's or approver's personal credentials. For unattended automation, configure an organisation-managed connector or service credential.
+
+---
+
+## 6. Built-in `@Power Prompt` Official Assistant
+
+Every organisation (`PRO`, `TEAM`, `ENTERPRISE`) is provisioned with the official **`@Power Prompt`** assistant (available in English and French inside **Tools > Power Chat**):
+* **Backed by the official v2 Knowledge Bases:** Answers day-to-day questions across **Tools**, **Assets**, **Operations**, and **Personal Space** using the official User & Studio and Manager, Governance & Operations guides.
+* **Strict role boundary:** `@Power Prompt` focuses exclusively on organisation-facing menus and politely refers platform-wide `Administration` or On-Premise infrastructure questions to your platform `SUPER_ADMIN`.

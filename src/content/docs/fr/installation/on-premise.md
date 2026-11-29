@@ -98,7 +98,7 @@ Générez des clés cryptographiques uniques selon le guide [Clés cryptographiq
 # Configuration Power Prompt Enterprise v2 (On-Premise)
 # ==============================================================================
 NODE_ENV=production
-DEPLOYMENT_MODE=on_premise
+DEPLOYMENT_TOPOLOGY=ON_PREMISE
 PORT=8080
 HOST=0.0.0.0
 
@@ -133,11 +133,12 @@ SECURITY_AUDIT_SIGNING_KEY_ID=key-2026-11-onprem
 SECURITY_AUDIT_SIGNING_KEY=CHANGE_ME_ED25519_PRIVATE_PKCS8_DER_BASE64
 SECURITY_AUDIT_VERIFY_KEYS='{"key-2026-11-onprem":"CHANGE_ME_ED25519_PUBLIC_SPKI_DER_BASE64"}'
 
-# 4. Extensions navigateur autorisées et plages CIDR privées sortantes (anti-SSRF)
+# 4. Extensions navigateur autorisées et plages CIDR privées sortantes (anti-SSRF, exige DEPLOYMENT_TOPOLOGY=ON_PREMISE)
 ALLOWED_EXTENSION_IDS=
-ON_PREMISE_ALLOWED_INTERNAL_CIDRS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+CONNECTOR_ALLOWED_CIDRS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+MCP_ALLOWED_INTERNAL_CIDRS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
 
-# 5. Embeddings RAG déterministes hors-ligne (activer si aucune API d'embedding externe n'est configurée)
+# 5. Mode d'embeddings RAG : true = calcul local 100 % hors-ligne | false = sémantique OpenAI via clé système en base
 PP_FORCE_DETERMINISTIC_EMBEDDINGS=true
 
 # 6. Bootstrap initial du premier SUPER_ADMIN (supprimer SEED_PASSWORD dès le premier login !)
@@ -146,6 +147,8 @@ SEED_PASSWORD=CHANGE_ME_INITIAL_STRONG_PASSWORD_ONCE
 ```
 
 > **Note essentielle sur les clés API LLM :** ne renseignez jamais `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` ni aucune clé LLM dans `.env`. 100 % des passerelles et clés API LLM sont configurées via l'interface sécurisée (`ADMINISTRATION > Configuration` et `OPERATIONS > Organisation > Clés API`) et stockées chiffrées en `AES-256-GCM` dans PostgreSQL.
+
+> **Arbitrage `PP_FORCE_DETERMINISTIC_EMBEDDINGS` (`true` vs `false`) :** laissez `true` en déploiement air-gapped / Zero Cloud Egress (vecteurs lexicaux locaux instantanés, zéro flux sortant). Passez à `false` si une clé système OpenAI (ou compatible) est autorisée dans l'interface web afin de bénéficier d'une recherche RAG sémantique sur les synonymes et les questions multilingues (avec bascule automatique en secours local en cas d'indisponibilité). Arrêtez ce choix avant d'ingérer vos bases de connaissances : tout changement ultérieur impose un redémarrage du backend et une réindexation des bases existantes pour conserver un espace vectoriel homogène.
 
 Verrouillez immédiatement les permissions :
 
@@ -312,7 +315,7 @@ sudo nginx -t && sudo systemctl reload nginx
 ## 5. Connexion aux passerelles LLM d'entreprise
 
 Configurez vos passerelles directement dans l'interface web (`ADMINISTRATION > Configuration > Provider gateways`, `System API Keys`, `System Models` et `ADMINISTRATION > Modèles IA > Autorisés`) :
-* **Inférence locale souveraine (Zero Cloud Egress) :** déployez un serveur compatible OpenAI (`vLLM` ou `Ollama`) sur un serveur GPU interne, autorisez son sous-réseau dans `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`, puis déclarez son URL privée dans `Provider gateways`.
+* **Inférence locale souveraine (Zero Cloud Egress) :** déployez un serveur compatible OpenAI (`vLLM` ou `Ollama`) sur un serveur GPU interne, activez `DEPLOYMENT_TOPOLOGY=ON_PREMISE`, autorisez son sous-réseau dans `CONNECTOR_ALLOWED_CIDRS` / `MCP_ALLOWED_INTERNAL_CIDRS`, puis déclarez son URL privée dans `Provider gateways`.
 * **Passerelles Cloud privées (`Azure OpenAI` / `AWS Bedrock`) :** renseignez votre endpoint Private Link / VPC et vos clés d'organisation dans `OPERATIONS > Organisation > Clés API`.
 
 ---
@@ -329,7 +332,7 @@ Power Prompt prend en charge les connecteurs délégués par utilisateur (`Micro
 | **Microsoft Outlook & Calendrier** | `login.microsoftonline.com`, `graph.microsoft.com` |
 | **Google Drive (Google Workspace)** | `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com` |
 | **Serveurs MCP SaaS ouverts (DCR)** | `mcp.notion.com`, `mcp.atlassian.com`, `mcp.miro.com` (si activés) |
-| **Automatisations et MCP internes** | Endpoints LAN/VLAN autorisés dans `ON_PREMISE_ALLOWED_INTERNAL_CIDRS` |
+| **Automatisations et MCP internes** | Endpoints LAN/VLAN autorisés dans `CONNECTOR_ALLOWED_CIDRS` / `MCP_ALLOWED_INTERNAL_CIDRS` |
 
 > **Limitation connue (`Canva`, `Figma`) :** les serveurs MCP hébergés de Canva et Figma appliquent une liste blanche fermée de domaines partenaires et rejettent les domaines privés d'entreprise en DCR public. En On-Premise, privilégiez les connecteurs natifs (`SharePoint`, `Outlook`, `Google Drive`), les MCP ouverts (`Notion`, `Atlassian`, `Miro`), les serveurs MCP internes et les Webhooks (`n8n`, `Power Automate`).
 

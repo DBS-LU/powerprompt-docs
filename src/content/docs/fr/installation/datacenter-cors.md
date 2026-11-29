@@ -27,20 +27,20 @@ L'ensemble des paramètres de domaine, CORS et filtrage réseau réside dans un 
 
 | Variable | Rôle | Exemple | Obligatoire |
 |---|---|---|---|
-| `DEPLOYMENT_MODE` | Active les règles runtime On-Premise | `on_premise` | **Oui** |
+| `DEPLOYMENT_TOPOLOGY` | Active la topologie réseau On-Premise pour le contrôle SSRF sortant | `ON_PREMISE` | **Oui** |
 | `FRONTEND_URL` | URL HTTPS primaire de l'interface web | `https://powerprompt.interne.entreprise.com` | **Oui** |
 | `API_PUBLIC_URL` / `BACKEND_URL` | URL HTTPS utilisée pour l'API et les callbacks OAuth/SSO | `https://powerprompt.interne.entreprise.com` | **Oui** |
 | `ALLOWED_ORIGINS` | Liste CSV d'origines HTTPS d'entreprise additionnelles | `https://powerprompt.interne.entreprise.com,https://ia.entreprise.com` | Recommandé si multi-domaines |
 | `COOKIE_SECURE` | Impose l'attribut `Secure` sur les cookies `HttpOnly` | `true` | **Oui** |
 | `ALLOWED_EXTENSION_IDS` | **Liste blanche stricte** des identifiants d'extensions navigateur autorisées (`chrome-extension://<id>`) | `abcdef1234567890abcdef1234567890` | Obligatoire si l'extension navigateur est déployée |
-| `ON_PREMISE_ALLOWED_INTERNAL_CIDRS` | Plages privées RFC 1918 autorisées en **sortie** par la protection anti-SSRF (LLM local vLLM/Ollama, serveurs MCP internes, n8n) | `10.0.0.0/8,172.16.0.0/12,192.168.0.0/16` | Recommandé en On-Premise |
+| `CONNECTOR_ALLOWED_CIDRS` / `MCP_ALLOWED_INTERNAL_CIDRS` | Plages privées RFC 1918 autorisées en **sortie** par la protection anti-SSRF (LLM local vLLM/Ollama, serveurs MCP internes, n8n ; exige `DEPLOYMENT_TOPOLOGY=ON_PREMISE`) | `10.0.0.0/8,172.16.0.0/12,192.168.0.0/16` | Recommandé en On-Premise |
 
 ---
 
 ## 4. Comportement de sécurité en production
 
 1. **Aucun wildcard sur les extensions navigateur :** en production, le motif générique `chrome-extension://*` est **rejeté**. Seuls les identifiants d'extensions déclarés explicitement dans `ALLOWED_EXTENSION_IDS` sont acceptés.
-2. **Protection anti-SSRF en sortie :** par défaut, le backend bloque tout appel sortant vers les adresses privées IPv4/IPv6 et les endpoints de métadonnées cloud (`169.254.169.254`). En déploiement On-Premise, renseignez uniquement les sous-réseaux internes hébergeant vos serveurs d'inférence locaux (`vLLM`/`Ollama`), vos serveurs MCP internes ou vos automatisations (`n8n`) dans `ON_PREMISE_ALLOWED_INTERNAL_CIDRS`.
+2. **Protection anti-SSRF en sortie :** par défaut, le backend bloque tout appel sortant vers les adresses privées IPv4/IPv6 et les endpoints de métadonnées cloud (`169.254.169.254`). En déploiement On-Premise, renseignez uniquement les sous-réseaux internes hébergeant vos serveurs d'inférence locaux (`vLLM`/`Ollama`), vos serveurs MCP internes ou vos automatisations (`n8n`) dans `CONNECTOR_ALLOWED_CIDRS` et `MCP_ALLOWED_INTERNAL_CIDRS` avec `DEPLOYMENT_TOPOLOGY=ON_PREMISE`.
 3. **Requêtes serveur à serveur (sans en-tête `Origin`) :** les sondes de santé (`/api/system/health`), outils de supervision et clients API serveur ne sont pas filtrés par CORS et restent soumis à l'authentification par clé API ou jeton.
 
 ---
