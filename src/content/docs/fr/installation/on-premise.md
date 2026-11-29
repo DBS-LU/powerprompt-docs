@@ -110,17 +110,21 @@ ALLOWED_ORIGINS=https://powerprompt.interne.entreprise.com
 COOKIE_SECURE=true
 ENABLE_DEMO_RESET_CRON=false
 
-# 2. Base de données PostgreSQL 17 + pgvector
+# 2. Base de données PostgreSQL 17 + pgvector (séparation des 4 rôles moindres privilèges)
 POSTGRES_DB=powerprompt_prod
 POSTGRES_USER=pp_admin
-POSTGRES_PASSWORD=CHANGE_ME_DB_PASSWORD_32_ALPHANUM
+POSTGRES_PASSWORD=CHANGE_ME_ADMIN_PASSWORD_32_ALPHANUM
+PP_APP_DB_PASSWORD=CHANGE_ME_APP_PASSWORD_32_ALPHANUM
+PP_MAINT_DB_PASSWORD=CHANGE_ME_MAINT_PASSWORD_32_ALPHANUM
 DB_HOST=database
 DB_PORT=5432
 DB_NAME=powerprompt_prod
-DB_USER=pp_admin
-DB_PASSWORD=CHANGE_ME_DB_PASSWORD_32_ALPHANUM
+DB_USER=powerprompt_app
+DB_PASSWORD=CHANGE_ME_APP_PASSWORD_32_ALPHANUM
+DB_ENFORCE_LEAST_PRIVILEGE=true
 DB_SSL=false
-PP_DB_MAINTENANCE_URL=postgresql://pp_admin:CHANGE_ME_DB_PASSWORD_32_ALPHANUM@database:5432/powerprompt_prod
+PP_DB_MIGRATION_URL=postgresql://pp_admin:CHANGE_ME_ADMIN_PASSWORD_32_ALPHANUM@database:5432/powerprompt_prod
+PP_DB_MAINTENANCE_URL=postgresql://pp_maintenance_worker:CHANGE_ME_MAINT_PASSWORD_32_ALPHANUM@database:5432/powerprompt_prod
 
 # 3. Secrets cryptographiques obligatoires (démarrage Fail-Closed)
 JWT_SECRET=CHANGE_ME_JWT_SECRET_BASE64URL
@@ -171,8 +175,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PP_APP_DB_PASSWORD: ${PP_APP_DB_PASSWORD}
+      PP_MAINT_DB_PASSWORD: ${PP_MAINT_DB_PASSWORD}
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
     networks:
       - powerprompt-net
     healthcheck:
@@ -181,24 +188,92 @@ services:
       timeout: 5s
       retries: 5
 
-  backend:
+  migrate:
     image: ghcr.io/digital-business-services/powerprompt-backend:v2.0
-    container_name: powerprompt-backend
-    restart: unless-stopped
-    env_file: .env
+    container_name: powerprompt-migrate
+    restart: "no"
+    working_dir: /app/apps/backend
+    command: ["pnpm", "knex:migrate"]
+    environment:
+      NODE_ENV: production
+      PP_DISABLE_DOTENV: "1"
+      PP_DB_MIGRATION_URL: ${PP_DB_MIGRATION_URL}
     depends_on:
       database:
         condition: service_healthy
     networks:
       - powerprompt-net
+
+  backend:
+    image: ghcr.io/digital-business-services/powerprompt-backend:v2.0
+    container_name: powerprompt-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DEPLOYMENT_TOPOLOGY: ON_PREMISE
+      PORT: "8080"
+      HOST: 0.0.0.0
+      PP_DISABLE_DOTENV: "1"
+      FRONTEND_URL: ${FRONTEND_URL}
+      API_PUBLIC_URL: ${API_PUBLIC_URL}
+      BACKEND_URL: ${BACKEND_URL}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
+      COOKIE_SECURE: ${COOKIE_SECURE}
+      ENABLE_DEMO_RESET_CRON: ${ENABLE_DEMO_RESET_CRON}
+      DB_HOST: database
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: powerprompt_app
+      DB_PASSWORD: ${PP_APP_DB_PASSWORD}
+      DB_ENFORCE_LEAST_PRIVILEGE: "true"
+      DB_SSL: ${DB_SSL}
+      JWT_SECRET: ${JWT_SECRET}
+      ORIGIN_KEY: ${ORIGIN_KEY}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY}
+      PP_PSEUDONYMIZATION_MASTER_KEY: ${PP_PSEUDONYMIZATION_MASTER_KEY}
+      SECURITY_AUDIT_SIGNING_KEY_ID: ${SECURITY_AUDIT_SIGNING_KEY_ID}
+      SECURITY_AUDIT_SIGNING_KEY: ${SECURITY_AUDIT_SIGNING_KEY}
+      SECURITY_AUDIT_VERIFY_KEYS: ${SECURITY_AUDIT_VERIFY_KEYS}
+      ALLOWED_EXTENSION_IDS: ${ALLOWED_EXTENSION_IDS}
+      CONNECTOR_ALLOWED_CIDRS: ${CONNECTOR_ALLOWED_CIDRS}
+      MCP_ALLOWED_INTERNAL_CIDRS: ${MCP_ALLOWED_INTERNAL_CIDRS}
+      PP_FORCE_DETERMINISTIC_EMBEDDINGS: ${PP_FORCE_DETERMINISTIC_EMBEDDINGS}
+    depends_on:
+      database:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - powerprompt-net
     ports:
       - "127.0.0.1:8080:8080"
+
+  security-retention:
+    profiles: ["maintenance"]
+    image: ghcr.io/digital-business-services/powerprompt-backend:v2.0
+    container_name: powerprompt-security-retention
+    restart: "no"
+    working_dir: /app/apps/backend
+    command: ["node", "dist/modules/governance/security/jobs/security-log-retention.job.js"]
+    environment:
+      NODE_ENV: production
+      KNEX_POOL_MIN: "0"
+      PP_DISABLE_DOTENV: "1"
+      DB_ENFORCE_LEAST_PRIVILEGE: "true"
+      PP_DB_MAINTENANCE_URL: ${PP_DB_MAINTENANCE_URL}
+      SECURITY_AUDIT_SIGNING_KEY_ID: ${SECURITY_AUDIT_SIGNING_KEY_ID}
+      SECURITY_AUDIT_SIGNING_KEY: ${SECURITY_AUDIT_SIGNING_KEY}
+      SECURITY_AUDIT_VERIFY_KEYS: ${SECURITY_AUDIT_VERIFY_KEYS}
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - powerprompt-net
 
   frontend:
     image: ghcr.io/digital-business-services/powerprompt-frontend:v2.0
     container_name: powerprompt-frontend
     restart: unless-stopped
-    env_file: .env
     depends_on:
       - backend
     networks:
@@ -211,22 +286,21 @@ networks:
     driver: bridge
 ```
 
-### Étape 5 : Extensions, migrations et seed initial
+### Étape 5 : Extensions, migrations isolées et seed initial
+
+> **PostgreSQL managé (RDS, Cloud SQL, Azure Flexible Server) :** le provisionnement initial des rôles (`provision-db-roles.sh`) et les migrations de schéma requièrent un compte administrateur doté de `CREATEROLE` et de l'appartenance aux rôles cibles (ou `SUPERUSER` en cluster auto-hébergé). L'API applicative ne démarre jamais sous ce compte : elle s'exécute exclusivement sous `powerprompt_app` avec `DB_ENFORCE_LEAST_PRIVILEGE=true`.
 
 ```bash
 cd /opt/powerprompt
 
-# 1. Démarrer PostgreSQL en premier et activer pgcrypto + pgvector
-sudo docker compose up -d database
-sudo docker compose exec -T database psql -U "${POSTGRES_USER}" -d "${POSTGRES_DB}" \
-  -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS vector;"
-
-# 2. Démarrer l'ensemble de la stack
+# 1. Démarrer la stack : database (extensions + rôles moindres privilèges) -> migrate -> backend (powerprompt_app)
 sudo docker compose up -d
 
-# 3. Appliquer les migrations Knex et initialiser le compte bootstrap SUPER_ADMIN
-sudo docker compose exec backend pnpm knex:migrate
+# 2. Initialiser le compte bootstrap SUPER_ADMIN (une seule fois)
 sudo docker compose exec backend pnpm knex:seed
+
+# 3. Exécuter la maintenance quotidienne (ex. cron à 04:15 UTC sous pp_maintenance_worker)
+sudo docker compose --profile maintenance run --rm security-retention
 ```
 
 ---
@@ -375,12 +449,14 @@ curl -s -o /dev/null -w "API_DOCS_STATUS=%{http_code}\n" https://powerprompt.int
 0 2 * * * docker compose -f /opt/powerprompt/docker-compose.yml exec -T database pg_dump -U pp_admin -Fc -b --no-owner --no-privileges powerprompt_prod > /opt/powerprompt/backups/pp_$(date +\%Y\%m\%d).dump && sha256sum /opt/powerprompt/backups/pp_$(date +\%Y\%m\%d).dump > /opt/powerprompt/backups/pp_$(date +\%Y\%m\%d).dump.sha256
 ```
 
-### Rejeu RGPD obligatoire après restauration (Article 17)
+### Réconciliation des privilèges et rejeu RGPD obligatoires après restauration (DR / Article 17)
 
-Après toute restauration d'une sauvegarde PostgreSQL, exécutez impérativement le rejeu des effacements RGPD pour ne jamais ressusciter des données supprimées :
+Après toute restauration d'une sauvegarde PostgreSQL (`--no-owner --no-privileges`), réconciliez impérativement les propriétés et privilèges moindres privilèges via la fonction SQL dédiée, puis exécutez le rejeu des effacements RGPD afin de ne jamais ressusciter des données supprimées :
 
 ```bash
 cd /opt/powerprompt
+sudo docker compose exec -T database psql -U "${POSTGRES_USER}" -d "${POSTGRES_DB}" \
+  -c "SELECT public.reconcile_runtime_role_privileges('${POSTGRES_USER}');"
 sudo docker compose exec backend pnpm gdpr:replay-erasures --dry-run
 sudo docker compose exec backend pnpm gdpr:replay-erasures
 ```
@@ -392,8 +468,8 @@ cd /opt/powerprompt
 TS=$(date +%Y%m%d_%H%M%S)
 sudo docker compose exec -T database pg_dump -U pp_admin -Fc -b --no-owner --no-privileges powerprompt_prod > "backups/pre_upgrade_${TS}.dump"
 sudo docker compose pull
+sudo docker compose run --rm migrate
 sudo docker compose up -d
-sudo docker compose exec backend pnpm knex:migrate
 curl -sS https://powerprompt.interne.entreprise.com/api/system/health
 ```
 

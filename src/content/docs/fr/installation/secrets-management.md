@@ -10,7 +10,7 @@ Ce guide décrit les variables cryptographiques obligatoires pour exploiter **Po
 ## 1. Principes fondamentaux de sécurité
 
 1. **Démarrage Fail-Closed :** le serveur applicatif refuse de démarrer si une variable cryptographique obligatoire est absente ou mal formée. Aucun secret par défaut ni mot de passe codé en dur n'existe dans les images logicielles.
-2. **Permissions strictes sur l'hôte :** centralisez les variables dans un fichier unique (`/opt/powerprompt/.env` sous Docker Compose ou `/etc/powerprompt/backend.env` en déploiement Linux natif) verrouillé en `chmod 600` et appartenant à `root` (ou au compte de service dédié).
+2. **Cloisonnement strict des secrets sur l'hôte :** sous Linux natif (`systemd`), séparez impérativement les identifiants dans trois fichiers `chmod 600` détenus par `root:root` (`/etc/powerprompt/backend.env` pour le runtime `powerprompt_app` sous `pp-app`, `/etc/powerprompt/migration.env` pour les migrations DDL et `/etc/powerprompt/maintenance.env` pour `pp_maintenance_worker` sous `pp-maintenance`, avec `PP_DISABLE_DOTENV=1`). Sous Docker Compose, verrouillez `/opt/powerprompt/.env` en `chmod 600 root:root` pour la substitution Compose et injectez exclusivement les variables nécessaires à chaque conteneur via `environment:` (sans jamais monter `env_file: .env` dans `backend` ou `frontend`).
 3. **Zéro clé API LLM dans `.env` :** 100 % des passerelles fournisseurs, clés API LLM et jetons OAuth de connecteurs sont configurés via l'interface sécurisée et stockés chiffrés dans PostgreSQL 17 en **AES-256-GCM** avec dérivation de clé par organisation (**HKDF-SHA256**).
 4. **Conservation séparée des clés :** sauvegardez `DATA_ENCRYPTION_KEY`, `PP_PSEUDONYMIZATION_MASTER_KEY` et les clés `SECURITY_AUDIT_*` dans votre coffre-fort IT d'entreprise (HSM, HashiCorp Vault, CyberArk, KeePassXC) séparément des sauvegardes de base de données.
 
@@ -47,8 +47,9 @@ console.log("PUBLIC_SPKI_B64=" + publicKey.export({ type: "spki", format: "der" 
 
 | Variable | Format attendu | Rôle |
 |---|---|---|
-| `DB_PASSWORD` | 32 car. alphanumériques | Authentification de l'application sur PostgreSQL 17 |
-| `PP_DB_MAINTENANCE_URL` | URI PostgreSQL | Connexion dédiée à la purge des partitions expirées du journal d'audit sécurité |
+| `DB_USER` / `DB_PASSWORD` | `powerprompt_app` + 32 car. alphanumériques | Authentification moindres privilèges de l'application sur PostgreSQL 17 (`DB_ENFORCE_LEAST_PRIVILEGE=true`) |
+| `PP_DB_MIGRATION_URL` | URI PostgreSQL administrateur (`pp_admin`) | Connexion hors runtime dédiée aux migrations DDL et sauvegardes `pg_dump` (conteneur `migrate` ou `/etc/powerprompt/migration.env`) |
+| `PP_DB_MAINTENANCE_URL` | URI PostgreSQL (`pp_maintenance_worker`) | Connexion isolée dédiée à la rétention quotidienne (partitions d'audit, ledger et télémétrie via `security-retention` ou `/etc/powerprompt/maintenance.env`) |
 | `JWT_SECRET` | `>= 32` car. Base64URL | Signature des jetons d'accès JWT (les refresh tokens sont hachés `SHA-256` en base) |
 | `ORIGIN_KEY` | `>= 32` car. Base64URL | Jeton de liaison origine / reverse proxy |
 | `DATA_ENCRYPTION_KEY` | Exactement 64 car. hex (256 bits) | Clé maître `AES-256-GCM` + `HKDF-SHA256` (clés LLM, secrets MFA, jetons OAuth 2.1, artefacts) |

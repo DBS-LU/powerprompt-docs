@@ -10,7 +10,7 @@ This guide covers the cryptographic variables required when operating **Power Pr
 ## 1. Core Security Principles
 
 1. **Fail-Closed Startup:** The backend refuses to boot if any mandatory cryptographic variable is missing or malformed. No default secrets or fallback passwords exist in the application images.
-2. **Strict Host File Permissions:** Store environment variables in a single dedicated file (`/opt/powerprompt/.env` for Docker Compose or `/etc/powerprompt/backend.env` for native Linux systemd) locked to `chmod 600` and owned by `root` (or the dedicated service account).
+2. **Strict Host Secret Isolation:** On native Linux (`systemd`), separate credentials across three `chmod 600 root:root` files (`/etc/powerprompt/backend.env` for the least-privilege `powerprompt_app` runtime under `pp-app`, `/etc/powerprompt/migration.env` for offline DDL migrations, and `/etc/powerprompt/maintenance.env` for `pp_maintenance_worker` under `pp-maintenance`, with `PP_DISABLE_DOTENV=1`). Under Docker Compose, lock `/opt/powerprompt/.env` to `chmod 600 root:root` for Compose interpolation and inject only scoped variables per container via `environment:` (never mount `env_file: .env` into `backend` or `frontend`).
 3. **Zero LLM Keys in `.env`:** 100 % of AI provider gateways, LLM API keys, and OAuth connector tokens are configured through the web interface and stored encrypted inside PostgreSQL 17 using **AES-256-GCM** with tenant-scoped **HKDF-SHA256** key derivation.
 4. **Independent Key Custody:** Back up your `DATA_ENCRYPTION_KEY`, `PP_PSEUDONYMIZATION_MASTER_KEY`, and `SECURITY_AUDIT_*` keys inside your corporate secrets vault (e.g. HSM, HashiCorp Vault, CyberArk, KeePassXC) separately from database dumps.
 
@@ -47,8 +47,9 @@ console.log("PUBLIC_SPKI_B64=" + publicKey.export({ type: "spki", format: "der" 
 
 | Variable | Format | Purpose |
 |---|---|---|
-| `DB_PASSWORD` | 32 alphanumeric chars | PostgreSQL 17 application database authentication |
-| `PP_DB_MAINTENANCE_URL` | PostgreSQL URI | Dedicated connection used to drop expired security audit partitions |
+| `DB_USER` / `DB_PASSWORD` | `powerprompt_app` + 32 alphanumeric chars | Least-privilege application authentication on PostgreSQL 17 (`DB_ENFORCE_LEAST_PRIVILEGE=true`) |
+| `PP_DB_MIGRATION_URL` | Administrative PostgreSQL URI (`pp_admin`) | Out-of-band connection dedicated to DDL migrations and `pg_dump` backups (`migrate` container or `/etc/powerprompt/migration.env`) |
+| `PP_DB_MAINTENANCE_URL` | Maintenance PostgreSQL URI (`pp_maintenance_worker`) | Isolated connection dedicated to daily retention (security audit partitions, ledger, telemetry via `security-retention` or `/etc/powerprompt/maintenance.env`) |
 | `JWT_SECRET` | `>= 32` chars Base64URL | Access token signing (refresh tokens are stored hashed with `SHA-256`) |
 | `ORIGIN_KEY` | `>= 32` chars Base64URL | Origin / reverse-proxy request binding token |
 | `DATA_ENCRYPTION_KEY` | Exact 64 hex chars (256-bit) | Master key for `AES-256-GCM` + `HKDF-SHA256` encryption of LLM keys, MFA secrets, OAuth 2.1 tokens, and execution artifacts |
