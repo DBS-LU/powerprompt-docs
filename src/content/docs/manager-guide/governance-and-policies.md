@@ -11,6 +11,8 @@ It brings together **six interconnected tabs**: **Enterprise Policies**, **Tools
 
 ## 1. Enterprise Policies (`Operations > Governance > Enterprise Policies`)
 
+![Governance console showing the six governance tabs and the three baseline Enterprise Policies with DLP and HITL controls](/images/v2/en/governance-policies.png)
+
 Power Prompt enforces server-side security policies across every native AI run (**Power Chat**, **Builder**, **Skills**, **Agents**, **BPMN Processes**, and API runs).
 
 ### Three Baseline Security Tiers

@@ -38,7 +38,7 @@ The **Source** column shows how each account was provisioned:
 |---|---|
 | **Local Account** | Created with a local password and optional MFA. |
 | **Invited** | Onboarded manually by a manager via email invitation. |
-| **Odoo Sync** | Provisioned automatically from a B2B subscription. |
+| **Subscription Sync** | Provisioned automatically from a B2B subscription. |
 | **SSO / JIT** | Created automatically on first corporate SSO login (Just-in-Time). |
 | **SCIM v2.0** / **Directory** | Provisioned and lifecycle-managed by your corporate Identity Provider (Entra ID, Okta, etc.). |
 

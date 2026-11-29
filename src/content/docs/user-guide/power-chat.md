@@ -9,6 +9,8 @@ The **Tools** section of the left sidebar provides daily workspaces for interact
 
 ## 1. Power Chat Overview
 
+![Power Chat interface showing the active Team and Workspace context card, governance policy pill, and model selector](/images/v2/en/power-chat.png)
+
 Open **Tools > Power Chat** to run governed conversations against the AI models authorised for your active team and workspace.
 
 ### Scope and Governance Panel
@@ -62,6 +64,8 @@ Use the **`+`** menu in the composer or type trigger characters directly in the 
 ---
 
 ## 5. Document Converter (`Tools > Converter`)
+
+![Document Converter workspace converting office and PDF documents to clean Markdown in memory](/images/v2/en/converter.png)
 
 Open **Tools > Converter** to convert office documents into clean GitHub-Flavored Markdown strictly in memory, without uploading files to external third-party converters.
 

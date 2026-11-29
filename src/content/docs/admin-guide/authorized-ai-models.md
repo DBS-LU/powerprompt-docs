@@ -17,6 +17,8 @@ Power Prompt separates model governance from asset design across all editors, te
 
 ## 2. Three Tabs of `Administration > AI Models`
 
+![Administration > AI Models console displaying authorised models, EUR pricing per million tokens, health status, and lifecycle badges](/images/v2/en/admin-ai-models.png)
+
 ### 2.1 `Authorised` (Enterprise Allowlist)
 Lists every user-accessible AI model approved for the deployment:
 * **Columns:** `Model`, `Provider`, `Cost / 1M Input`, `Cost / 1M Output` (formatted in `€ EUR`, or `Dynamic` badge for dynamic meta-routers), `Health`, `Status`, `Lifecycle` (`Active`, `Deprecated`, `Retired`, `Archived`), and `Actions` (toggle status, edit pricing/tier/fallback, run health probe, delete).

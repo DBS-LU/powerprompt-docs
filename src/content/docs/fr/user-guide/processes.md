@@ -63,6 +63,8 @@ Cliquez sur **Importer SOP / Document** pour transformer une procédure interne 
 
 ## 3. Modéliser dans le studio visuel
 
+![Studio visuel de processus BPMN 2.0 combinant Compétences gouvernées, Agent autonome (@Power Prompt) et Revue humaine](/images/v2/fr/processes-designer.png)
+
 ### Commandes du studio
 * **Sélecteur de vue :** Basculez entre la vue **Métier** (cartes simplifiées) et la vue **BPMN 2.0** (notation normalisée).
 * **Alignement automatique :** Calcule instantanément une mise en page 2D propre de gauche à droite sans chevauchement.

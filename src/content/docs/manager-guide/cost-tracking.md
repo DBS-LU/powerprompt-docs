@@ -11,6 +11,8 @@ All financial figures across Power Prompt are unified in **`€ EUR`** and recon
 
 ## 1. The Five Tabs of `Operations > Usage & Costs`
 
+![Usage & Costs FinOps dashboard tracking AI spend in EUR, runs, tokens, and model distribution](/images/v2/en/finops-usage.png)
+
 ### 1.1 `AI Usage` (Default)
 Tracks consumption trends over the selected timeframe and scope:
 * **5 summary KPI cards:** Total requests, token volume, cumulative spend (`€ EUR`), active AI models, and active contributors.

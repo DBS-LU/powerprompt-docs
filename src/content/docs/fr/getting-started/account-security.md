@@ -9,6 +9,8 @@ Power Prompt applique des contrôles stricts d'authentification, de chiffrement 
 
 ## 1. Se connecter à Power Prompt
 
+![Écran de connexion Power Prompt prenant en charge les identifiants locaux, Enterprise SSO, Microsoft et Google](/images/v2/fr/login.png)
+
 Selon la configuration retenue par votre organisation, trois méthodes de connexion sont prises en charge :
 
 ### Adresse e-mail et mot de passe local

@@ -9,6 +9,8 @@ Les Prompts sont des modèles d'instructions réutilisables gérés dans **Actif
 
 ## 1. Ouvrir l'éditeur de prompt
 
+![Éditeur de prompt affichant le bouton Classification, la bascule Écrire et Aperçu, les Variables, les Tags et les Modèles](/images/v2/fr/prompt-editor.png)
+
 * **Créer un prompt :** ouvrez **Actifs > Prompts**, cliquez sur **Créer** à droite de la barre d'outils puis sélectionnez **Créer un prompt**.
 * **Modifier un prompt existant :** cliquez sur la ligne du prompt ou sur son icône d'édition dans **Actifs > Prompts**.
 

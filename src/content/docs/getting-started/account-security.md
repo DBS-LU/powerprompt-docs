@@ -9,6 +9,8 @@ Power Prompt enforces strict authentication, encryption, and session security co
 
 ## 1. Signing In to Power Prompt
 
+![Power Prompt sign-in screen supporting local credentials, Enterprise SSO, Microsoft, and Google authentication](/images/v2/en/login.png)
+
 Depending on your organisation's identity configuration, three sign-in methods are supported:
 
 ### Local Email and Password

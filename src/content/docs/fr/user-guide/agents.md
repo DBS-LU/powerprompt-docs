@@ -11,6 +11,8 @@ Un Agent publié s'invoque avec `@Agent` dans [Power Chat](/fr/user-guide/power-
 
 ## 1. Parcourir le catalogue (`Actifs > Agents`)
 
+![Catalogue des Agents présentant l'assistant officiel @Power Prompt avec ses compétences, sa politique et sa version](/images/v2/fr/agents-catalog.png)
+
 Ouvrez **Actifs > Agents** dans le menu latéral gauche pour consulter et administrer les Agents de votre périmètre.
 
 ### Barre d'outils

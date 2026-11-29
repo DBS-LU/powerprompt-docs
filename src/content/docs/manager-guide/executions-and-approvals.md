@@ -21,6 +21,8 @@ description: "Supervising live BPMN processes, processing Human-in-the-Loop appr
 
 ## 2. Tab 1: `Processes` (Live Master-Detail Cockpit)
 
+![Execution Center featuring Processes, Approval Inbox, and Execution Ledger tabs with EUR cost columns](/images/v2/en/executions-center.png)
+
 The **Processes** tab provides a two-column live supervisory view (`35%` left / `65%` right) for published BPMN 2.0 workflows:
 * **Left column:** Filterable list of published processes and active or recent runs (`Running`, `Waiting for approval`, `Completed`, `Failed`, `Cancelled`), with direct process launch or navigation to the dedicated [Process Runner](/user-guide/processes/).
 * **Right column:** Live step-by-step progress timeline, collapsible intermediate node outputs, inline **Human Task** approval forms, final formatted Markdown deliverable, and downloadable encrypted artefacts (`.docx`, `.xlsx`, `.pptx`, `.png`/`.svg`, up to `25 MB`).

@@ -11,6 +11,8 @@ Les trois onglets de **Builder** s'exécutent sur les modèles système configur
 
 ## 1. Navigation dans Builder
 
+![Atelier Builder regroupant les onglets Architecte de prompt, Optimisation de prompt et Architecte de compétence](/images/v2/fr/builder.png)
+
 Ouvrez **Outils > Builder** pour accéder aux trois onglets reposant sur la même mise en page à deux cartes (paramètres et saisie à gauche, résultat et enregistrement à droite) :
 
 | Onglet | Rôle principal | Actif créé |

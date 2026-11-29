@@ -14,6 +14,8 @@ Power Prompt s'appuie sur le standard **OAuth 2.0 / OAuth 2.1 avec PKCE** :
 
 ## 1. Consulter les connecteurs disponibles et leurs statuts
 
+![Écran Espace personnel > Intégrations dédié à la gestion des connexions OAuth 2.1 personnelles](/images/v2/fr/personal-integrations.png)
+
 Ouvrez le menu de votre compte en bas à gauche de la barre latérale et cliquez sur **Espace personnel > Intégrations**.
 
 L'écran affiche uniquement les connecteurs externes actifs autorisés pour votre organisation ou pour les équipes dont vous êtes membre. Utilisez la recherche et les filtres de statut pour repérer une intégration. Chaque carte affiche l'un des quatre statuts suivants :

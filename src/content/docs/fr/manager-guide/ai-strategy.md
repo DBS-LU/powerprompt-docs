@@ -11,6 +11,8 @@ Les données financières sont réconciliées directement avec **Opérations > U
 
 ## 1. Onglet 1 : `Adoption & ROI`
 
+![Tableau de bord Stratégie IA présentant le taux d'adoption, l'impact financier net, les actifs publiés et la valeur par espace](/images/v2/fr/ai-strategy.png)
+
 Suivez l'usage réel de la plateforme par équipe, espace de travail, canal et actif métier sur la période sélectionnée.
 
 ### Cinq cartes KPI de pilotage

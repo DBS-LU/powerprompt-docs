@@ -11,6 +11,8 @@ All financial figures reconcile directly with **Operations > Usage & Costs > Fin
 
 ## 1. Tab 1: `Adoption & ROI`
 
+![AI Strategy dashboard showing Adoption Rate, Net Financial Impact, Published Assets, and Workspace Value metrics](/images/v2/en/ai-strategy.png)
+
 Track real platform usage across teams, workspaces, channels, and business assets over any selected reporting period.
 
 ### Five Executive KPI Cards

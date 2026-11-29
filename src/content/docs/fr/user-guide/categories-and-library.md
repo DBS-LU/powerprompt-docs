@@ -9,6 +9,8 @@ description: "Naviguer dans Actifs > Prompts : tableaux par catégories repliabl
 
 ## 1. Navigation et barre d'outils
 
+![Bibliothèque Actifs > Prompts avec les onglets Prompts et Modèles, la recherche et les filtres compacts](/images/v2/fr/prompts-library.png)
+
 En haut de **Actifs > Prompts**, deux onglets distinguent les prompts opérationnels des modèles :
 * **Prompts :** vue tabulaire regroupée par catégories repliables. Cliquer sur l'en-tête d'une catégorie ouvre la vue détaillée de cette catégorie.
 * **Modèles :** galerie de cartes des modèles prêts à l'emploi (consultez [Modèles de prompts et import](/fr/user-guide/template-catalog/)).

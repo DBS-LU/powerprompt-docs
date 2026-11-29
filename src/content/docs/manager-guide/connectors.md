@@ -28,6 +28,8 @@ flowchart LR
 
 ## 2. The 16 Preconfigured Connector Templates
 
+![Operations > Organisation > Connectors gallery displaying Microsoft SharePoint, Outlook, Google Drive, Notion, Slack, and MCP connectors](/images/v2/en/organisation-connectors.png)
+
 Click **Create** in **Operations > Organisation > Connectors** to open the two-step setup modal. Step 1 displays **16 verified templates** grouped into six categories:
 
 | Category | Templates | Protocol & Auth | Identity Scope |

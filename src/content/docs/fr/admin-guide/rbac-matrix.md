@@ -32,7 +32,7 @@ Power Prompt applique un contrôle d'accès basé sur les rôles (**RBAC**) stru
 | **Opérations : Gouvernance** | Piloter **Politiques de sécurité**, règle des **4 yeux**, gouvernance **Outils & Connecteurs**, règles **DLP & PII** personnalisées, **Registre EU AI Act**, **Journal d'audit** et **RGPD & rétention** | Oui (multi-tenants) | Oui (son org., verrouillé) | Non (`403`) | Non (`403`) |
 | | Modifier les politiques socles globales ou les détecteurs PII natifs | Oui | Non (lecture seule) | Non | Non |
 | | Déclencher le coupe-circuit **Désactiver Enforce SSO** (uniquement en session d'urgence Break-Glass) | Oui | Break-Glass uniquement | Non | Non |
-| **Opérations : Organisation** | Gérer l'onglet **Organisations** (annuaire multi-tenants et synchro ERP) | Oui | Non (`403`) | Non (`403`) | Non (`403`) |
+| **Opérations : Organisation** | Gérer l'onglet **Organisations** (annuaire multi-tenants et provisionnement d'abonnement) | Oui | Non (`403`) | Non (`403`) | Non (`403`) |
 | | Gérer **Équipes**, **Utilisateurs**, **Espaces de travail** et **Clés API (BYOK)** | Oui (multi-tenants) | Oui (son org.) | Oui (équipes gérées) | Non (`403`) |
 | | Déclarer et configurer les **Connecteurs** (M365, Google Drive, MCP, Webhooks) | Oui (multi-tenants) | Oui (son org.) | Non (`403`) | Non (`403`) |
 | **Administration** | Accéder à **Administration**, **Modèles IA**, **Gestion des prompts**, **Paramétrage Builder**, **Theme Studio**, **Centre de traduction** et **Configuration** (dont **Identité & SSO**) | Oui | Non (`403`) | Non (`403`) | Non (`403`) |

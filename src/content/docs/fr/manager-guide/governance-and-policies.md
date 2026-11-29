@@ -11,6 +11,8 @@ Elle regroupe **six onglets interconnectés** : **Politiques de sécurité**, **
 
 ## 1. Politiques de sécurité (`Opérations > Gouvernance > Politiques de sécurité`)
 
+![Console Gouvernance affichant les six onglets de conformité et les trois politiques socles avec contrôles DLP et HITL](/images/v2/fr/governance-policies.png)
+
 Power Prompt applique des politiques de sécurité côté serveur à chaque exécution IA native (**Power Chat**, **Builder**, **Compétences**, **Agents**, **Processus BPMN** et appels API).
 
 ### Trois niveaux socles de sécurité

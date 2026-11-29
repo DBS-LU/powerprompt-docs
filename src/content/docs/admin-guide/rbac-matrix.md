@@ -32,7 +32,7 @@ Power Prompt enforces Role-Based Access Control (**RBAC**) across **four fixed r
 | **Operations: Governance** | Manage organisation **Enterprise Policies**, optional **Four-Eyes**, **Tools & Connectors governance**, custom **DLP & PII Rules**, **EU AI Act Registry**, **Security Audit Log**, and **GDPR & Retention** | Yes (multi-tenant) | Yes (own org, locked) | No (`403`) | No (`403`) |
 | | Edit platform global baseline policies or built-in PII detectors | Yes | No (read-only) | No | No |
 | | Trigger emergency **Disable Enforce SSO** circuit breaker (only during active Break-Glass session) | Yes | Break-Glass only | No | No |
-| **Operations: Organisation** | Manage **Organisations** tab (multi-tenant directory & ERP sync) | Yes | No (`403`) | No (`403`) | No (`403`) |
+| **Operations: Organisation** | Manage **Organisations** tab (multi-tenant directory & subscription provisioning) | Yes | No (`403`) | No (`403`) | No (`403`) |
 | | Manage **Teams**, **Users**, **Workspaces**, and **API Keys (BYOK)** | Yes (multi-tenant) | Yes (own org) | Yes (managed teams) | No (`403`) |
 | | Register and configure **Connectors** (M365, Google Drive, MCP, Webhooks) | Yes (multi-tenant) | Yes (own org) | No (`403`) | No (`403`) |
 | **Administration** | Access **Administration**, **AI Models**, **Prompt Management**, **Builder Setup**, **Theme Studio**, **Translation Centre**, and **System Setup** (including **Identity & SSO**) | Yes | No (`403`) | No (`403`) | No (`403`) |

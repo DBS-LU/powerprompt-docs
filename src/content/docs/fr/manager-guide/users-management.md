@@ -38,7 +38,7 @@ La colonne **Source** indique le mode de création et de gestion du compte :
 |---|---|
 | **Compte local** | Compte créé avec mot de passe local et MFA optionnelle. |
 | **Invité** | Collaborateur invité manuellement par un gestionnaire par e-mail. |
-| **Synchro Odoo** | Compte provisionné automatiquement depuis l'abonnement B2B. |
+| **Synchro abonnement** | Compte provisionné automatiquement depuis l'abonnement B2B. |
 | **SSO / JIT** | Compte créé automatiquement à la première connexion SSO d'entreprise (Just-in-Time). |
 | **SCIM v2.0** / **Annuaire** | Compte provisionné et piloté par votre fournisseur d'identité (Entra ID, Okta, etc.). |
 

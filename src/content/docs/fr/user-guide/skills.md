@@ -23,6 +23,8 @@ Une compétence suit une séparation nette des responsabilités vis-à-vis des P
 
 ## 2. Parcourir le catalogue (`Actifs > Compétences`)
 
+![Catalogue des Compétences affichant le périmètre de visibilité, la version, le statut de publication et les actions rapides](/images/v2/fr/skills-catalog.png)
+
 Ouvrez **Actifs > Compétences** dans le menu latéral gauche pour consulter et administrer les compétences de votre organisation.
 
 ### Barre d'outils

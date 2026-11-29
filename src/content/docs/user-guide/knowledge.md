@@ -9,6 +9,8 @@ description: "Creating governed document collections, internal notes, and federa
 
 ## 1. Navigating Knowledge (`Assets > Knowledge`)
 
+![Knowledge catalogue listing indexed document collections with visibility scope, version, and publication status](/images/v2/en/knowledge-catalog.png)
+
 The top pill bar provides two workspaces:
 1. **Knowledge:** Unified catalogue of all Knowledge Bases accessible within your scope.
 2. **Test & Query Lab:** Interactive retrieval diagnostics, prompt injection preview, and grounded AI answer simulator.
@@ -84,6 +86,8 @@ Knowledge Bases follow the **Direct-Edit & Auto-Draft** model (see [Versioning &
 ---
 
 ## 5. Testing Retrieval in `Test & Query Lab`
+
+![Knowledge Test & Query Lab displaying Hybrid search settings, vector and keyword scores, and DLP clean status](/images/v2/en/knowledge-query-lab.png)
 
 Open **Assets > Knowledge > Test & Query Lab** to verify retrieval quality before rolling out a Knowledge Base to Agents or teams.
 

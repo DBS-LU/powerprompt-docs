@@ -14,6 +14,8 @@ Power Prompt uses standard **OAuth 2.0 / OAuth 2.1 with PKCE** user consent:
 
 ## 1. Viewing Available Connectors and Statuses
 
+![Personal Space > Integrations screen for managing personal OAuth 2.1 external connector accounts](/images/v2/en/personal-integrations.png)
+
 Open the account menu at the bottom-left of the sidebar and select **Personal Space > Integrations**.
 
 The page lists only active external connectors explicitly authorised for your organisation or the teams you belong to. Use the search field and status filter buttons to find a specific integration. Each connector card displays one of four statuses:

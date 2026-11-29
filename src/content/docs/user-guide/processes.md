@@ -63,6 +63,8 @@ Click **Import SOP / Document** to turn an existing Standard Operating Procedure
 
 ## 3. Modelling in the Visual Process Studio
 
+![Visual BPMN 2.0 Process Studio combining Governed Skills, Autonomous Agent (@Power Prompt), and Human Review tasks](/images/v2/en/processes-designer.png)
+
 ### Workspace Controls
 * **View switcher:** Toggle between **Business** view (simplified business cards) and **BPMN 2.0** view (standard BPMN notation).
 * **Auto-Align:** Computes a clean, collision-free left-to-right 2D layout at any time.

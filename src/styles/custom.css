@@ -138,3 +138,21 @@
 	white-space: nowrap !important;
 }
 
+/* ==========================================================================
+   Documentation screenshots presentation (v2 UI captures)
+   ========================================================================== */
+
+.sl-markdown-content img:not(:where(.not-content *)) {
+	border-radius: 10px;
+	border: 1px solid var(--sl-color-gray-5);
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+	margin: 1.25rem 0 1.5rem 0;
+	width: 100%;
+	height: auto;
+}
+
+:root[data-theme='light'] .sl-markdown-content img:not(:where(.not-content *)) {
+	border: 1px solid #cbd5e1;
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+

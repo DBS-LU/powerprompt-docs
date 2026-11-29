@@ -21,6 +21,8 @@ La section **Opérations > Exécutions** constitue le poste de supervision temps
 
 ## 2. Onglet 1 : `Processus` (vue Master-Detail temps réel)
 
+![Centre d'exécutions regroupant les onglets Processus, Boîte d'approbation et Journal d'exécution avec suivi des coûts en EUR](/images/v2/fr/executions-center.png)
+
 L'onglet **Processus** offre un écran de suivi en deux colonnes (`35 %` gauche / `65 %` droite) pour vos processus BPMN 2.0 publiés :
 * **Colonne gauche :** Liste filtrable des processus publiés et de leurs exécutions actives ou récentes (`En cours`, `En attente d'approbation`, `Terminé`, `Échoué`, `Annulé`), avec lancement direct ou bascule vers l'[Exécuteur de processus](/fr/user-guide/processes/).
 * **Colonne droite :** Chronologie en direct étape par étape, sorties intermédiaires dépliables, formulaires de **Tâche Humaine** traitables directement dans la vue, livrable final mis en forme et téléchargement sécurisé des artefacts chiffrés (`.docx`, `.xlsx`, `.pptx`, `.png`/`.svg`, jusqu'à `25 Mo`).

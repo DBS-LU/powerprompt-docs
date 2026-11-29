@@ -17,6 +17,8 @@ Power Prompt sépare la gouvernance des modèles de la conception métier sur l'
 
 ## 2. Les trois onglets de `Administration > Modèles IA`
 
+![Console Administration > Modèles IA affichant les modèles autorisés, les tarifs EUR par million de jetons, la santé et le cycle de vie](/images/v2/fr/admin-ai-models.png)
+
 ### 2.1 `Autorisés` (liste blanche d'entreprise)
 Recense chaque modèle utilisateur approuvé sur l'instance :
 * **Colonnes :** `Modèle`, `Fournisseur`, `Coût / 1M Entrée`, `Coût / 1M Sortie` (en `€ EUR`, ou badge `Dynamique` pour les méta-routeurs dynamiques), `Santé`, `Statut`, `Cycle de vie` (`Actif`, `Déprécié`, `Retiré`, `Archivé`) et `Actions` (activer/désactiver, éditer tarifs/niveau/repli, lancer une sonde de santé, supprimer).

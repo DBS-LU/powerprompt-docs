@@ -13,7 +13,7 @@ La section **Opérations > Organisation** constitue le centre d'administration q
 
 | Onglet | Rôle opérationnel | Rôles autorisés |
 |---|---|---|
-| **Organisations** | Vue multi-organisations, gestion des sièges et synchronisation ERP. | Administrateur plateforme uniquement |
+| **Organisations** | Vue multi-organisations, gestion des sièges et provisionnement d'abonnement. | Administrateur plateforme uniquement |
 | **Équipes** | Création d'équipes, affectation des gestionnaires, membres et ressources d'équipe. | Gestionnaire d'équipe, Gestionnaire d'organisation, Administrateur plateforme |
 | **Utilisateurs** | Annuaire des membres, sources d'identité, actions groupées, invitations et cycle de vie. | Gestionnaire d'équipe, Gestionnaire d'organisation, Administrateur plateforme |
 | **Espaces de travail** | Création des espaces collaboratifs, affectation des membres et catégories de prompts. | Gestionnaire d'équipe, Gestionnaire d'organisation, Administrateur plateforme |

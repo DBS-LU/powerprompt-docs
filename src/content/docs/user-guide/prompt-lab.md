@@ -11,6 +11,8 @@ All three tabs of **Builder** run on the platform's managed system models under 
 
 ## 1. Builder Navigation
 
+![Builder studio with Prompt Architect, Prompt Improver, and Skill Architect tabs](/images/v2/en/builder.png)
+
 Open **Tools > Builder** to access three tabs sharing a consistent two-card workspace (configuration and input on the left, generated result and save actions on the right):
 
 | Tab | Primary Purpose | Resulting Asset |

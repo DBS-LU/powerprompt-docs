@@ -27,8 +27,8 @@ The main **Administration** console is organised into **eight tabs**:
 
 1. **Dashboard:** Five global KPI cards, account growth charts, and spend breakdown by execution context reconciled in `€ EUR`.
 2. **Operations:** Multi-tenant operational and financial overview across providers and organisations.
-3. **Organisations:** Global directory of client organisations displaying subscription plan badges (`Pro` / `Enterprise`), seat usage (`used / allocated`), team and workspace counts, status (`Active` / `Suspended`), seat editing, and ERP synchronisation.
-4. **Users:** Cross-organisation user directory filterable by organisation, subscription, identity source (`Local`, `Invited`, `Odoo Sync`, `SSO / JIT`, `SCIM v2.0`, `Directory`), and status, displaying **Break-Glass** flags.
+3. **Organisations:** Global directory of client organisations displaying subscription plan badges (`Pro` / `Enterprise`), seat usage (`used / allocated`), team and workspace counts, status (`Active` / `Suspended`), seat editing, and subscription provisioning.
+4. **Users:** Cross-organisation user directory filterable by organisation, subscription, identity source (`Local`, `Invited`, `Subscription Sync`, `SSO / JIT`, `SCIM v2.0`, `Directory`), and status, displaying **Break-Glass** flags.
 5. **System Admins:** Management of Platform Administrator accounts.
 6. **Demo:** Controls for an optional sandbox/demo tenant (lock/maintenance toggle and scheduled baseline reset).
 7. **API Keys:** Cross-organisation supervision of configured API keys.
@@ -45,6 +45,8 @@ Open **Administration > Prompt Management** to inspect or support Prompts across
 ---
 
 ## 4. `Builder Setup` (System Assistance Engines)
+
+![Administration > Builder Setup opening directly on bilingual System Instructions with dynamic template variables](/images/v2/en/admin-builder-setup.png)
 
 **Administration > Builder Setup** governs the internal AI engines behind **Tools > Builder**, Skill contract deduction, and BPMN SOP discovery. It opens directly on **System Instructions** and provides **seven tabs**:
 

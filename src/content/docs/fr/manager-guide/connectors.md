@@ -28,6 +28,8 @@ flowchart LR
 
 ## 2. Galerie des 16 modèles préconfigurés
 
+![Galerie Opérations > Organisation > Connecteurs présentant Microsoft SharePoint, Outlook, Google Drive, Notion, Slack et les serveurs MCP](/images/v2/fr/organisation-connectors.png)
+
 Cliquez sur **Créer** dans **Opérations > Organisation > Connecteurs** pour ouvrir l'assistant en deux étapes. L'étape 1 propose **16 modèles vérifiés** répartis en six catégories :
 
 | Catégorie | Modèles | Protocole et authentification | Portée d'identité |

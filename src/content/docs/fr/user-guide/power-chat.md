@@ -9,6 +9,8 @@ La section **Outils** de la barre latérale gauche regroupe les postes de travai
 
 ## 1. Vue d'ensemble de Power Chat
 
+![Interface Power Chat affichant la carte Contexte et Gouvernance active, la politique appliquée et le sélecteur de modèle](/images/v2/fr/power-chat.png)
+
 Ouvrez **Outils > Power Chat** pour échanger avec les modèles IA autorisés dans le périmètre de votre équipe et de votre espace de travail actifs.
 
 ### Périmètre et panneau de gouvernance
@@ -62,6 +64,8 @@ Utilisez le bouton **`+`** du compositeur ou saisissez directement le caractère
 ---
 
 ## 5. Convertisseur de documents (`Outils > Convertisseur`)
+
+![Convertisseur de documents transformant les fichiers bureautiques et PDF en Markdown propre en mémoire vive](/images/v2/fr/converter.png)
 
 Ouvrez **Outils > Convertisseur** pour transformer des documents bureautiques en Markdown structuré (GFM) strictement en mémoire vive, sans transfert vers un service tiers.
 

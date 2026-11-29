@@ -9,6 +9,8 @@ La section **Actifs > Connaissances** gère les bases de connaissances gouverné
 
 ## 1. Parcourir le catalogue (`Actifs > Connaissances`)
 
+![Catalogue Connaissances présentant les collections documentaires indexées avec leur visibilité, version et statut](/images/v2/fr/knowledge-catalog.png)
+
 La barre d'onglets supérieure donne accès à deux vues :
 1. **Connaissances :** Catalogue unifié des bases accessibles dans votre périmètre.
 2. **Laboratoire de test & requêtes :** Atelier interactif de diagnostic de recherche, d'aperçu d'injection prompt et de simulation de réponse ancrée.
@@ -84,6 +86,8 @@ Les bases de connaissances suivent le modèle **Édition directe et brouillon au
 ---
 
 ## 5. Évaluer la recherche dans le `Laboratoire de test & requêtes`
+
+![Laboratoire de test et requêtes Connaissances affichant la recherche hybride, les scores vectoriels et mots-clés ainsi que le statut DLP](/images/v2/fr/knowledge-query-lab.png)
 
 Ouvrez **Actifs > Connaissances > Laboratoire de test & requêtes** pour vérifier la pertinence de vos bases avant leur mise à disposition sur des Agents ou pour vos équipes.
 

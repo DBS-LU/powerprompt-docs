@@ -79,6 +79,11 @@ const CHECKS = [
     regex: /\bstarter\s+pack\b/gi,
     message: 'Avoid internal "Starter Pack" terminology in public user manual',
   },
+  {
+    name: 'internal-odoo-reference',
+    regex: /\bodoo\b/gi,
+    message: 'Internal ERP/billing tool ("Odoo") must not appear in public documentation',
+  },
 ];
 
 for (const file of files) {
@@ -128,11 +133,21 @@ for (const slug of frSlugs) {
   allKnownRoutes.add(clean === 'index' ? '/fr/' : `/fr/${clean}/`);
 }
 
+const PUBLIC_DIR = path.join(ROOT, 'public');
+
 for (const file of files) {
   const rel = path.relative(DOCS_DIR, file).split(path.sep).join('/');
   const text = fs.readFileSync(file, 'utf8');
+  for (const match of text.matchAll(/!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)) {
+    const imgWebPath = match[1];
+    const resolved = path.resolve(PUBLIC_DIR, `.${imgWebPath}`);
+    if (!resolved.startsWith(path.join(PUBLIC_DIR, 'images')) || !fs.existsSync(resolved) || fs.statSync(resolved).size === 0) {
+      errors.push(`[broken-local-image] ${rel}: image "${imgWebPath}" does not exist or is empty in public/images/`);
+    }
+  }
   for (const match of text.matchAll(/\]\((\/[a-zA-Z0-9/_-]+)(?:#[^)]+)?\)/g)) {
     const rawTarget = match[1];
+    if (rawTarget.startsWith('/images/')) continue;
     const normalized = rawTarget.endsWith('/') ? rawTarget : `${rawTarget}/`;
     if (!allKnownRoutes.has(normalized)) {
       errors.push(`[broken-internal-link] ${rel}: target "${rawTarget}" does not match any documentation page`);

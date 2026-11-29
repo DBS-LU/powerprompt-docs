@@ -11,6 +11,8 @@ Published Agents can be invoked with `@Agent` inside [Power Chat](/user-guide/po
 
 ## 1. Navigating the Agents Catalogue (`Assets > Agents`)
 
+![Agents catalogue listing the official @Power Prompt assistant with its bound Skills, governance policy, and version](/images/v2/en/agents-catalog.png)
+
 Open **Assets > Agents** in the left sidebar to browse and manage Agents within your access scope.
 
 ### Toolbar Controls

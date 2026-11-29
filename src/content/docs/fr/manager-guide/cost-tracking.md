@@ -11,6 +11,8 @@ Tous les montants financiers sont unifiés en **`€ EUR`** et réconciliés 1:1
 
 ## 1. Les cinq onglets de `Opérations > Utilisation & coûts`
 
+![Tableau de bord FinOps Utilisation et coûts suivant les dépenses IA en EUR, les exécutions, les jetons et les modèles](/images/v2/fr/finops-usage.png)
+
 ### 1.1 `Utilisation IA` (onglet par défaut)
 Suit les tendances d'usage sur la période et le périmètre sélectionnés :
 * **5 cartes KPI :** Requêtes totales, volume de `TOKENS`, dépense cumulée (`€ EUR`), modèles IA actifs et contributeurs actifs.

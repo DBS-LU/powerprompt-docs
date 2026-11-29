@@ -32,6 +32,8 @@ The screen separates identity governance into **three independent cards**:
 
 ## 2. Card 1: Enterprise Authentication (`OIDC` and `SAML 2.0`)
 
+![Administration > System Setup > Identity & SSO configuration screen showing authentication protocols, verified domains, and Break-Glass controls](/images/v2/en/admin-identity-sso.png)
+
 Switch authentication mode to **Single Sign-On Federation** and choose your protocol:
 
 ### Option A: OpenID Connect (`OIDC`, Recommended)

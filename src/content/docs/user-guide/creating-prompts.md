@@ -9,6 +9,8 @@ Prompts are reusable natural-language instruction templates managed under **Asse
 
 ## 1. Opening the Prompt Editor
 
+![Prompt Editor displaying the Classification popover, Write and Preview tabs, Variables, Tags, and Models controls](/images/v2/en/prompt-editor.png)
+
 * **Create a new prompt:** Open **Assets > Prompts**, click **Create** in the top-right corner of the toolbar, and select **Create Prompt**.
 * **Edit an existing prompt:** Click a prompt row or its edit icon in **Assets > Prompts**.
 

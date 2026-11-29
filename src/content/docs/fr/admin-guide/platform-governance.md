@@ -27,8 +27,8 @@ La console principale **Administration** comporte **huit onglets** :
 
 1. **Tableau de bord :** Cinq cartes KPI globales, graphiques de croissance des comptes et répartition des dépenses par contexte d'exécution réconciliés en `€ EUR`.
 2. **Opérations :** Supervision opérationnelle et financière multi-organisations par fournisseur et par entité.
-3. **Organisations :** Annuaire global des organisations clientes indiquant l'offre (`Pro` / `Enterprise`), l'utilisation des sièges (`utilisés / attribués`), le nombre d'équipes et d'espaces, le statut (`Actif` / `Suspendu`), l'ajustement des sièges et la synchronisation ERP.
-4. **Utilisateurs :** Annuaire transversal filtrable par organisation, abonnement, source d'identité (`Compte local`, `Invité`, `Synchro Odoo`, `SSO / JIT`, `SCIM v2.0`, `Annuaire`) et statut, avec indication des comptes **Break-Glass**.
+3. **Organisations :** Annuaire global des organisations clientes indiquant l'offre (`Pro` / `Enterprise`), l'utilisation des sièges (`utilisés / attribués`), le nombre d'équipes et d'espaces, le statut (`Actif` / `Suspendu`), l'ajustement des sièges et le provisionnement d'abonnement.
+4. **Utilisateurs :** Annuaire transversal filtrable par organisation, abonnement, source d'identité (`Compte local`, `Invité`, `Synchro abonnement`, `SSO / JIT`, `SCIM v2.0`, `Annuaire`) et statut, avec indication des comptes **Break-Glass**.
 5. **Admins système :** Gestion des comptes Administrateur plateforme.
 6. **Démo :** Pilotage d'un éventuel environnement de démonstration (verrouillage/maintenance et réinitialisation planifiée).
 7. **Clés API :** Supervision globale des clés API enregistrées.
@@ -45,6 +45,8 @@ Ouvrez **Administration > Gestion des prompts** pour superviser ou accompagner l
 ---
 
 ## 4. `Paramétrage Builder` (moteurs d'assistance système)
+
+![Administration > Paramétrage Builder ouvert sur les Instructions système bilingues avec variables dynamiques](/images/v2/fr/admin-builder-setup.png)
 
 **Administration > Paramétrage Builder** pilote les moteurs IA internes utilisés par **Outils > Builder**, la déduction de contrats de compétences et l'import SOP de processus BPMN. Il s'ouvre directement sur **Instructions système** et propose **sept onglets** :
 

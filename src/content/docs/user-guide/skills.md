@@ -23,6 +23,8 @@ Skills follow a strict separation of responsibilities from Prompts and Agents:
 
 ## 2. Navigating the Skills Catalogue (`Assets > Skills`)
 
+![Skills catalogue table displaying visibility scope, version, publication status, and monochrome quick actions](/images/v2/en/skills-catalog.png)
+
 Open **Assets > Skills** in the left sidebar to browse and manage your organisation's Skills.
 
 ### Toolbar Controls

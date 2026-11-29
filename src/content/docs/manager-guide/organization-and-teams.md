@@ -13,7 +13,7 @@ description: "Managing teams, members, workspaces, AI keys, and connectors from 
 
 | Tab | Operational Purpose | Accessible Roles |
 |---|---|---|
-| **Organisations** | Multi-tenant organisation overview, seat allocations, and ERP synchronisation. | Platform Administrator only |
+| **Organisations** | Multi-tenant organisation overview, seat allocations, and subscription provisioning. | Platform Administrator only |
 | **Teams** | Team creation, manager assignments, member rosters, and team resource overview. | Team Manager, Organisation Manager, Platform Administrator |
 | **Users** | Member directory, identity sources, bulk actions, invitations, and account lifecycle. | Team Manager, Organisation Manager, Platform Administrator |
 | **Workspaces** | Collaborative workspace provisioning, member assignments, and prompt categories. | Team Manager, Organisation Manager, Platform Administrator |

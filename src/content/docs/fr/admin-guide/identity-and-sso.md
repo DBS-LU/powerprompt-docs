@@ -32,6 +32,8 @@ L'écran sépare la gouvernance d'identité en **trois cartes indépendantes** :
 
 ## 2. Carte 1 : authentification d'entreprise (`OIDC` et `SAML 2.0`)
 
+![Écran Administration > Configuration > Identité et SSO affichant les protocoles d'authentification, les domaines vérifiés et les comptes Break-Glass](/images/v2/fr/admin-identity-sso.png)
+
 Passez le mode d'authentification sur **Fédération Single Sign-On** puis sélectionnez votre protocole :
 
 ### Option A : OpenID Connect (`OIDC`, recommandé)

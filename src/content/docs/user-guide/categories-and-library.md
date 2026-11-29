@@ -9,6 +9,8 @@ description: "Navigating Assets > Prompts: collapsible category tables, compact 
 
 ## 1. Navigation and Toolbar
 
+![Assets > Prompts library with Prompts and Templates tabs, search bar, tag filters, and cards](/images/v2/en/prompts-library.png)
+
 At the top of **Assets > Prompts**, two pill tabs separate operational prompts from templates:
 * **Prompts:** Tabular view grouped by collapsible categories. Clicking a category header opens the dedicated category drill-down view.
 * **Templates:** Card gallery of ready-to-use prompt templates (see [Prompt Templates](/user-guide/template-catalog/)).
