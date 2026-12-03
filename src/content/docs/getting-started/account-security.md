@@ -64,6 +64,7 @@ If your organisation enforces **SSO**, password management and recovery are hand
 
 * **Short-lived access tokens and secure refresh sessions:** Active sessions rely on short-lived access tokens paired with secure `HttpOnly` refresh cookies (`7` days) using single-use token rotation.
 * **Revoking other sessions:** In **Personal Space > Security**, click **Revoke All Other Sessions** to immediately sign out all other browsers or devices connected to your account.
+* **Automatic revocation on password change:** Updating your local password in **Personal Space > Security** immediately revokes all active sessions and refresh tokens across every browser and device and signs you out so you re-authenticate with your new credentials.
 * **Brute-force protection:** Authentication and MFA endpoints enforce strict rate limits and temporary lockout after repeated failed attempts.
 * **Immediate offboarding revocation:** When an administrator or a **SCIM v2.0** directory suspends or removes a user account, all active sessions and tokens are invalidated immediately, and any autonomous scheduled triggers assigned to that user are paused automatically.
 * **Identity provider outage continuity:** Organisations using mandatory SSO must maintain a designated emergency recovery account (*Break-Glass*) protected by TOTP MFA. Detailed emergency recovery procedures are provided privately to enterprise administrators during onboarding.
