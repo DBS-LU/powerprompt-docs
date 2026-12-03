@@ -22,15 +22,15 @@ Power Prompt extends your governed prompt library outside the web application th
 * **Google Chrome**
 * **Microsoft Edge**
 * **Mozilla Firefox**
-* **Apple Safari**
-* **Opera**
-* **Brave** and **Vivaldi**
+* **Apple Safari** *(coming soon)*
+* **Brave** and **Vivaldi** *(via the Chrome Web Store)*
 
 ### Core Capabilities
+* **Flexible sign-in:** Sign in with email and password (with MFA/TOTP and recovery codes), Google, Microsoft, or **Enterprise SSO**, or sync automatically from your active Power Prompt web session.
 * **Workspace selector:** Switch between authorised workspaces directly from the extension panel.
 * **Search and filters:** Filter prompts by keyword, **All**, **Favourites**, **Drafts**, or **Category**.
 * **Dynamic variables:** When a selected prompt contains `{{variables}}`, fill in the parameter values directly inside the extension before inserting or copying.
-* **One-click insertion or copy:** Insert the resolved prompt into the active input field of supported web AI tools (such as ChatGPT, Claude, Gemini, Copilot, Mistral, or Perplexity) or copy it to your clipboard.
+* **One-click insertion, copy, or share:** Insert the resolved prompt into the active input field of supported web AI tools (such as ChatGPT, Claude, Gemini, Copilot, Mistral, or Perplexity), copy it to your clipboard, or copy its direct Power Prompt link.
 * **Quick draft creation:** Create and save a new draft prompt without leaving your current tab, or jump directly to the full web editor.
 
 ### Security Behaviour

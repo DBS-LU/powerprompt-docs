@@ -39,7 +39,7 @@ L'ensemble des paramètres de domaine, CORS et filtrage réseau réside dans un 
 
 ## 4. Comportement de sécurité en production
 
-1. **Aucun wildcard sur les extensions navigateur :** en production, le motif générique `chrome-extension://*` est **rejeté**. Seuls les identifiants d'extensions déclarés explicitement dans `ALLOWED_EXTENSION_IDS` sont acceptés.
+1. **Aucun wildcard sur les extensions navigateur :** en production, toutes les extensions navigateur sont bloquées par défaut lorsque `ALLOWED_EXTENSION_IDS` est vide. Dès que la variable est renseignée, les extensions Chromium (`Chrome`, `Edge`, `Brave`, `Vivaldi`) doivent correspondre exactement à un identifiant store listé dans `ALLOWED_EXTENSION_IDS`, tandis que les origines à UUID aléatoire par profil de Firefox (`moz-extension://<uuid>`) et Safari (`safari-web-extension://<uuid>`) sont validées sur un format UUID RFC-4122 strict.
 2. **Protection anti-SSRF en sortie :** par défaut, le backend bloque tout appel sortant vers les adresses privées IPv4/IPv6 et les endpoints de métadonnées cloud (`169.254.169.254`). En déploiement On-Premise, renseignez uniquement les sous-réseaux internes hébergeant vos serveurs d'inférence locaux (`vLLM`/`Ollama`), vos serveurs MCP internes ou vos automatisations (`n8n`) dans `CONNECTOR_ALLOWED_CIDRS` et `MCP_ALLOWED_INTERNAL_CIDRS` avec `DEPLOYMENT_TOPOLOGY=ON_PREMISE`.
 3. **Requêtes serveur à serveur (sans en-tête `Origin`) :** les sondes de santé (`/api/system/health`), outils de supervision et clients API serveur ne sont pas filtrés par CORS et restent soumis à l'authentification par clé API ou jeton.
 

@@ -22,15 +22,15 @@ Power Prompt prolonge l'accès à votre bibliothèque de prompts gouvernés en d
 * **Google Chrome**
 * **Microsoft Edge**
 * **Mozilla Firefox**
-* **Apple Safari**
-* **Opera**
-* **Brave** et **Vivaldi**
+* **Apple Safari** *(prochainement)*
+* **Brave** et **Vivaldi** *(via le Chrome Web Store)*
 
 ### Fonctions principales
+* **Connexion complète :** connectez-vous par e-mail et mot de passe (avec MFA TOTP et codes de secours), Google, Microsoft ou **SSO d'entreprise**, ou synchronisez automatiquement votre session Power Prompt active.
 * **Sélecteur d'espace de travail :** basculez entre vos espaces de travail autorisés directement depuis le panneau de l'extension.
 * **Recherche et filtres :** filtrez par mot-clé, **Tous**, **Favoris**, **Brouillons** ou **Catégorie**.
 * **Variables dynamiques :** lorsqu'un prompt comporte des `{{variables}}`, renseignez les valeurs directement dans l'extension avant insertion ou copie.
-* **Insertion ou copie directe :** insérez le prompt résolu dans la zone de saisie active des principaux outils IA web (ChatGPT, Claude, Gemini, Copilot, Mistral, Perplexity, etc.) ou copiez-le dans le presse-papiers.
+* **Insertion, copie ou partage en un clic :** insérez le prompt résolu dans la zone de saisie active des principaux outils IA web (ChatGPT, Claude, Gemini, Copilot, Mistral, Perplexity, etc.), copiez-le dans le presse-papiers ou copiez son lien direct Power Prompt.
 * **Création rapide :** créez et enregistrez un brouillon sans quitter votre onglet courant, ou ouvrez l'éditeur complet dans l'application web.
 
 ### Comportement de sécurité

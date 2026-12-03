@@ -39,7 +39,7 @@ All domain, CORS, and network allowlist settings reside in a single environment 
 
 ## 4. Production Security Behaviour
 
-1. **No Wildcard Browser Extension Origin:** In production, wildcard `chrome-extension://*` origins are **rejected**. Only explicit extension identifiers listed in `ALLOWED_EXTENSION_IDS` are accepted.
+1. **No Wildcard Browser Extension Origin:** In production, all browser extensions are blocked by default when `ALLOWED_EXTENSION_IDS` is empty. When populated, Chromium extensions (`Chrome`, `Edge`, `Brave`, `Vivaldi`) must match an exact store identifier listed in `ALLOWED_EXTENSION_IDS`, while Firefox (`moz-extension://<uuid>`) and Safari (`safari-web-extension://<uuid>`) per-profile random UUID origins are validated against strict RFC-4122 UUID syntax.
 2. **Outbound SSRF Protection:** By default, outbound backend calls block private IPv4/IPv6 ranges and cloud metadata endpoints (`169.254.169.254`). In On-Premise deployments, list only the specific internal subnets hosting your local LLM inference servers (`vLLM`/`Ollama`), internal MCP servers, or automation tools (`n8n`) inside `CONNECTOR_ALLOWED_CIDRS` and `MCP_ALLOWED_INTERNAL_CIDRS` with `DEPLOYMENT_TOPOLOGY=ON_PREMISE`.
 3. **Server-to-Server Requests (No `Origin` Header):** Health probes (`/api/system/health`), monitoring scripts, and backend API clients sending no `Origin` header bypass browser CORS checks while remaining strictly subject to API key or token authentication.
 
