@@ -54,11 +54,11 @@ Register the exact OAuth callback URI displayed in the configuration modal:
 
 ### Step-by-Step Setup in Microsoft Entra ID
 1. Open the **Microsoft Entra admin center** and navigate to **App registrations > New registration**.
-2. Enter a clear application name (for example *Power Prompt M365 Connector*), select **Accounts in this organizational directory only (Single tenant)**, choose platform **Web**, and paste the Redirect URI above.
+2. Enter a clear application name (for example *Power Prompt M365 Connector*), select **Accounts in this organizational directory only (Single tenant)**, choose platform **Web**, and paste the Redirect URI above. Under **Authentication**, keep **Access tokens** and **ID tokens** unchecked (Power Prompt uses Authorization Code Flow with PKCE).
 3. From the application **Overview** page, copy:
    * **Directory (tenant) ID** (must be a strict UUID; generic aliases `common`, `consumers`, and `organizations` are rejected by Power Prompt).
    * **Application (client) ID**.
-4. Open **Certificates & secrets > Client secrets**, create a new secret, and copy its **Value** (mandatory for confidential Web clients).
+4. Open **Certificates & secrets > Client secrets**, create a new secret, and copy the **Value** column (visible only once immediately after creation; never copy the **Secret ID** UUID column).
 5. Open **API permissions > Add a permission > Microsoft Graph > Delegated permissions** and add only the required permissions:
 
 | Connector | Required Delegated Permissions | Built-in Operations (Initial State) |
@@ -75,6 +75,9 @@ Register the exact OAuth callback URI displayed in the configuration modal:
 * **Enabling optional Outlook write operations:** Add `Mail.ReadWrite` and/or `Calendars.ReadWrite` in the connector's **Advanced settings > OAuth Scopes** (which revokes active sessions so users re-consent explicitly), then enable `create_draft_email` or `create_calendar_event` in **Operations > Governance > Tools**.
 * **RAM-only file extraction:** SharePoint files and Outlook attachments (up to `25 MB`) are downloaded over validated Microsoft storage URLs and converted strictly in server memory with zero disk storage.
 
+### Troubleshooting Microsoft Entra ID OAuth
+* **`OAuth token exchange failed. Check Client ID, secret and Redirect URI.`:** If Microsoft sign-in succeeds and redirects back to Power Prompt before failing with this message, the **Tenant ID**, **Client ID**, and **Redirect URI** are already valid and the failure occurs on the server-to-server token exchange. The most common causes are pasting the **Secret ID** (UUID) instead of the **Value** column, or an expired client secret. Generate a new client secret in **Certificates & secrets**, copy its **Value**, paste it into **Client Secret** in **Operations > Organisation > Connectors**, click **Save**, and retry **Connect** from **Personal Space > Integrations**.
+
 ---
 
 ## 4. Native Google Drive Connector (BYOA with Google Cloud)
@@ -83,16 +86,21 @@ Register the exact OAuth callback URI displayed in the configuration modal:
 
 ### Step-by-Step Setup in Google Cloud Console
 1. Open **Google Cloud Console**, select or create a dedicated project, and enable the **Google Drive API**.
-2. Configure the **OAuth consent screen**:
-   * For Google Workspace organisations, select **User Type: Internal**. This prevents the 7-day refresh-token expiry enforced in *Testing* mode and avoids external Google CASA Tier 2 verification.
-3. Open **Credentials > Create Credentials > OAuth client ID**, select **Web application**, and add the exact Redirect URI (`https://app.powerprompt.eu/api/v1/integrations/oauth/callback` for SaaS, or your On-Premise callback URL).
-4. Configure the read-only scope `https://www.googleapis.com/auth/drive.readonly` (broad write scopes `drive`, `drive.file`, and `drive.appdata` are forbidden and rejected).
+2. Configure **Google Auth Platform > Audience** (formerly **OAuth consent screen**):
+   * **Google Workspace organisations (recommended):** Select **User Type: Internal**. Tokens persist without the 7-day expiry of *Testing* mode, and no external Google CASA Tier 2 verification is required. Note that `Internal` only allows Google accounts belonging to your Google Workspace domain.
+   * **Organisations without Google Workspace or with external Google accounts:** Keep **User Type: External** in **Testing** mode (**never click *Publish App***, as `drive.readonly` is a Google Restricted Scope that triggers an annual CASA Tier 2 audit). Under **Audience > Test users**, click **Add users** and list every authorised Google email address (up to 100 accounts). In *Testing* mode, Google expires refresh tokens after **7 days**; users simply click **Reconnect** in **Personal Space > Integrations** when prompted.
+3. Open **Credentials > Create Credentials > OAuth client ID**, select **Web application**, leave **Authorized JavaScript origins** empty, and add the exact **Authorized redirect URI** (`https://app.powerprompt.eu/api/v1/integrations/oauth/callback` for SaaS, or your On-Premise callback URL).
+4. Under **Google Auth Platform > Data Access (Scopes)**, configure only the read-only scope `https://www.googleapis.com/auth/drive.readonly` (broad write scopes `drive`, `drive.file`, and `drive.appdata` are forbidden and rejected).
 5. Copy the **Client ID** and **Client Secret**.
 6. In Power Prompt (**Operations > Organisation > Connectors**), click **Create**, select **Google Drive**, paste your **Client ID** and **Client Secret**, and click **Save & connect my account** to verify the probe.
 
 ### Included Google Drive Operations
 * **`search_files`**, **`list_folder_items`**, and **`read_document`** (all read-only, active immediately upon creation without manual tool sync).
 * Google Docs, Sheets, and Slides are exported in memory to Office formats (subject to Google's `10 MB` native export limit); binary documents (`.pdf`, `.docx`, `.xlsx`, `.pptx`, `.txt`, `.md`, `.csv`) are extracted in memory up to `25 MB`.
+
+### Troubleshooting Google Drive OAuth
+* **`Error 403: access_denied` (project in dev/test stage):** Your Google Cloud OAuth app is in **External / Testing** mode and the Google account signing in is missing from **Google Auth Platform > Audience > Test users**. Add that exact email address under **Test users** (or switch the app to **Internal** if all users belong to the same Google Workspace domain), save, and retry **Connect**.
+* **`Error 403: org_internal`:** Your OAuth app is set to **Internal** in Google Workspace, but the user signed in with a Google account outside that Workspace domain. Use a Workspace domain account, or use a dedicated **External / Testing** project with **Test users**.
 
 ---
 

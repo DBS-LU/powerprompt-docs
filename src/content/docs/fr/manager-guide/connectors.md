@@ -54,11 +54,11 @@ Enregistrez l'URI exacte affichée avec le bouton de copie dans la modale de con
 
 ### Procédure pas à pas dans Microsoft Entra ID
 1. Ouvrez le **centre d'administration Microsoft Entra** et accédez à **Inscriptions d'applications > Nouvelle inscription**.
-2. Saisissez un nom explicite (par exemple *Power Prompt M365 Connector*), choisissez **Comptes dans cet annuaire organisationnel uniquement (Locataire unique)**, sélectionnez la plateforme **Web** et collez l'URI de redirection ci-dessus.
+2. Saisissez un nom explicite (par exemple *Power Prompt M365 Connector*), choisissez **Comptes dans cet annuaire organisationnel uniquement (Locataire unique)**, sélectionnez la plateforme **Web** et collez l'URI de redirection ci-dessus. Dans **Authentification**, laissez les cases **Jetons d'accès** et **Jetons d'ID** décochées (Power Prompt utilise le flux Authorization Code avec PKCE).
 3. Depuis la vue **Vue d'ensemble** de l'application, copiez :
    * **ID de l'annuaire (locataire)** (format UUID strict obligatoire ; les alias génériques `common`, `consumers` et `organizations` sont rejetés par Power Prompt).
    * **ID d'application (client)**.
-4. Dans **Certificats & secrets > Secrets client**, générez un nouveau secret et copiez sa **Valeur** (obligatoire pour un client Web confidentiel).
+4. Dans **Certificats & secrets > Secrets client**, générez un nouveau secret et copiez impérativement la colonne **Valeur** (*Value*, visible une seule fois immédiatement après création ; ne copiez jamais la colonne **ID du secret** au format UUID).
 5. Dans **Autorisations d'API > Ajouter une autorisation > Microsoft Graph > Autorisations déléguées**, ajoutez uniquement les permissions nécessaires :
 
 | Connecteur | Autorisations déléguées requises | Opérations intégrées (état initial) |
@@ -75,6 +75,9 @@ Enregistrez l'URI exacte affichée avec le bouton de copie dans la modale de con
 * **Activer les écritures Outlook optionnelles :** Ajoutez `Mail.ReadWrite` et/ou `Calendars.ReadWrite` dans **Paramètres avancés > Scopes OAuth** du connecteur (ce qui révoque les sessions actives afin d'imposer un consentement explicite), puis activez `create_draft_email` ou `create_calendar_event` dans **Opérations > Gouvernance > Outils**.
 * **Extraction documentaire en mémoire vive :** Les documents SharePoint et pièces jointes Outlook (jusqu'à `25 Mo`) sont téléchargés depuis des domaines de stockage Microsoft validés et convertis exclusivement en RAM sans écriture disque.
 
+### Dépannage Microsoft Entra ID
+* **`OAuth token exchange failed. Check Client ID, secret and Redirect URI.` :** Si la connexion Microsoft réussit puis revient sur Power Prompt avec ce message, l'**ID du tenant**, le **Client ID** et l'**URI de redirection** sont déjà valides et l'échec porte sur l'échange serveur-à-serveur du jeton. Les causes les plus fréquentes sont la saisie de l'**ID du secret** (UUID) au lieu de la colonne **Valeur** (*Value*), ou un secret client expiré. Créez un nouveau secret dans **Certificats & secrets**, copiez sa colonne **Valeur**, collez-la dans **Client Secret** dans **Opérations > Organisation > Connecteurs**, cliquez sur **Enregistrer**, puis relancez **Connecter** depuis **Espace personnel > Intégrations**.
+
 ---
 
 ## 4. Connecteur natif Google Drive (BYOA sur Google Cloud)
@@ -83,16 +86,21 @@ Enregistrez l'URI exacte affichée avec le bouton de copie dans la modale de con
 
 ### Procédure pas à pas dans Google Cloud Console
 1. Ouvrez **Google Cloud Console**, sélectionnez ou créez un projet dédié et activez l'**API Google Drive**.
-2. Configurez l'**Écran de consentement OAuth** :
-   * Pour les organisations Google Workspace, choisissez impérativement le type d'utilisateur **Interne (`Internal`)**. Ce réglage évite l'expiration à 7 jours des jetons du mode *Test* ainsi que la procédure d'audit externe Google CASA Tier 2.
-3. Ouvrez **Identifiants > Créer des identifiants > ID client OAuth**, choisissez **Application Web** et déclarez l'URI de redirection (`https://app.powerprompt.eu/api/v1/integrations/oauth/callback` en SaaS ou votre URL On-Premise).
-4. Déclarez le scope en lecture seule `https://www.googleapis.com/auth/drive.readonly` (les scopes d'écriture `drive`, `drive.file` et `drive.appdata` sont interdits et rejetés).
+2. Configurez **Google Auth Platform > Audience** (anciennement **Écran de consentement OAuth**) :
+   * **Organisations Google Workspace (recommandé) :** Choisissez le type d'utilisateur **Interne (`Internal`)**. Les jetons restent persistants sans expiration à 7 jours et aucune vérification externe Google CASA Tier 2 n'est requise. Ce mode autorise uniquement les comptes Google appartenant au domaine Google Workspace de l'organisation.
+   * **Organisations sans Google Workspace ou utilisant des comptes Google externes :** Conservez le type **Externe (`External`)** en mode **Test (`Testing`)** (**ne cliquez jamais sur *Publier l'application***, le scope `drive.readonly` étant classé *Restricted Scope* et soumis à un audit annuel Google CASA Tier 2). Dans **Audience > Utilisateurs tests (`Test users`)**, ajoutez chaque adresse Google autorisée (jusqu'à 100 comptes). En mode *Test*, Google expire le jeton de rafraîchissement au bout de **7 jours** : il suffit de cliquer sur **Reconnecter** dans **Espace personnel > Intégrations**.
+3. Ouvrez **Identifiants > Créer des identifiants > ID client OAuth**, choisissez **Application Web**, laissez **Origines JavaScript autorisées** vide et déclarez uniquement l'**URI de redirection autorisée** (`https://app.powerprompt.eu/api/v1/integrations/oauth/callback` en SaaS ou votre URL On-Premise).
+4. Dans **Google Auth Platform > Accès aux données (Scopes)**, déclarez uniquement le scope en lecture seule `https://www.googleapis.com/auth/drive.readonly` (les scopes d'écriture `drive`, `drive.file` et `drive.appdata` sont interdits et rejetés).
 5. Copiez le **Client ID** et le **Client Secret**.
 6. Dans Power Prompt (**Opérations > Organisation > Connecteurs**), cliquez sur **Créer**, sélectionnez **Google Drive**, collez vos identifiants puis cliquez sur **Enregistrer et connecter mon compte** pour valider la sonde.
 
 ### Opérations Google Drive incluses
 * **`search_files`**, **`list_folder_items`** et **`read_document`** (toutes en lecture seule et immédiatement actives à la création, sans synchronisation manuelle).
 * Les fichiers Google Docs, Sheets et Slides sont exportés en mémoire vive au format Office (dans la limite d'export Google de `10 Mo`) ; les fichiers binaires (`.pdf`, `.docx`, `.xlsx`, `.pptx`, `.txt`, `.md`, `.csv`) sont extraits en mémoire vive jusqu'à `25 Mo`.
+
+### Dépannage Google Drive
+* **`Error 403: access_denied` (application en mode test) :** Votre application Google Cloud est en mode **Externe / Test** et l'adresse Google utilisée au login ne figure pas dans **Google Auth Platform > Audience > Test users**. Ajoutez cette adresse exacte dans **Test users** (ou passez l'application en mode **Interne** si tous les comptes appartiennent au même Google Workspace), enregistrez puis relancez **Connecter**.
+* **`Error 403: org_internal` :** Votre application est configurée en mode **Interne** dans Google Workspace, mais l'utilisateur s'est connecté avec un compte Google externe à ce domaine. Utilisez un compte du domaine Workspace, ou un projet dédié en mode **Externe / Test** avec **Test users**.
 
 ---
 

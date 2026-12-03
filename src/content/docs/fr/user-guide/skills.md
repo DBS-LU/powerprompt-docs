@@ -31,7 +31,7 @@ Ouvrez **Actifs > Compétences** dans le menu latéral gauche pour consulter et 
 * **Rechercher :** Filtre les compétences par nom ou par description.
 * **Équipe et Espace de travail :** Cible la vue sur une équipe ou un espace collaboratif précis.
 * **Filtres :** Menu compact regroupant **Visibilité** (`Moi uniquement`, `Équipe`, `Toute l'organisation`) et **Statut** (`Publié`, `Brouillon`, `Archivé`), avec compteur de filtres actifs et lien **Réinitialiser**.
-* **Importer :** Importe une archive portable `.zip` directement en brouillon `1.0`.
+* **Importer :** Importe un fichier autonome au standard ouvert `SKILL.md` (`.md`, `.markdown`), une archive `.zip` Agent Skills ou un package portable Power Prompt `.zip` directement en brouillon privé `1.0`.
 * **Créer :** Ouvre l'éditeur plein écran d'une nouvelle compétence.
 
 ### Colonnes et actions du tableau
@@ -155,11 +155,18 @@ Si un connecteur personnel OAuth requis n'est pas encore lié ou a expiré, le t
 
 > **Deux méthodes pour capitaliser rapidement vos méthodes métier dans Power Prompt**
 >
-> 1. **Importer un package portable (`.zip`)** : depuis **Actifs > Compétences**, cliquez sur **Importer** et déposez une archive `.zip` contenant à sa racine les fichiers du package (`manifest.yaml`, `SKILL.md`, `schema.json` et `tools.json`). La compétence est créée immédiatement en brouillon (`1.0`), prête à être relue, raccordée à vos outils autorisés et publiée pour votre équipe.
-> 2. **Convertir une procédure interne ou un fichier `SKILL.md` open source** : depuis **Outils > Builder > Architecte de compétence**, cliquez sur **Joindre une SOP** et déposez directement un document Word (`.docx`), un PDF numérique (`.pdf`), un texte brut (`.txt`) ou un fichier Markdown (`.md`, incluant les procédures au standard ouvert `SKILL.md`). Power Prompt extrait le contenu en mémoire vive sans trace disque, structure la méthode opératoire au format gouverné de votre organisation et vous permet de l'enregistrer en un clic dans **Actifs > Compétences**.
+> 1. **Importer directement depuis Actifs > Compétences > Importer (`.md`, `.markdown` ou `.zip`, jusqu'à 5 Mo)** : sélectionnez l'**Équipe** et l'**Espace de travail** de destination, puis déposez un fichier autonome au standard ouvert `SKILL.md` (avec ou sans en-tête YAML), une archive `.zip` Agent Skills issue d'un dépôt Git (une compétence à la racine ou dans un sous-dossier imbriqué), ou un package portable Power Prompt `.zip` (`manifest.yaml`, `SKILL.md`, `schema.json` et `tools.json`). Chaque import crée une compétence en brouillon privé `1.0` (`Moi uniquement`, agnostique du modèle), traitée exclusivement en mémoire vive sans trace disque.
+> 2. **Convertir une procédure interne** : depuis **Outils > Builder > Architecte de compétence**, cliquez sur **Joindre une SOP** et déposez directement un document Word (`.docx`), un PDF numérique (`.pdf`), un texte brut (`.txt`) ou un fichier Markdown (`.md`). Power Prompt extrait le contenu en mémoire vive, structure la méthode opératoire au format gouverné de votre organisation et vous permet de l'enregistrer en un clic dans **Actifs > Compétences**.
+
+### Gouvernance des scripts locaux et résumé post-import
+Les archives open source embarquent fréquemment des scripts locaux (`.py`, `.sh`, dossiers `scripts/`) ou des documents de référence annexes incompatibles avec une exécution non supervisée en entreprise :
+* **Une compétence par archive :** Toute archive contenant plusieurs fichiers `SKILL.md` est rejetée proprement afin de vous permettre d'importer chaque compétence individuellement dans la bonne équipe et le bon espace.
+* **Aucun script local stocké ni exécuté :** Les fichiers scripts ou exécutables présents dans un `.zip` sont exclus automatiquement. Après l'import, l'**écran de résumé** liste les scripts ignorés et les directives shell détectées, puis recommande les **outils natifs gouvernés** équivalents (recherche web, lecteur de documents, générateurs Word/Excel/PowerPoint, rendu graphique ou bac à sable de calcul) sans activer aucun outil automatiquement.
+* **Fichiers de référence annexes :** Les documents trouvés dans des dossiers tels que `references/` ou `docs/` sont signalés dans le résumé afin que vous puissiez les charger séparément dans **Actifs > Connaissances** si besoin.
+* **Ouverture immédiate du brouillon :** Cliquez sur **Ouvrir le brouillon** depuis l'écran de résumé pour relire la compétence importée dans l'éditeur.
 
 ### Vérifications avant publication d'une compétence importée
-Après un import `.zip` ou un enregistrement depuis l'**Architecte de compétence**, contrôlez trois points dans l'éditeur avant de cliquer sur **Publier** :
-1. Ouvrez **Classification** pour vérifier l'**Équipe**, l'**Espace de travail** et la **Visibilité** cibles.
-2. Ouvrez **Outils** pour vérifier que les outils natifs et connecteurs requis sont actifs pour l'équipe.
-3. Ouvrez **Données et livrables** pour vérifier que le mode de restitution (`Format libre Markdown`, `Indicateurs et données précises` ou `Format mixte`) correspond à l'usage prévu dans vos Agents ou Processus.
+Après un import de fichier ou d'archive (ou un enregistrement depuis l'**Architecte de compétence**), contrôlez trois points dans l'éditeur avant de cliquer sur **Publier** :
+1. Ouvrez **Classification** pour vérifier l'**Équipe**, l'**Espace de travail** et la **Visibilité** cibles (toute compétence importée démarre en brouillon privé `1.0`).
+2. Ouvrez **Outils** pour passer en revue les outils importés ou raccorder les outils natifs gouvernés et connecteurs autorisés pour l'équipe.
+3. Ouvrez **Données et livrables** pour vérifier que le mode de restitution détecté (`Format libre Markdown`, `Indicateurs et données précises` ou `Format mixte`) correspond à l'usage prévu dans vos Agents ou Processus.

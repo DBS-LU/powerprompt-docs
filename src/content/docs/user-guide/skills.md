@@ -31,7 +31,7 @@ Open **Assets > Skills** in the left sidebar to browse and manage your organisat
 * **Search:** Filter Skills by name or description.
 * **Team & Workspace:** Narrow the list to a specific team or collaborative workspace.
 * **Filters:** Compact popover combining **Visibility** (`Only Me`, `Team`, `Entire Organisation`) and **Status** (`Published`, `Draft`, `Archived`), with a badge indicating active filter count and a **Reset** link.
-* **Import:** Upload a portable `.zip` Skill package directly as a `1.0` draft.
+* **Import:** Upload a standalone open-standard `SKILL.md` file (`.md`, `.markdown`), an open Agent Skills `.zip` archive, or a portable Power Prompt `.zip` package directly as a private `1.0` draft.
 * **Create:** Open the full-screen Skill editor.
 
 ### Table Columns and Actions
@@ -155,11 +155,18 @@ If the Skill uses a personal OAuth connector that is not yet connected or has ex
 
 > **Two ways to turn existing business methods into governed Skills**
 >
-> 1. **Import a portable Skill package (`.zip`)**: in **Assets > Skills**, click **Import** and upload a `.zip` archive containing the package files at its root (`manifest.yaml`, `SKILL.md`, `schema.json`, and `tools.json`). The Skill is created directly as a `1.0` draft, ready to review, connect to your governed tools, and publish for your team.
-> 2. **Convert an internal SOP or an open-source `SKILL.md` file**: in **Tools > Builder > Skill Architect**, click **Attach SOP** and upload a Word document (`.docx`), a digital PDF (`.pdf`), a plain text file (`.txt`), or a Markdown file (`.md`, including open-standard `SKILL.md` files). Power Prompt extracts the document strictly in memory with zero disk persistence, formats the operational procedure to your organisation's governed standard, and lets you save it in one click to **Assets > Skills**.
+> 1. **Import directly from Assets > Skills > Import (`.md`, `.markdown`, or `.zip`, up to 5 MB)**: choose the destination **Team** and **Workspace**, then upload either a standalone open-standard `SKILL.md` file (with or without YAML frontmatter), an open Agent Skills `.zip` archive exported from a Git repository (single Skill at root or inside a nested subfolder), or a portable Power Prompt `.zip` package (`manifest.yaml`, `SKILL.md`, `schema.json`, and `tools.json`). Each import creates one Skill as a private `1.0` draft (`Only Me`, model-agnostic) processed strictly in memory with zero disk persistence.
+> 2. **Convert an internal SOP document**: in **Tools > Builder > Skill Architect**, click **Attach SOP** and upload a Word document (`.docx`), a digital PDF (`.pdf`), a plain text file (`.txt`), or a Markdown file (`.md`). Power Prompt extracts the document strictly in memory, formats the operational procedure to your organisation's governed standard, and lets you save it in one click to **Assets > Skills**.
 
-### Checking an Imported Package Before Publication
-After importing a `.zip` archive or saving from **Skill Architect**, review these three points in the editor before clicking **Publish**:
-1. Open **Classification** and verify the target **Team**, **Workspace**, and **Visibility**.
-2. Open **Tools** and confirm that every required native tool or external connector is active for the target team.
-3. Open **Data & Deliverables** and verify that the selected output mode (`Freeform Markdown`, `Structured JSON`, or `Hybrid`) matches how your Agents or Processes will consume the result.
+### Local Script Governance and Post-Import Summary
+Open-source Skill archives often bundle local scripts (`.py`, `.sh`, `scripts/` folders) or supporting reference documents that cannot run unmanaged in a governed enterprise runtime:
+* **One Skill per archive:** Archives containing multiple `SKILL.md` definitions are rejected cleanly so you can import each Skill individually under the right team and workspace.
+* **Local scripts are never stored or executed:** Any executable or script file inside a `.zip` archive is excluded automatically. After import, the **Post-Import Summary** lists ignored scripts and detected shell directives, and recommends equivalent **governed native tools** (web search, document reader, Word/Excel/PowerPoint builders, chart renderer, or math and data sandbox) without enabling any tool automatically.
+* **Reference files:** Supporting documents found in folders such as `references/` or `docs/` are listed in the summary so you can upload them separately into **Assets > Knowledge** if needed.
+* **Open the draft immediately:** Click **Open Draft** from the summary screen to inspect the imported Skill in the editor.
+
+### Checking an Imported Skill Before Publication
+After importing a file or archive (or saving from **Skill Architect**), review these three points in the editor before clicking **Publish**:
+1. Open **Classification** and verify the target **Team**, **Workspace**, and **Visibility** (every imported Skill starts as a private `1.0` draft).
+2. Open **Tools** and review any imported tools or recommended governed native tools and external connectors authorised for the target team.
+3. Open **Data & Deliverables** and verify that the detected output mode (`Freeform Markdown`, `Structured JSON`, or `Hybrid`) matches how your Agents or Processes will consume the result.
