@@ -97,9 +97,10 @@ Automatically inventories all **published** production assets (**Agents**, **Pro
 
 ## 5. Security Audit Log (`Operations > Governance > Security Audit Log`)
 
-Maintains a tamper-evident, append-only security log distinct from operational Activity Logs:
+Maintains the unified, tamper-evident, append-only audit log for security, compliance, and administration across **eleven event categories** (**DLP & PII Incident**, **Governance Modification**, **HITL Human Decision**, **Access Denied (403)**, **Authentication & Access**, **Administration & Organisation**, **API Keys & Credentials**, **Asset Lifecycle**, **GDPR Operation**, **System Integrity**, and **User Concern**):
 * **Cryptographic chain:** Every event is chained with `SHA-256` hashes and anchored daily with signed `Ed25519` proofs. Event payloads follow a strict **zero-text** rule (pseudonymised actor IDs, event types, rule IDs, and counts; never raw prompts, replies, secrets, or plaintext emails).
-* **Inspection & Integrity Verification:** Filter by date range, event type, or severity; export CSV or JSON; click **Verify Chain Integrity** to recompute the cryptographic chain against signed anchors and confirm `INTACT` status.
+* **Tenant isolation & BYOK visibility:** Organisation Managers consult all categories strictly scoped to their own organisation (including organisation, team, and user BYOK API key events under **API Keys & Credentials**), while platform-level system credentials and global AI model events remain isolated to Platform Administrators.
+* **Inspection & Integrity Verification:** Filter by category, severity, inference origin, date range, or search term; export CSV or JSON; click **Verify Integrity** to recompute the cryptographic chain against signed anchors and confirm `INTACT` status (if a verification window exceeds 50,000 events, the modal reports a partial check and invites you to narrow the date range).
 
 For deeper cryptographic and infrastructure security guarantees, see [Security, Audit & Compliance](/admin-guide/security-compliance/).
 

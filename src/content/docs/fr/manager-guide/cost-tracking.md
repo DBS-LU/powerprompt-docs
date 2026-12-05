@@ -1,15 +1,15 @@
 ---
-title: "Utilisation, FinOps, quotas et journaux d'activité"
-description: "Suivre l'utilisation IA, la ventilation FinOps en EUR par équipe, modèle, type d'actif et utilisateur, piloter les quotas mensuels et consulter les journaux d'activité dans Opérations > Utilisation & coûts."
+title: "Utilisation, FinOps et quotas"
+description: "Suivre l'utilisation IA, la ventilation FinOps en EUR par équipe, modèle, type d'actif et utilisateur, piloter les quotas mensuels et analyser la télémétrie des clés API BYOK dans Opérations > Utilisation & coûts."
 ---
 
-La section **Opérations > Utilisation & coûts** regroupe dans un espace unique à cinq onglets le suivi de consommation IA, l'imputation financière (**FinOps**), le pilotage des quotas et budgets mensuels, la télémétrie par clé API et les journaux d'activité opérationnels.
+La section **Opérations > Utilisation & coûts** regroupe dans un espace unique à quatre onglets le suivi de consommation IA, l'imputation financière (**FinOps**), le pilotage des quotas et budgets mensuels et la télémétrie par clé API BYOK.
 
 Tous les montants financiers sont unifiés en **`€ EUR`** et réconciliés 1:1 avec **Opérations > Exécutions > Journal d'exécution** et le catalogue tarifaire des modèles autorisés. Les totaux FinOps historiques sont préservés dans des agrégats quotidiens anonymisés même après purge de rétention des journaux détaillés.
 
 ---
 
-## 1. Les cinq onglets de `Opérations > Utilisation & coûts`
+## 1. Les quatre onglets de `Opérations > Utilisation & coûts`
 
 ![Tableau de bord FinOps Utilisation et coûts suivant les dépenses IA en EUR, les exécutions, les jetons et les modèles](/images/v2/fr/finops-usage.png)
 
@@ -49,13 +49,7 @@ Détaille la consommation et la fiabilité par clé API BYOK déclarée :
 * **4 cartes KPI :** **Total clés API**, **Clés actives**, volume d'appels et coût cumulé.
 * **Tableau paginé :** Liste chaque clé d'organisation ou d'équipe avec son statut (`Active` / `Révoquée`), ses invocations, son coût (`€ EUR`) et ses indicateurs de performance.
 
-### 1.5 `Journaux d'activité`
-Restitue le fil chronologique des événements opérationnels (connexions, modifications d'actifs, changements d'espaces de travail, invitations, mises à jour administratives) :
-* **4 cartes KPI :** **Total événements d'activité**, **Contributeurs actifs**, événements **Sécurité & gouvernance** et synthèse de la période.
-* **Tableau paginé (10 lignes par page) :** Filtrable par recherche libre, périmètre et période.
-* **Tiroir de détail d'activité :** Cliquer sur une ligne ouvre un tiroir latéral droit exposant l'**Identifiant d'événement**, l'**Acteur / Utilisateur**, les informations **Réseau & sécurité** et les **Métadonnées d'événement**.
-
-> **Note :** Les **Journaux d'activité** couvrent la télémétrie opérationnelle quotidienne. Le journal de sécurité inviolable à chaînage cryptographique (`SHA-256` et ancres `Ed25519`) destiné aux audits réglementaires est situé dans **Opérations > Gouvernance > Journal d'audit** (voir [Gouvernance IA, politiques & DLP](/fr/manager-guide/governance-and-policies/)).
+> **Note :** L'ensemble de la piste d'audit (authentification, administration d'organisation, clés API, cycle de vie des actifs, politiques DLP/PII, décisions HITL et conformité RGPD) est unifié dans le journal inviolable à chaînage cryptographique (`SHA-256` et ancres `Ed25519`) sous **Opérations > Gouvernance > Journal d'audit** (voir [Gouvernance IA, politiques & DLP](/fr/manager-guide/governance-and-policies/)).
 
 ---
 

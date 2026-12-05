@@ -59,7 +59,7 @@ For Organisation Managers and Team Managers overseeing **Operations** (organisat
 * **[Connectors: M365, Google Drive & MCP](/manager-guide/connectors/)**: Step-by-step Entra ID and Google Workspace BYOA setup, remote MCP servers, and Action Webhooks.
 * **[AI Governance, Policies & DLP](/manager-guide/governance-and-policies/)**: Most Restrictive Wins policies, tools governance, DLP/PII rules, EU AI Act Registry, Security Audit Log, and GDPR.
 * **[Execution Center & HITL](/manager-guide/executions-and-approvals/)**: Live BPMN supervision, Approval Inbox, waterfall traces, and EU AI Act audit certificates.
-* **[Usage, FinOps & Quotas](/manager-guide/cost-tracking/)** & **[AI Strategy & ROI](/manager-guide/ai-strategy/)**: EUR FinOps attribution, monthly budgets, Activity Logs, adoption KPIs, and Value Model.
+* **[Usage, FinOps & Quotas](/manager-guide/cost-tracking/)** & **[AI Strategy & ROI](/manager-guide/ai-strategy/)**: EUR FinOps attribution, monthly budgets, API key telemetry, adoption KPIs, and Value Model.
 :::
 
 :::note[3. Administrator Guide]

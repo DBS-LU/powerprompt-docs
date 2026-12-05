@@ -97,9 +97,10 @@ Recense automatiquement tous les actifs **publiés** en production (**Agents**, 
 
 ## 5. Journal d'audit (`Opérations > Gouvernance > Journal d'audit`)
 
-Maintient un journal de sécurité inviolable en ajout seul, distinct des Journaux d'activité opérationnels :
+Maintient le journal d'audit unifié, inviolable et en ajout seul couvrant la sécurité, la conformité et l'administration autour de **onze catégories d'événements** (**Incident DLP & PII**, **Modification de gouvernance**, **Décision humaine HITL**, **Accès refusé (403)**, **Authentification & accès**, **Administration & organisation**, **Clés API & identifiants**, **Cycle de vie d'actif**, **Opération RGPD**, **Intégrité système** et **Signalement utilisateur**) :
 * **Chaînage cryptographique :** Chaque événement est chaîné en `SHA-256` et ancré quotidiennement par preuve signée `Ed25519`. Les détails respectent strictement la règle **zéro-texte** (identifiants pseudonymisés, types d'événements, identifiants de règles et compteurs ; jamais de prompt brut, réponse, secret ni e-mail en clair).
-* **Consultation et vérification d'intégrité :** Filtrez par période, type ou sévérité, exportez en CSV ou JSON, et cliquez sur **Vérifier l'intégrité de la chaîne** pour recalculer la chaîne face aux ancres signées et confirmer l'état `INTACT`.
+* **Cloisonnement et clés API BYOK :** Les Gestionnaires d'organisation consultent l'ensemble des catégories strictement limitées à leur organisation (y compris les événements de clés API BYOK d'organisation, d'équipe ou d'utilisateur dans **Clés API & identifiants**), tandis que les événements globaux de clés système et de modèles plateforme restent réservés aux Administrateurs plateforme.
+* **Consultation et vérification d'intégrité :** Filtrez par catégorie, sévérité, origine, période ou recherche, exportez en CSV ou JSON, et cliquez sur **Vérifier l'intégrité** pour recalculer la chaîne face aux ancres signées et confirmer l'état `INTACT` (si la fenêtre dépasse 50 000 événements, la modale signale une vérification partielle et invite à filtrer par plage de dates).
 
 Pour le détail complet des garanties cryptographiques et d'infrastructure, voir [Sécurité, audit & conformité](/fr/admin-guide/security-compliance/).
 

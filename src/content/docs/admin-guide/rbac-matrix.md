@@ -25,7 +25,7 @@ Power Prompt enforces Role-Based Access Control (**RBAC**) across **four fixed r
 | | Supervise team/org Processes, **Approval Inbox**, **Execution Ledger**, and download Audit Certificates | Yes (multi-tenant) | Yes (own org) | Yes (managed teams) | Own runs only |
 | | Inspect another user's private **Power Chat** runs or private chat artefacts | No | No | No | No |
 | | Configure scheduled triggers (`Cron`) and headless execution API keys | Yes | Yes (own org) | Yes (managed teams) | No |
-| **Operations: Usage & Costs** | View **AI Usage**, **FinOps (`€ EUR`)**, **Quotas & Budgets**, **API Keys** telemetry, and **Activity Logs** | Yes (multi-tenant) | Yes (own org) | Yes (managed teams) | No |
+| **Operations: Usage & Costs** | View **AI Usage**, **FinOps (`€ EUR`)**, **Quotas & Budgets**, and **API Keys** telemetry | Yes (multi-tenant) | Yes (own org) | Yes (managed teams) | No |
 | | Set monthly team or user budget quotas (`Alert Only` / `Hard Block`) | Yes | Yes (own org) | Yes (managed teams) | No |
 | **Operations: AI Strategy** | View **Adoption & ROI** and **Governance & Risk** | Yes (multi-tenant) | Yes (own org) | Yes (managed teams) | No |
 | | Edit **Value Model** hourly rates and time-saving benchmarks | Yes | Yes (own org) | No | No |

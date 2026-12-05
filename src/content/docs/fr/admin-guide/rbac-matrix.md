@@ -25,7 +25,7 @@ Power Prompt applique un contrôle d'accès basé sur les rôles (**RBAC**) stru
 | | Superviser **Processus**, **Boîte d'approbation**, **Journal d'exécution** et télécharger les Certificats d'audit | Oui (multi-tenants) | Oui (son org.) | Oui (équipes gérées) | Ses runs uniquement |
 | | Consulter les runs ou artefacts d'une conversation privée **Power Chat** d'un tiers | Non | Non | Non | Non |
 | | Configurer les déclencheurs planifiés (`Cron`) et clés API d'exécution autonomes | Oui | Oui (son org.) | Oui (équipes gérées) | Non |
-| **Opérations : Utilisation & coûts** | Consulter **Utilisation IA**, **FinOps (`€ EUR`)**, **Quotas & budgets**, télémétrie **Clés API** et **Journaux d'activité** | Oui (multi-tenants) | Oui (son org.) | Oui (équipes gérées) | Non |
+| **Opérations : Utilisation & coûts** | Consulter **Utilisation IA**, **FinOps (`€ EUR`)**, **Quotas & budgets** et télémétrie **Clés API** | Oui (multi-tenants) | Oui (son org.) | Oui (équipes gérées) | Non |
 | | Définir les budgets et quotas mensuels d'équipe ou utilisateur (`Alert Only` / `Hard Block`) | Oui | Oui (son org.) | Oui (équipes gérées) | Non |
 | **Opérations : Stratégie IA** | Consulter **Adoption & ROI** et **Gouvernance & risques** | Oui (multi-tenants) | Oui (son org.) | Oui (équipes gérées) | Non |
 | | Modifier le **Modèle de valeur** (taux horaires et gains de temps par espace) | Oui | Oui (son org.) | Non | Non |

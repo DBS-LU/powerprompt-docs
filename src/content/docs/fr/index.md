@@ -59,7 +59,7 @@ Pour les Gestionnaires d'organisation et Gestionnaires d'équipe pilotant **Opé
 * **[Connecteurs : M365, Google Drive & MCP](/fr/manager-guide/connectors/)** : guides pas à pas Entra ID et Google Workspace BYOA, serveurs MCP distants et Webhooks d'action.
 * **[Gouvernance IA, politiques & DLP](/fr/manager-guide/governance-and-policies/)** : politiques Most Restrictive Wins, outils, règles DLP/PII, registre EU AI Act, journal d'audit et RGPD.
 * **[Centre d'exécution & HITL](/fr/manager-guide/executions-and-approvals/)** : suivi BPMN en direct, Boîte d'approbation, traces détaillées et certificats d'audit EU AI Act.
-* **[Utilisation, FinOps & quotas](/fr/manager-guide/cost-tracking/)** et **[Stratégie IA & ROI](/fr/manager-guide/ai-strategy/)** : imputation EUR, budgets mensuels, journaux d'activité, adoption et Modèle de valeur.
+* **[Utilisation, FinOps & quotas](/fr/manager-guide/cost-tracking/)** et **[Stratégie IA & ROI](/fr/manager-guide/ai-strategy/)** : imputation EUR, budgets mensuels, télémétrie clés API, adoption et Modèle de valeur.
 :::
 
 :::note[3. Guide Administrateur]

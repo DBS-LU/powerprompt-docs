@@ -1,15 +1,15 @@
 ---
-title: "Usage, FinOps, Quotas and Activity Logs"
-description: "Monitoring AI usage, EUR FinOps cost attribution by team, model, asset type, and user, enforcing monthly quotas and budgets, and auditing activity logs in Operations > Usage & Costs."
+title: "Usage, FinOps and Quotas"
+description: "Monitoring AI usage, EUR FinOps cost attribution by team, model, asset type, and user, enforcing monthly quotas and budgets, and tracking BYOK API key telemetry in Operations > Usage & Costs."
 ---
 
-**Operations > Usage & Costs** consolidates AI consumption tracking, financial attribution (FinOps), monthly budget enforcement, API key telemetry, and operational activity logs in a single five-tab workspace for managers.
+**Operations > Usage & Costs** consolidates AI consumption tracking, financial attribution (FinOps), monthly budget enforcement, and BYOK API key telemetry in a single four-tab workspace for managers.
 
 All financial figures across Power Prompt are unified in **`€ EUR`** and reconciled 1:1 with **Operations > Executions > Execution Ledger** and the authorised model pricing catalogue. Historical FinOps totals are preserved in anonymised daily rollups even after operational log retention purges.
 
 ---
 
-## 1. The Five Tabs of `Operations > Usage & Costs`
+## 1. The Four Tabs of `Operations > Usage & Costs`
 
 ![Usage & Costs FinOps dashboard tracking AI spend in EUR, runs, tokens, and model distribution](/images/v2/en/finops-usage.png)
 
@@ -49,13 +49,7 @@ Breaks down expenditure and operational reliability per configured BYOK API cred
 * **4 summary KPI cards:** **Total API Keys**, **Active Keys**, execution volume, and cumulative cost.
 * **Paginated credentials table:** Lists each organisation or team API key with status (`Active` / `Revoked`), invocations, cost (`€ EUR`), and performance metrics.
 
-### 1.5 `Activity Logs`
-Provides a chronological operational audit stream for workspace and user actions (logins, asset edits, workspace changes, invitations, administrative updates):
-* **4 summary KPI cards:** **Total Activity Events**, **Active Contributors**, **Security & Governance** events, and period activity summary.
-* **Paginated log table (10 rows per page):** Filterable by search text, scope, and timeframe.
-* **Activity Log Detail Drawer:** Clicking any row opens a clean right-hand side drawer displaying **Event ID**, **Actor / User**, **Network & Security** details, and structured **Event Metadata**.
-
-> **Note:** **Activity Logs** covers everyday operational telemetry. The tamper-evident, cryptographically chained security log (`SHA-256` and `Ed25519` anchors) used for regulatory audits resides in **Operations > Governance > Security Audit Log** (see [AI Governance, Policies & DLP](/manager-guide/governance-and-policies/)).
+> **Note:** All security, authentication, organisation administration, API key, asset lifecycle, and compliance audit events are unified in the tamper-evident, cryptographically chained log (`SHA-256` and `Ed25519` anchors) under **Operations > Governance > Security Audit Log** (see [AI Governance, Policies & DLP](/manager-guide/governance-and-policies/)).
 
 ---
 
